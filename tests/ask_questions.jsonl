@@ -1,0 +1,43 @@
+{"q": "how many tickets are open?", "intent": "open_count"}
+{"q": "how many open tickets do we currently have", "intent": "open_count"}
+{"q": "what's our backlog?", "intent": "open_count"}
+{"q": "how many tickets are still unresolved", "intent": "open_count"}
+{"q": "how many were resolved in the past 24 hours?", "intent": "resolved_recent"}
+{"q": "tickets closed this week", "intent": "resolved_recent"}
+{"q": "how many issues did we fix today", "intent": "resolved_recent"}
+{"q": "how many new tickets came in the last 7 days?", "intent": "new_recent"}
+{"q": "how many tickets were opened today", "intent": "new_recent"}
+{"q": "how many low, medium and high priority tickets do we have?", "intent": "by_priority"}
+{"q": "how many P1 tickets are there", "intent": "by_priority"}
+{"q": "how many critical issues?", "intent": "by_priority"}
+{"q": "which tickets come from Jira, Salesforce or the helpdesk?", "intent": "by_source"}
+{"q": "split by system", "intent": "by_source"}
+{"q": "how many bugs are in Jira", "intent": "by_source"}
+{"q": "which accounts are at risk of churning?", "intent": "churn"}
+{"q": "who might cancel soon", "intent": "help", "note": "no keyword; a model router would map this to churn"}
+{"q": "any renewal risks?", "intent": "churn"}
+{"q": "which release caused the most bugs?", "intent": "release"}
+{"q": "which version broke things for customers", "intent": "release"}
+{"q": "how many tickets (out of the open) exceeded their SLA?", "intent": "sla"}
+{"q": "any sla breaches?", "intent": "sla"}
+{"q": "which tickets are overdue", "intent": "sla"}
+{"q": "are we missing any response targets", "intent": "sla"}
+{"q": "which customers have the most open tickets?", "intent": "top_accounts"}
+{"q": "top accounts by ticket volume", "intent": "top_accounts"}
+{"q": "what are the oldest open tickets?", "intent": "oldest"}
+{"q": "which ticket has been open the longest", "intent": "oldest"}
+{"q": "who is in the slack channel?", "intent": "help"}
+{"q": "tell me a joke", "intent": "help"}
+{"q": "what's the average resolution time?", "intent": "resolution_time"}
+{"q": "how long does it take us to resolve a ticket", "intent": "resolution_time"}
+{"q": "which component has the most open issues?", "intent": "by_component"}
+{"q": "how many tickets haven't been resolved?", "intent": "open_count"}
+{"q": "tickets that are not yet closed", "intent": "open_count"}
+{"q": "how many tickets were resolved yesterday?", "intent": "resolved_recent"}
+{"q": "thanks!", "intent": "thanks"}
+{"q": "what should we do today?", "intent": "actions"}
+{"q": "what should I focus on first?", "intent": "actions"}
+{"q": "any recommendations?", "intent": "actions"}
+{"q": "what are the next steps for Atlas Manufacturing?", "intent": "actions"}
+{"q": "give me today's plan", "intent": "actions"}
+{"q": "what needs my attention?", "intent": "actions"}

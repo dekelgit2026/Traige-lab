@@ -1,0 +1,148 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC001REN"
+   },
+   "Name": "Northwind Logistics renewal 2027",
+   "AccountId": "@ACC001",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-02-28",
+   "Amount": 820000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC002REN"
+   },
+   "Name": "Helios Health renewal 2027",
+   "AccountId": "@ACC002",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-06-30",
+   "Amount": 410000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC003REN"
+   },
+   "Name": "Brightpath Learning renewal 2027",
+   "AccountId": "@ACC003",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-01-31",
+   "Amount": 96000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC004REN"
+   },
+   "Name": "Quanta Retail renewal 2027",
+   "AccountId": "@ACC004",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-04-15",
+   "Amount": 300000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC005REN"
+   },
+   "Name": "Orbit Fintech renewal 2027",
+   "AccountId": "@ACC005",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-03-10",
+   "Amount": 140000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC006REN"
+   },
+   "Name": "Lumen Studios renewal 2027",
+   "AccountId": "@ACC006",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-01-15",
+   "Amount": 18000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC007REN"
+   },
+   "Name": "Cedar & Pine Legal renewal 2027",
+   "AccountId": "@ACC007",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-05-01",
+   "Amount": 72000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC008REN"
+   },
+   "Name": "Vector Mobility renewal 2027",
+   "AccountId": "@ACC008",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-08-20",
+   "Amount": 215000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC009REN"
+   },
+   "Name": "Kite Analytics renewal 2027",
+   "AccountId": "@ACC009",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-02-05",
+   "Amount": 24000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC010REN"
+   },
+   "Name": "Atlas Manufacturing renewal 2027",
+   "AccountId": "@ACC010",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-09-30",
+   "Amount": 1200000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC011REN"
+   },
+   "Name": "Pinecone Foods renewal 2027",
+   "AccountId": "@ACC011",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-03-31",
+   "Amount": 9000
+  },
+  {
+   "attributes": {
+    "type": "Opportunity",
+    "referenceId": "ACC012REN"
+   },
+   "Name": "Meridian Telecom renewal 2027",
+   "AccountId": "@ACC012",
+   "Type": "Renewal",
+   "StageName": "Prospecting",
+   "CloseDate": "2027-07-14",
+   "Amount": 260000
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+  "name": "01 Intake: email and Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "to:support@yourco.example -label:ai-triaged newer_than:3d",
+          "readStatus": "both"
+        },
+        "options": {}
+      },
+      "id": "685d6142-3e35-542e-a651-a7de0a34805d",
+      "name": "Gmail: support inbox",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail support inbox"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "watchWorkspace": false,
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "C0CUSTREQ"
+        },
+        "options": {}
+      },
+      "id": "3f124780-cbb7-5d97-bafb-d3a30d9697cd",
+      "name": "Slack: intake channel",
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "60138dfc-57eb-5f12-9fa0-450fbdd7475b",
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "52f32a4a-9061-5a20-941a-a3f5d3f547cb",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "6eefbb75-f066-531b-8466-612a53fd3bdc",
+      "name": "Config ",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Gmail (simple=false) -> intake shape. Keeps the DMARC result so the service can verify the sender.\nreturn $input.all().map(i => {\n  const m = i.json;\n  const from = (m.from && m.from.value && m.from.value[0]) ? m.from.value[0].address : '';\n  const h = m.headers || {};\n  return { json: {\n    source_id: m.id, channel: 'email', sender: (from || '').toLowerCase(),\n    subject: m.subject || '', text: (m.text || '').slice(0, 12000),\n    thread_key: 'gmail:' + m.threadId,\n    auth_results: String(h['authentication-results'] || h['arc-authentication-results'] || ''),\n    received_at: m.date, gmail_id: m.id,\n  }};\n});"
+      },
+      "id": "1e24a7d9-b2b9-523d-b85d-21aa3e82491e",
+      "name": "Normalize email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Slack message event -> intake shape. Thread replies are kept: the service links them as follow-ups.\nconst out = [];\nfor (const i of $input.all()) {\n  const e = i.json;\n  if (e.bot_id || (e.subtype && e.subtype !== 'thread_broadcast')) continue;   // bots, edits, joins\n  out.push({ json: {\n    source_id: e.channel + ':' + e.ts, channel: 'slack', sender: e.user, slack_channel: e.channel,\n    subject: '', text: (e.text || '').slice(0, 12000),\n    thread_key: 'slack:' + e.channel + ':' + (e.thread_ts || e.ts),\n    received_at: new Date(Number(e.ts) * 1000).toISOString(),\n  }});\n}\nreturn out;"
+      },
+      "id": "9bfc1f1c-0750-59ac-bd01-1ddd827bc6be",
+      "name": "Normalize Slack",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "operation": "info",
+        "user": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sender }}"
+        }
+      },
+      "id": "5d186275-766e-513b-a7a4-e16a8050db9a",
+      "name": "Slack: poster profile",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        660,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Merge the poster's profile email (from users.info) into the message; the service maps it to an account.\nconst msgs = $('Normalize Slack').all();\nreturn $input.all().map((u, idx) => {\n  const m = msgs[idx].json;\n  const email = (u.json.profile && u.json.profile.email) || (u.json.user && u.json.user.profile && u.json.user.profile.email) || '';\n  return { json: { ...m, sender_email: email.toLowerCase() } };\n});"
+      },
+      "id": "96410492-cbbe-5303-9590-3b53feaa7e5e",
+      "name": "Add poster email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/intake",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({source_id:$json.source_id, channel:$json.channel, sender:$json.sender, sender_email:$json.sender_email, subject:$json.subject, text:$json.text, thread_key:$json.thread_key, slack_channel:$json.slack_channel, auth_results:$json.auth_results, received_at:$json.received_at}) }}"
+      },
+      "id": "d7624c8d-9283-5196-bb3a-3168a41941db",
+      "name": "Service: intake (email)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/intake",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({source_id:$json.source_id, channel:$json.channel, sender:$json.sender, sender_email:$json.sender_email, subject:$json.subject, text:$json.text, thread_key:$json.thread_key, slack_channel:$json.slack_channel, auth_results:$json.auth_results, received_at:$json.received_at}) }}"
+      },
+      "id": "d74244e6-5001-5264-9846-2f5e9ab3fde3",
+      "name": "Service: intake (Slack)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "addLabels",
+        "messageId": "={{ $('Normalize email').item.json.gmail_id }}",
+        "labelIds": [
+          "REPLACE_WITH_ai-triaged_LABEL_ID"
+        ]
+      },
+      "id": "415c514a-cd80-5e91-bd4e-e27e2bb36cb9",
+      "name": "Gmail: label ai-triaged",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail support inbox"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_02_APPROVAL_ID"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Service: intake (email)').item.json.id }}"
+          },
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "500fc137-0a5b-532e-b75c-c1496a0125f2",
+      "name": "To approval (email)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_02_APPROVAL_ID"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Service: intake (Slack)').item.json.id }}"
+          },
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "42d81727-6a62-5d7d-91ff-d02aa3086f16",
+      "name": "To approval (Slack)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Gmail: label ai-triaged": {
+      "main": [
+        [
+          {
+            "node": "To approval (email)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: intake (Slack)": {
+      "main": [
+        [
+          {
+            "node": "To approval (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail: support inbox": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Normalize email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize email": {
+      "main": [
+        [
+          {
+            "node": "Service: intake (email)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: intake (email)": {
+      "main": [
+        [
+          {
+            "node": "Gmail: label ai-triaged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: intake channel": {
+      "main": [
+        [
+          {
+            "node": "Config ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config ": {
+      "main": [
+        [
+          {
+            "node": "Normalize Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Slack": {
+      "main": [
+        [
+          {
+            "node": "Slack: poster profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: poster profile": {
+      "main": [
+        [
+          {
+            "node": "Add poster email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add poster email": {
+      "main": [
+        [
+          {
+            "node": "Service: intake (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

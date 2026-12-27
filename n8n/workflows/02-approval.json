@@ -1,0 +1,426 @@
+{
+  "name": "02 Approval in Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "request_id"
+            }
+          ]
+        }
+      },
+      "id": "d7fc0ed6-5352-5f16-8bb9-0c128428ea12",
+      "name": "From intake",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "triage-approval",
+        "responseMode": "onReceived",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "346dbf9c-6be5-51ec-aa37-9444268cb205",
+      "name": "From service (voice)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "n8n webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({request_id: $json.request_id || ($json.body && $json.body.request_id)}) }}",
+        "options": {}
+      },
+      "id": "bbacdf57-6170-5efc-8b5a-abc8faf839e6",
+      "name": "Request id",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e36c7322-9bb3-51d3-af64-cf7a19ba585f",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').first().json.service_url }}/v1/requests/{{ $('Request id').item.json.request_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "82939ac7-2b9b-5f24-8507-5ba039a9827b",
+      "name": "Service: get request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        110
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4ddc2ce7-85d3-4142-9366-ed1f6b61b031",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "pending_approval"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "707bfcc6-bdd5-50d2-a9d1-51f38f93b475",
+      "name": "Waiting for approval?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Builds the Slack approval card text. Customer and model text is escaped so a\n// customer cannot inject <!here>, mentions or fake links into the card.\nconst r = $('Service: get request').first().json;\nconst rec = r.record;\nconst esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst acc = rec.account;\nconst d = rec.decision;\nconst label = {\n  'salesforce.create_task': a => `Salesforce task for ${a.owner}${a.owner_is_fallback ? ' (no CSM: supervisor)' : ''}`,\n  'salesforce.create_case': a => `Salesforce case, ${a.queue} queue`,\n  'salesforce.add_note': a => 'Note on the existing Salesforce record',\n  'jira.create_issue': a => `Jira ${a.project} ${a.issue_type}, ${a.priority}`,\n  'jira.add_comment': a => `Comment on ${a.issue_key}`,\n  'slack.post': a => `Post in ${a.channel}`, 'slack.dm': a => 'DM the owner',\n  'pagerduty.trigger': a => 'Page on-call', 'customer.ack': a => 'Fixed acknowledgement to the customer',\n  'human_review': a => 'No automatic route: handle by hand',\n};\nconst lines = r.actions.map(a => `${a.status === 'awaiting_approval' ? '• *needs approval*' : '• runs now'} ${(label[a.type] || (x => x.type))(a.payload)}`);\nconst prio = d.priority ? `*Priority:* ${d.priority}` + (d.override_reasons.length ? ` (tier rule: ${d.override_reasons.join(', ')}; severity alone: ${d.severity_priority})` : '') : '';\nconst text = [\n  `*${acc ? esc(acc.name) : 'Unknown sender'}* · ${rec.channel} · ${rec.sender_check.verified ? 'sender verified' : '*sender NOT verified*'}`,\n  `*Category:* ${d.category} (${Math.round(rec.verdict.confidence * 100)}%)  ${prio}`,\n  `*Why you are asked:* ${d.approval_reasons.join(', ')}`,\n  `*Actions:*\\n${lines.join('\\n')}`,\n  `>${esc(rec.redacted_text).slice(0, 2500).replace(/\\n/g, '\\n>')}`,\n  `To change category, priority or owner, open the console: ${$('Config').first().json.console_url}/#${r.id}`,\n].join('\\n');\nreturn [{ json: { text, request_id: r.id, approvers: $('Config').first().json.approver_slack_ids.split(',') } }];"
+      },
+      "id": "0e5d836f-de93-503f-9c5d-ead65af59c7f",
+      "name": "Build card",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.approvals_channel }}"
+        },
+        "message": "={{ $json.text }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "captureResponder": true,
+        "approvers": "={{ $json.approvers }}",
+        "unauthorizedReplyText": "Only listed approvers can decide on triage requests.",
+        "postDecisionBehavior": "showOutcome",
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 24,
+              "resumeUnit": "hours"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "5112bbb8-221b-5cb3-9dbc-cedce6f409b0",
+      "name": "Slack: approve or reject",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1320,
+        0
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5a88f1a4-5476-4327-9cc4-a9b694439423",
+              "leftValue": "={{ $json.data && $json.data.approved !== undefined }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b21a1598-38b7-53bb-b82f-277c48679d79",
+      "name": "Answered?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/requests/{{ $('Build card').item.json.request_id }}/decision",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({approver: ($json.data.user && $json.data.user.id) || 'unknown', outcome: $json.data.approved ? 'approved' : 'rejected', reason: $json.data.approved ? null : 'Rejected in Slack'}) }}"
+      },
+      "id": "57575bb6-9bbd-5178-adce-837883898164",
+      "name": "Service: record decision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        -60
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_03_RUN_ACTIONS_ID"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "b64c2654-2155-59de-b5f3-264af432a6ca",
+      "name": "Run actions now",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1980,
+        110
+      ]
+    }
+  ],
+  "connections": {
+    "From intake": {
+      "main": [
+        [
+          {
+            "node": "Request id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From service (voice)": {
+      "main": [
+        [
+          {
+            "node": "Request id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request id": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Service: get request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: get request": {
+      "main": [
+        [
+          {
+            "node": "Waiting for approval?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting for approval?": {
+      "main": [
+        [
+          {
+            "node": "Build card",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run actions now",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build card": {
+      "main": [
+        [
+          {
+            "node": "Slack: approve or reject",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: approve or reject": {
+      "main": [
+        [
+          {
+            "node": "Answered?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answered?": {
+      "main": [
+        [
+          {
+            "node": "Service: record decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: record decision": {
+      "main": [
+        [
+          {
+            "node": "Run actions now",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

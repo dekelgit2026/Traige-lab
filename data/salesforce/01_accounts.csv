@@ -1,0 +1,13 @@
+Account Name,Website,Type,Industry,Billing Country,Phone,Tier__c,VIP__c,ICP__c,ARR__c,Support_Slack_Channel__c,Renewal_Date__c,Triage_Account_Id__c
+Northwind Logistics,https://northwind.example,Customer,Transportation,Germany,+1 555 0101 1000,Strategic,TRUE,TRUE,820000,C-NORTHWIND,2027-02-28,ACC-001
+Helios Health,https://helioshealth.example,Customer,Healthcare,United States,+1 555 0102 1000,Enterprise,FALSE,TRUE,410000,C-HELIOS,2027-06-30,ACC-002
+Brightpath Learning,https://brightpath.example,Customer,Education,United States,+1 555 0103 1000,Growth,FALSE,FALSE,96000,C-BRIGHTPATH,2027-01-31,ACC-003
+Quanta Retail,https://quanta.example,Customer,Retail,United States,+1 555 0104 1000,Enterprise,FALSE,FALSE,300000,C-QUANTA,2027-04-15,ACC-004
+Orbit Fintech,https://orbitfin.example,Customer,Finance,Germany,+1 555 0105 1000,Growth,FALSE,TRUE,140000,C-ORBIT,2027-03-10,ACC-005
+Lumen Studios,https://lumenstudios.example,Customer,Media,Singapore,+1 555 0106 1000,Smb,FALSE,FALSE,18000,C-LUMEN,2027-01-15,ACC-006
+Cedar & Pine Legal,https://cedarpine.example,Customer,Legal,United States,+1 555 0107 1000,Growth,TRUE,FALSE,72000,C-CEDARPINE,2027-05-01,ACC-007
+Vector Mobility,https://vectormobility.example,Customer,Transportation,Germany,+1 555 0108 1000,Enterprise,FALSE,FALSE,215000,C-VECTOR,2027-08-20,ACC-008
+Kite Analytics,https://kite.example,Customer,Technology,United States,+1 555 0109 1000,Smb,FALSE,TRUE,24000,C-KITE,2027-02-05,ACC-009
+Atlas Manufacturing,https://atlasmfg.example,Customer,Manufacturing,United States,+1 555 0110 1000,Strategic,TRUE,TRUE,1200000,C-ATLAS,2027-09-30,ACC-010
+Pinecone Foods,https://pineconefoods.example,Customer,Food & Beverage,Germany,+1 555 0111 1000,Smb,FALSE,FALSE,9000,C-PINECONE,2027-03-31,ACC-011
+Meridian Telecom,https://meridiantel.example,Customer,Telecommunications,Singapore,+1 555 0112 1000,Enterprise,FALSE,FALSE,260000,C-MERIDIAN,2027-07-14,ACC-012

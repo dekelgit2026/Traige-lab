@@ -1,0 +1,31 @@
+First Name,Last Name,Company,Title,Email,Phone,Industry,Lead Source,Lead Status,Rating,No. of Employees,Annual Revenue,Description
+Ava,Levin,Bluefin Shipping,Operations Manager,ava.levin@bluefinshipping.example,+1 555 0200 3471,Transportation,Purchased List,Open - Not Contacted,Hot,800,2000000,Mock lead for testing. Invented company and person.
+Liam,Okoye,Crescent Clinics,Operations Manager,liam.okoye@crescentclinics.example,+1 555 0201 1950,Healthcare,Other,Working - Contacted,Hot,25,40000000,Mock lead for testing. Invented company and person.
+Noa,Avraham,Northstar Academy,CTO,noa.avraham@northstaracademy.example,+1 555 0202 2144,Education,Phone Inquiry,Open - Not Contacted,Cold,25,150000000,Mock lead for testing. Invented company and person.
+Ethan,Cohen,Harbor Goods,Head of Support,ethan.cohen@harborgoods.example,+1 555 0203 4657,Retail,Other,Open - Not Contacted,Cold,25,5000000,Mock lead for testing. Invented company and person.
+Maya,Novak,Ledgerly,Head of Support,maya.novak@ledgerly.example,+1 555 0204 3181,Finance,Partner Referral,Closed - Not Converted,Warm,800,2000000,Mock lead for testing. Invented company and person.
+Omar,Singh,Paper Moon Media,IT Director,omar.singh@papermoonmedia.example,+1 555 0205 6054,Media,Other,Working - Contacted,Hot,800,150000000,Mock lead for testing. Invented company and person.
+Zoe,Weiss,Stone & Vale LLP,COO,zoe.weiss@stoneandvalellp.example,+1 555 0206 4078,Legal,Partner Referral,Open - Not Contacted,Hot,800,2000000,Mock lead for testing. Invented company and person.
+Ilan,Moreau,Tandem Bikes,IT Director,ilan.moreau@tandembikes.example,+1 555 0207 4374,Transportation,Purchased List,Closed - Not Converted,Warm,300,150000000,Mock lead for testing. Invented company and person.
+Sara,Tan,Signal Labs,CTO,sara.tan@signallabs.example,+1 555 0208 6924,Technology,Partner Referral,Working - Contacted,Warm,2500,5000000,Mock lead for testing. Invented company and person.
+Leo,Nguyen,Forge Works,Head of Support,leo.nguyen@forgeworks.example,+1 555 0209 5919,Manufacturing,Other,Closed - Not Converted,Warm,2500,40000000,Mock lead for testing. Invented company and person.
+Tamar,Silva,Greenleaf Grocers,Operations Manager,tamar.silva@greenleafgrocers.example,+1 555 0210 2199,Food & Beverage,Web,Closed - Not Converted,Warm,120,5000000,Mock lead for testing. Invented company and person.
+Ravi,Kaplan,Skyline Networks,CTO,ravi.kaplan@skylinenetworks.example,+1 555 0211 7909,Telecommunications,Web,Open - Not Contacted,Warm,120,12000000,Mock lead for testing. Invented company and person.
+Chloe,Rahman,Riverbend Hotels,IT Director,chloe.rahman@riverbendhotels.example,+1 555 0212 9137,Hospitality,Other,Closed - Not Converted,Hot,25,12000000,Mock lead for testing. Invented company and person.
+Yosef,Diaz,Polar Data,CTO,yosef.diaz@polardata.example,+1 555 0213 2064,Technology,Web,Working - Contacted,Cold,120,40000000,Mock lead for testing. Invented company and person.
+Ines,Berg,Summit Insurance,COO,ines.berg@summitinsurance.example,+1 555 0214 6685,Insurance,Web,Closed - Not Converted,Warm,60,150000000,Mock lead for testing. Invented company and person.
+Maya,Nguyen,Bluefin Shipping,Head of Support,maya.nguyen@bluefinshipping.example,+1 555 0215 9088,Transportation,Web,Working - Contacted,Warm,60,5000000,Mock lead for testing. Invented company and person.
+Omar,Silva,Crescent Clinics,CTO,omar.silva@crescentclinics.example,+1 555 0216 7405,Healthcare,Purchased List,Open - Not Contacted,Warm,300,40000000,Mock lead for testing. Invented company and person.
+Zoe,Kaplan,Northstar Academy,IT Director,zoe.kaplan@northstaracademy.example,+1 555 0217 5552,Education,Phone Inquiry,Closed - Not Converted,Warm,2500,40000000,Mock lead for testing. Invented company and person.
+Ilan,Rahman,Harbor Goods,Operations Manager,ilan.rahman@harborgoods.example,+1 555 0218 7233,Retail,Phone Inquiry,Working - Contacted,Hot,60,5000000,Mock lead for testing. Invented company and person.
+Sara,Diaz,Ledgerly,VP Customer Success,sara.diaz@ledgerly.example,+1 555 0219 4822,Finance,Web,Closed - Not Converted,Warm,120,12000000,Mock lead for testing. Invented company and person.
+Leo,Berg,Paper Moon Media,Head of Support,leo.berg@papermoonmedia.example,+1 555 0220 3386,Media,Purchased List,Working - Contacted,Warm,60,150000000,Mock lead for testing. Invented company and person.
+Tamar,Levin,Stone & Vale LLP,IT Director,tamar.levin@stoneandvalellp.example,+1 555 0221 1884,Legal,Purchased List,Closed - Not Converted,Cold,300,40000000,Mock lead for testing. Invented company and person.
+Ravi,Okoye,Tandem Bikes,Head of Support,ravi.okoye@tandembikes.example,+1 555 0222 8889,Transportation,Purchased List,Open - Not Contacted,Warm,25,5000000,Mock lead for testing. Invented company and person.
+Chloe,Avraham,Signal Labs,CTO,chloe.avraham@signallabs.example,+1 555 0223 3659,Technology,Web,Working - Contacted,Hot,25,2000000,Mock lead for testing. Invented company and person.
+Yosef,Cohen,Forge Works,IT Director,yosef.cohen@forgeworks.example,+1 555 0224 3478,Manufacturing,Other,Open - Not Contacted,Warm,800,2000000,Mock lead for testing. Invented company and person.
+Ines,Novak,Greenleaf Grocers,Head of Support,ines.novak@greenleafgrocers.example,+1 555 0225 4407,Food & Beverage,Other,Closed - Not Converted,Warm,2500,12000000,Mock lead for testing. Invented company and person.
+Ava,Singh,Skyline Networks,Operations Manager,ava.singh@skylinenetworks.example,+1 555 0226 6966,Telecommunications,Purchased List,Open - Not Contacted,Hot,300,40000000,Mock lead for testing. Invented company and person.
+Liam,Weiss,Riverbend Hotels,CTO,liam.weiss@riverbendhotels.example,+1 555 0227 8927,Hospitality,Partner Referral,Open - Not Contacted,Warm,25,12000000,Mock lead for testing. Invented company and person.
+Noa,Moreau,Polar Data,COO,noa.moreau@polardata.example,+1 555 0228 5337,Technology,Purchased List,Working - Contacted,Hot,60,150000000,Mock lead for testing. Invented company and person.
+Ethan,Tan,Summit Insurance,Operations Manager,ethan.tan@summitinsurance.example,+1 555 0229 3401,Insurance,Other,Open - Not Contacted,Warm,2500,2000000,Mock lead for testing. Invented company and person.

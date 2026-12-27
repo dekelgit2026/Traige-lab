@@ -1,0 +1,220 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC001"
+   },
+   "Name": "Northwind Logistics",
+   "Website": "https://northwind.example",
+   "Type": "Customer",
+   "Industry": "Transportation",
+   "BillingCountry": "Germany",
+   "Tier__c": "Strategic",
+   "VIP__c": true,
+   "ICP__c": true,
+   "ARR__c": 820000,
+   "Support_Slack_Channel__c": "C-NORTHWIND",
+   "Renewal_Date__c": "2027-02-28",
+   "Triage_Account_Id__c": "ACC-001"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC002"
+   },
+   "Name": "Helios Health",
+   "Website": "https://helioshealth.example",
+   "Type": "Customer",
+   "Industry": "Healthcare",
+   "BillingCountry": "United States",
+   "Tier__c": "Enterprise",
+   "VIP__c": false,
+   "ICP__c": true,
+   "ARR__c": 410000,
+   "Support_Slack_Channel__c": "C-HELIOS",
+   "Renewal_Date__c": "2027-06-30",
+   "Triage_Account_Id__c": "ACC-002"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC003"
+   },
+   "Name": "Brightpath Learning",
+   "Website": "https://brightpath.example",
+   "Type": "Customer",
+   "Industry": "Education",
+   "BillingCountry": "United States",
+   "Tier__c": "Growth",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 96000,
+   "Support_Slack_Channel__c": "C-BRIGHTPATH",
+   "Renewal_Date__c": "2027-01-31",
+   "Triage_Account_Id__c": "ACC-003"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC004"
+   },
+   "Name": "Quanta Retail",
+   "Website": "https://quanta.example",
+   "Type": "Customer",
+   "Industry": "Retail",
+   "BillingCountry": "United States",
+   "Tier__c": "Enterprise",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 300000,
+   "Support_Slack_Channel__c": "C-QUANTA",
+   "Renewal_Date__c": "2027-04-15",
+   "Triage_Account_Id__c": "ACC-004"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC005"
+   },
+   "Name": "Orbit Fintech",
+   "Website": "https://orbitfin.example",
+   "Type": "Customer",
+   "Industry": "Finance",
+   "BillingCountry": "Germany",
+   "Tier__c": "Growth",
+   "VIP__c": false,
+   "ICP__c": true,
+   "ARR__c": 140000,
+   "Support_Slack_Channel__c": "C-ORBIT",
+   "Renewal_Date__c": "2027-03-10",
+   "Triage_Account_Id__c": "ACC-005"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC006"
+   },
+   "Name": "Lumen Studios",
+   "Website": "https://lumenstudios.example",
+   "Type": "Customer",
+   "Industry": "Media",
+   "BillingCountry": "Singapore",
+   "Tier__c": "Smb",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 18000,
+   "Support_Slack_Channel__c": "C-LUMEN",
+   "Renewal_Date__c": "2027-01-15",
+   "Triage_Account_Id__c": "ACC-006"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC007"
+   },
+   "Name": "Cedar & Pine Legal",
+   "Website": "https://cedarpine.example",
+   "Type": "Customer",
+   "Industry": "Legal",
+   "BillingCountry": "United States",
+   "Tier__c": "Growth",
+   "VIP__c": true,
+   "ICP__c": false,
+   "ARR__c": 72000,
+   "Support_Slack_Channel__c": "C-CEDARPINE",
+   "Renewal_Date__c": "2027-05-01",
+   "Triage_Account_Id__c": "ACC-007"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC008"
+   },
+   "Name": "Vector Mobility",
+   "Website": "https://vectormobility.example",
+   "Type": "Customer",
+   "Industry": "Transportation",
+   "BillingCountry": "Germany",
+   "Tier__c": "Enterprise",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 215000,
+   "Support_Slack_Channel__c": "C-VECTOR",
+   "Renewal_Date__c": "2027-08-20",
+   "Triage_Account_Id__c": "ACC-008"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC009"
+   },
+   "Name": "Kite Analytics",
+   "Website": "https://kite.example",
+   "Type": "Customer",
+   "Industry": "Technology",
+   "BillingCountry": "United States",
+   "Tier__c": "Smb",
+   "VIP__c": false,
+   "ICP__c": true,
+   "ARR__c": 24000,
+   "Support_Slack_Channel__c": "C-KITE",
+   "Renewal_Date__c": "2027-02-05",
+   "Triage_Account_Id__c": "ACC-009"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC010"
+   },
+   "Name": "Atlas Manufacturing",
+   "Website": "https://atlasmfg.example",
+   "Type": "Customer",
+   "Industry": "Manufacturing",
+   "BillingCountry": "United States",
+   "Tier__c": "Strategic",
+   "VIP__c": true,
+   "ICP__c": true,
+   "ARR__c": 1200000,
+   "Support_Slack_Channel__c": "C-ATLAS",
+   "Renewal_Date__c": "2027-09-30",
+   "Triage_Account_Id__c": "ACC-010"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC011"
+   },
+   "Name": "Pinecone Foods",
+   "Website": "https://pineconefoods.example",
+   "Type": "Customer",
+   "Industry": "Food & Beverage",
+   "BillingCountry": "Germany",
+   "Tier__c": "Smb",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 9000,
+   "Support_Slack_Channel__c": "C-PINECONE",
+   "Renewal_Date__c": "2027-03-31",
+   "Triage_Account_Id__c": "ACC-011"
+  },
+  {
+   "attributes": {
+    "type": "Account",
+    "referenceId": "ACC012"
+   },
+   "Name": "Meridian Telecom",
+   "Website": "https://meridiantel.example",
+   "Type": "Customer",
+   "Industry": "Telecommunications",
+   "BillingCountry": "Singapore",
+   "Tier__c": "Enterprise",
+   "VIP__c": false,
+   "ICP__c": false,
+   "ARR__c": 260000,
+   "Support_Slack_Channel__c": "C-MERIDIAN",
+   "Renewal_Date__c": "2027-07-14",
+   "Triage_Account_Id__c": "ACC-012"
+  }
+ ]
+}

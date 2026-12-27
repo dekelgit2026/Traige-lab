@@ -1,0 +1,137 @@
+{
+  "name": "07 Ops alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ops-alert",
+        "responseMode": "onReceived",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "b309393a-f882-52a6-8159-858d21959538",
+      "name": "From LangSmith (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "n8n webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e81c15f7-a6c0-5728-8319-92b47c60b7e5",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst b = $input.first().json.body || $input.first().json;\nconst pick = (...k) => { for (const x of k) { if (b[x] !== undefined && b[x] !== null && b[x] !== '') return String(b[x]); } return ''; };\nconst name = pick('alert_rule_name', 'rule_name', 'alert_name', 'name', 'title') || 'LangSmith alert';\nconst detail = pick('description', 'message', 'text', 'summary');\nconst link = pick('url', 'alert_url', 'link', 'project_url');\nlet raw = ''; try { raw = JSON.stringify(b); } catch (e) { raw = ''; }\nconst text = ':rotating_light: *' + name + '*' + (detail ? '\\n' + detail.slice(0, 300) : '')\n  + (link ? '\\nOpen it: ' + link : '')\n  + '\\nRunbook: OPS.md, \"When the alert arrives\": 1 pause, 2 open the newest failed trace, 3 what changed, 4 roll back, 5 write it down.'\n  + (!detail && !link && raw ? '\\n`' + raw.slice(0, 300) + '`' : '');\nreturn [{ json: { text } }];\n"
+      },
+      "id": "87d12db8-2f16-5d70-afdc-c4a8223a3ec3",
+      "name": "Format alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.ops_channel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "6ef7699c-7bd1-5e2d-8fb4-21c3081e0bc8",
+      "name": "Slack: alert ops",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "From LangSmith (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Format alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format alert": {
+      "main": [
+        [
+          {
+            "node": "Slack: alert ops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

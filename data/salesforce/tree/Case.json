@@ -1,0 +1,48 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "K00"
+   },
+   "Subject": "SSO login loop after password reset",
+   "Status": "New",
+   "Priority": "High",
+   "Origin": "Email",
+   "AccountId": "@ACC002"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "K01"
+   },
+   "Subject": "Invoice shows wrong VAT rate",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Origin": "Email",
+   "AccountId": "@ACC004"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "K02"
+   },
+   "Subject": "How to export dashboard to PDF",
+   "Status": "New",
+   "Priority": "Low",
+   "Origin": "Email",
+   "AccountId": "@ACC009"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "K03"
+   },
+   "Subject": "API rate limit questions",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Origin": "Email",
+   "AccountId": "@ACC012"
+  }
+ ]
+}

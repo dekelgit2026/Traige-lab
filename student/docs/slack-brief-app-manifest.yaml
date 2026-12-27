@@ -1,0 +1,17 @@
+# Slack app for the lab's daily brief. It can post messages and nothing else.
+# api.slack.com/apps > Create New App > From a manifest > pick your workspace > paste this.
+display_information:
+  name: Ticket brief
+  description: Posts the most important ticket actions. It cannot read messages.
+features:
+  bot_user:
+    display_name: ticket-brief
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

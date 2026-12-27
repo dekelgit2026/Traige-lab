@@ -1,0 +1,5248 @@
+{
+ "total": 103,
+ "issues": [
+  {
+   "key": "SUP-101",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Plant overview page timeout again",
+    "description": "Plant overview page timeout again. Same thing as before, it keeps coming back.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-11-12T07:42:00+00:00",
+    "resolutiondate": "2026-11-15T08:25:20.507140+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "database connection pool exhaustion",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "customfield_10090": "4.1.0",
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-102",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Dashboard spinning forever at shift change",
+    "description": "Dashboard spinning forever at shift change. Same thing as before, it keeps coming back.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-12-03T16:33:00+00:00",
+    "resolutiondate": "2026-12-05T09:18:05.703567+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "database connection pool exhaustion",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "customfield_10090": "4.1.0",
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-103",
+   "fields": {
+    "summary": "[Brightpath Learning] Login loop with Google SSO",
+    "description": "Login loop with Google SSO. Same thing as before, it keeps coming back.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-11-23T11:16:00+00:00",
+    "resolutiondate": "2026-11-24T22:27:40.286351+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "identity provider config",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-104",
+   "fields": {
+    "summary": "[Quanta Retail] PayBridge webhook delays mark invoices unpaid",
+    "description": "Several customers affected; root cause at PayBridge.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "third-party",
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-12-11T14:14:00+00:00",
+    "resolutiondate": "2026-12-14T14:14:00+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "third-party webhook delay",
+    "customfield_10070": null,
+    "customfield_10080": "PayBridge",
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-105",
+   "fields": {
+    "summary": "[Meridian Telecom] Rate limit hit during nightly sync",
+    "description": "Our integration fails at night because of rate limits.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "To Do"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-12-04T14:05:00+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-012",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-106",
+   "fields": {
+    "summary": "[Kite Analytics] Rate limit hit during nightly sync",
+    "description": "Our integration fails at night because of rate limits.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "In Progress"
+    },
+    "labels": [
+     "acct-ACC-009"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-12-17T13:24:00+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-009",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-107",
+   "fields": {
+    "summary": "[Northwind Logistics] Export truncates at 10k rows",
+    "description": "Reported via Salesforce case.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-10-14T08:29:00+00:00",
+    "resolutiondate": "2026-10-20T08:29:00+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "data volume",
+    "customfield_10070": "500MOCK00000011",
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-108",
+   "fields": {
+    "summary": "[Vector Mobility] Webhook payload missing a field",
+    "description": "Webhook payload missing a field. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-11-24T00:04:09.008319+00:00",
+    "resolutiondate": "2026-12-01T20:00:07.620305+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "validation bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-109",
+   "fields": {
+    "summary": "[Northwind Logistics] 2FA code rejected once",
+    "description": "2FA code rejected once. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-07-08T01:18:32.440298+00:00",
+    "resolutiondate": "2026-07-10T14:45:43.235055+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "SSO attribute mapping",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-110",
+   "fields": {
+    "summary": "[Meridian Telecom] New admin can't see the user list",
+    "description": "New admin can't see the user list. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-06-29T11:03:43.014584+00:00",
+    "resolutiondate": "2026-06-30T22:03:34.635405+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-111",
+   "fields": {
+    "summary": "[Vector Mobility] iOS app shows blank screen after update",
+    "description": "iOS app shows blank screen after update. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-07-01T17:16:49.040851+00:00",
+    "resolutiondate": "2026-07-05T19:55:23.801105+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "layout bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-112",
+   "fields": {
+    "summary": "[Northwind Logistics] Excel export shows dates as numbers",
+    "description": "Excel export shows dates as numbers. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-10-14T18:17:53.331151+00:00",
+    "resolutiondate": "2026-10-22T15:30:41.591233+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "locale formatting",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-113",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Push notifications stopped on iPhone",
+    "description": "Push notifications stopped on iPhone. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-11-08T15:47:18.531224+00:00",
+    "resolutiondate": "2026-11-15T04:24:36.959149+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "email provider delay",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-114",
+   "fields": {
+    "summary": "[Helios Health] Shared report link asks for login",
+    "description": "Shared report link asks for login. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-07-25T09:27:54.029523+00:00",
+    "resolutiondate": "2026-08-04T06:27:44.009161+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "timezone handling",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-115",
+   "fields": {
+    "summary": "[Brightpath Learning] API docs example is outdated",
+    "description": "API docs example is outdated. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-08-24T03:49:14.644475+00:00",
+    "resolutiondate": "2026-09-02T00:34:09.178888+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "schema change",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-116",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Tablet layout cuts off buttons",
+    "description": "Tablet layout cuts off buttons. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-10-23T22:01:05.666637+00:00",
+    "resolutiondate": "2026-10-25T08:45:22.791856+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "OS update",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-117",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Webhook payload missing a field",
+    "description": "Webhook payload missing a field. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-09-21T03:24:47.433936+00:00",
+    "resolutiondate": "2026-09-24T02:57:35.058772+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "schema change",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-118",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Pagination cursor skips a record",
+    "description": "Pagination cursor skips a record. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-08-14T19:44:09.409259+00:00",
+    "resolutiondate": "2026-08-17T09:55:15.913939+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "validation bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-119",
+   "fields": {
+    "summary": "[Meridian Telecom] Shared report link asks for login",
+    "description": "Shared report link asks for login. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-08-24T02:23:09.818912+00:00",
+    "resolutiondate": "2026-09-02T00:50:57.978814+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "filter serialisation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-120",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] 2FA code rejected once",
+    "description": "2FA code rejected once. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-08-15T19:40:40.572802+00:00",
+    "resolutiondate": "2026-08-19T03:40:25.058574+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "email deliverability",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-121",
+   "fields": {
+    "summary": "[Orbit Fintech] CSV export missing last column",
+    "description": "CSV export missing last column. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-005"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-08-16T23:03:24.122209+00:00",
+    "resolutiondate": "2026-08-20T09:40:48.013629+00:00",
+    "customfield_10050": "ACC-005",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-122",
+   "fields": {
+    "summary": "[Pinecone Foods] SSO group mapping question",
+    "description": "SSO group mapping question. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-07-31T05:51:58.815491+00:00",
+    "resolutiondate": "2026-08-03T02:51:38.602667+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-123",
+   "fields": {
+    "summary": "[Meridian Telecom] User locked out after password change",
+    "description": "User locked out after password change. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-09-28T08:20:42.593864+00:00",
+    "resolutiondate": "2026-10-01T23:27:21.016099+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "SSO attribute mapping",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-124",
+   "fields": {
+    "summary": "[Brightpath Learning] Chart legend overlaps on small screens",
+    "description": "Chart legend overlaps on small screens. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-09-01T07:22:31.269501+00:00",
+    "resolutiondate": "2026-09-08T01:37:55.462418+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "cache invalidation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-125",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Reminder emails go to spam",
+    "description": "Reminder emails go to spam. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "To Do"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-12-19T03:13:46.906395+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-010",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "fixVersions": [],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-126",
+   "fields": {
+    "summary": "[Vector Mobility] Token refresh returns 500 sometimes",
+    "description": "Token refresh returns 500 sometimes. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-12-06T08:55:24.175542+00:00",
+    "resolutiondate": "2026-12-14T00:02:37.350939+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "token service bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-127",
+   "fields": {
+    "summary": "[Northwind Logistics] Question about seat proration",
+    "description": "Question about seat proration. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-11-11T15:38:18.708852+00:00",
+    "resolutiondate": "2026-11-17T13:13:13.454065+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "invoice template",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-128",
+   "fields": {
+    "summary": "[Meridian Telecom] Pagination cursor skips a record",
+    "description": "Pagination cursor skips a record. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-10-29T15:24:30.697727+00:00",
+    "resolutiondate": "2026-10-29T23:32:10.403250+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "pagination bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-129",
+   "fields": {
+    "summary": "[Northwind Logistics] API docs example is outdated",
+    "description": "API docs example is outdated. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-10-30T20:03:05.019500+00:00",
+    "resolutiondate": "2026-11-04T11:38:22.424195+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "pagination bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-130",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Session expires too quickly",
+    "description": "Session expires too quickly. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-09-28T18:06:24.670897+00:00",
+    "resolutiondate": "2026-10-08T04:37:27.497460+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "session policy",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-131",
+   "fields": {
+    "summary": "[Northwind Logistics] Shared report link asks for login",
+    "description": "Shared report link asks for login. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-12-05T15:38:42.468847+00:00",
+    "resolutiondate": "2026-12-15T08:37:57.280730+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "timezone handling",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-132",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Invite email never arrived",
+    "description": "Invite email never arrived. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-08-27T10:12:21.037146+00:00",
+    "resolutiondate": "2026-09-03T15:33:03.405330+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "user error",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-133",
+   "fields": {
+    "summary": "[Quanta Retail] Dashboard filter resets after refresh",
+    "description": "Dashboard filter resets after refresh. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-10-31T16:44:25.420141+00:00",
+    "resolutiondate": "2026-11-06T13:56:18.147743+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "cache invalidation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-134",
+   "fields": {
+    "summary": "[Helios Health] HubSpot sync skips new contacts",
+    "description": "HubSpot sync skips new contacts. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-07-01T21:35:27.515761+00:00",
+    "resolutiondate": "2026-07-10T16:00:01.989280+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "webhook retry bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-135",
+   "fields": {
+    "summary": "[Atlas Manufacturing] HubSpot sync skips new contacts",
+    "description": "HubSpot sync skips new contacts. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-10-14T15:18:46.661674+00:00",
+    "resolutiondate": "2026-10-23T12:50:18.743267+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "webhook retry bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-136",
+   "fields": {
+    "summary": "[Lumen Studios] CSV export missing last column",
+    "description": "CSV export missing last column. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-11-21T02:48:00.876972+00:00",
+    "resolutiondate": "2026-11-25T01:34:28.785497+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "locale formatting",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-137",
+   "fields": {
+    "summary": "[Meridian Telecom] Mobile app crashes on Android 15 settings page",
+    "description": "Mobile app crashes on Android 15 settings page. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "To Do"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-12-19T03:22:19.647672+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-012",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "fixVersions": [],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-138",
+   "fields": {
+    "summary": "[Vector Mobility] KPI tile rounds percentages wrong",
+    "description": "KPI tile rounds percentages wrong. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-09-01T12:27:35.973036+00:00",
+    "resolutiondate": "2026-09-07T16:45:04.769913+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "browser extension conflict",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-139",
+   "fields": {
+    "summary": "[Quanta Retail] Token refresh returns 500 sometimes",
+    "description": "Token refresh returns 500 sometimes. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-07-01T03:53:59.739518+00:00",
+    "resolutiondate": "2026-07-03T10:35:13.975553+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "validation bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-140",
+   "fields": {
+    "summary": "[Pinecone Foods] 2FA code rejected once",
+    "description": "2FA code rejected once. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-09-27T02:09:50.397150+00:00",
+    "resolutiondate": "2026-09-28T08:36:48.608500+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-141",
+   "fields": {
+    "summary": "[Quanta Retail] Monthly report totals don't match dashboard",
+    "description": "Monthly report totals don't match dashboard. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-08-28T05:38:30.314352+00:00",
+    "resolutiondate": "2026-09-02T03:05:53.878033+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "timezone handling",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-142",
+   "fields": {
+    "summary": "[Northwind Logistics] Invite email never arrived",
+    "description": "Invite email never arrived. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-10-24T18:42:27.440531+00:00",
+    "resolutiondate": "2026-10-27T16:11:28.987677+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-143",
+   "fields": {
+    "summary": "[Kite Analytics] 2FA code rejected once",
+    "description": "2FA code rejected once. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-009"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-07-16T06:55:43.111113+00:00",
+    "resolutiondate": "2026-07-22T13:02:39.056513+00:00",
+    "customfield_10050": "ACC-009",
+    "customfield_10060": "user error",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-144",
+   "fields": {
+    "summary": "[Vector Mobility] Monthly report totals don't match dashboard",
+    "description": "Monthly report totals don't match dashboard. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-10-08T04:40:59.983401+00:00",
+    "resolutiondate": "2026-10-09T12:15:11.543868+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-145",
+   "fields": {
+    "summary": "[Quanta Retail] Session expires too quickly",
+    "description": "Session expires too quickly. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "To Do"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-12-20T01:01:32.356962+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-004",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "fixVersions": [],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-146",
+   "fields": {
+    "summary": "[Lumen Studios] Dashboard widget shows stale numbers",
+    "description": "Dashboard widget shows stale numbers. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-09-30T07:56:44.665690+00:00",
+    "resolutiondate": "2026-10-06T04:09:51.462269+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "browser extension conflict",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-147",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Push notifications stopped on iPhone",
+    "description": "Push notifications stopped on iPhone. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-07-19T23:14:43.532607+00:00",
+    "resolutiondate": "2026-07-20T20:06:22.873401+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "spam filtering",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-148",
+   "fields": {
+    "summary": "[Quanta Retail] New admin can't see the user list",
+    "description": "New admin can't see the user list. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-09-12T14:18:24.142022+00:00",
+    "resolutiondate": "2026-09-19T21:19:43.902386+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-149",
+   "fields": {
+    "summary": "[Brightpath Learning] VAT number missing on invoice",
+    "description": "VAT number missing on invoice. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-07-01T15:59:48.647812+00:00",
+    "resolutiondate": "2026-07-03T18:25:46.024543+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "contact data",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-150",
+   "fields": {
+    "summary": "[Vector Mobility] CSV export missing last column",
+    "description": "CSV export missing last column. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-07-25T15:45:23.868229+00:00",
+    "resolutiondate": "2026-07-28T00:46:47.889437+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "data volume",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-151",
+   "fields": {
+    "summary": "[Northwind Logistics] Need a copy of last invoice",
+    "description": "Need a copy of last invoice. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-11-12T22:29:49.983950+00:00",
+    "resolutiondate": "2026-11-20T06:20:34.221380+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "billing data error",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-152",
+   "fields": {
+    "summary": "[Brightpath Learning] CSV export missing last column",
+    "description": "CSV export missing last column. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-10-30T12:32:43.945863+00:00",
+    "resolutiondate": "2026-11-02T01:55:34.498145+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-153",
+   "fields": {
+    "summary": "[Vector Mobility] HubSpot sync skips new contacts",
+    "description": "HubSpot sync skips new contacts. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-09-21T17:12:12.775776+00:00",
+    "resolutiondate": "2026-09-25T17:50:17.760209+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-154",
+   "fields": {
+    "summary": "[Pinecone Foods] Dashboard widget shows stale numbers",
+    "description": "Dashboard widget shows stale numbers. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-10-18T16:39:28.943374+00:00",
+    "resolutiondate": "2026-10-26T01:50:44.765057+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "timezone handling",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-155",
+   "fields": {
+    "summary": "[Lumen Studios] Tablet layout cuts off buttons",
+    "description": "Tablet layout cuts off buttons. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-08-10T14:21:00.349516+00:00",
+    "resolutiondate": "2026-08-12T15:05:22.223994+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "layout bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-156",
+   "fields": {
+    "summary": "[Meridian Telecom] Export to PDF cuts off the table",
+    "description": "Export to PDF cuts off the table. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-07-03T23:48:00.312898+00:00",
+    "resolutiondate": "2026-07-10T20:05:11.722594+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "job scheduler",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-157",
+   "fields": {
+    "summary": "[Vector Mobility] Mobile app crashes on Android 15 settings page",
+    "description": "Mobile app crashes on Android 15 settings page. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-07-11T01:01:17.022096+00:00",
+    "resolutiondate": "2026-07-13T19:02:29.577116+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "layout bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-158",
+   "fields": {
+    "summary": "[Helios Health] New admin can't see the user list",
+    "description": "New admin can't see the user list. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-12-09T20:24:46.103177+00:00",
+    "resolutiondate": "2026-12-17T02:17:27.421600+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "session policy",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-159",
+   "fields": {
+    "summary": "[Meridian Telecom] SSO group mapping question",
+    "description": "SSO group mapping question. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-08-28T19:36:43.005987+00:00",
+    "resolutiondate": "2026-08-30T06:45:37.792013+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "third-party API change",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-160",
+   "fields": {
+    "summary": "[Brightpath Learning] Zapier trigger not firing",
+    "description": "Zapier trigger not firing. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-11-02T11:02:30.100733+00:00",
+    "resolutiondate": "2026-11-03T13:48:57.801409+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "webhook retry bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-161",
+   "fields": {
+    "summary": "[Lumen Studios] Dark mode makes table headers unreadable",
+    "description": "Dark mode makes table headers unreadable. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-09-23T05:41:42.577159+00:00",
+    "resolutiondate": "2026-10-02T19:29:57.409063+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "browser extension conflict",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-162",
+   "fields": {
+    "summary": "[Northwind Logistics] Custom dashboard won't save layout",
+    "description": "Custom dashboard won't save layout. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-11-23T04:00:11.038642+00:00",
+    "resolutiondate": "2026-11-25T08:47:21.404686+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-163",
+   "fields": {
+    "summary": "[Helios Health] Reminder emails go to spam",
+    "description": "Reminder emails go to spam. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-07-30T16:23:45.669908+00:00",
+    "resolutiondate": "2026-08-05T19:47:18.579438+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "spam filtering",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-164",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Token refresh returns 500 sometimes",
+    "description": "Token refresh returns 500 sometimes. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-08-14T09:43:54.423270+00:00",
+    "resolutiondate": "2026-08-20T18:28:42.675453+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "token service bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-165",
+   "fields": {
+    "summary": "[Northwind Logistics] Session expires too quickly",
+    "description": "Session expires too quickly. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-11-17T12:20:25.899560+00:00",
+    "resolutiondate": "2026-11-19T04:45:25.774435+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "session policy",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-166",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Export file name has odd characters",
+    "description": "Export file name has odd characters. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-09-19T12:54:12.923296+00:00",
+    "resolutiondate": "2026-09-26T05:27:33.599150+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "data volume",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-167",
+   "fields": {
+    "summary": "[Vector Mobility] Push notifications stopped on iPhone",
+    "description": "Push notifications stopped on iPhone. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-09-14T18:56:36.900447+00:00",
+    "resolutiondate": "2026-09-22T01:18:18.145014+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "spam filtering",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-168",
+   "fields": {
+    "summary": "[Vector Mobility] Too many alert emails",
+    "description": "Too many alert emails. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-09-12T06:39:43.124443+00:00",
+    "resolutiondate": "2026-09-18T02:20:37.403819+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "push certificate expired",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-169",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Question about seat proration",
+    "description": "Question about seat proration. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-08-14T18:59:08.088601+00:00",
+    "resolutiondate": "2026-08-22T17:46:26.885423+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "how-to question",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-170",
+   "fields": {
+    "summary": "[Vector Mobility] SSO group mapping question",
+    "description": "SSO group mapping question. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-07-30T18:37:46.255127+00:00",
+    "resolutiondate": "2026-08-06T15:26:45.365561+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "third-party API change",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-171",
+   "fields": {
+    "summary": "[Kite Analytics] New admin can't see the user list",
+    "description": "New admin can't see the user list. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-009"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-12-10T06:49:14.739707+00:00",
+    "resolutiondate": "2026-12-12T11:10:04.927594+00:00",
+    "customfield_10050": "ACC-009",
+    "customfield_10060": "email deliverability",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-172",
+   "fields": {
+    "summary": "[Lumen Studios] Export file name has odd characters",
+    "description": "Export file name has odd characters. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-08-06T00:07:45.668909+00:00",
+    "resolutiondate": "2026-08-14T22:34:15.659120+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "locale formatting",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-173",
+   "fields": {
+    "summary": "[Meridian Telecom] Tablet layout cuts off buttons",
+    "description": "Tablet layout cuts off buttons. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-09-02T11:07:23.646590+00:00",
+    "resolutiondate": "2026-09-03T07:45:00.199885+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "OS update",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-174",
+   "fields": {
+    "summary": "[Quanta Retail] Request to change billing contact",
+    "description": "Request to change billing contact. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-12-10T18:19:33.567562+00:00",
+    "resolutiondate": "2026-12-19T21:31:44.608596+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "contact data",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-175",
+   "fields": {
+    "summary": "[Quanta Retail] CSV export missing last column",
+    "description": "CSV export missing last column. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-07-30T07:15:08.220911+00:00",
+    "resolutiondate": "2026-08-08T23:40:32.142477+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "job scheduler",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-176",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Dashboard filter resets after refresh",
+    "description": "Dashboard filter resets after refresh. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-07-18T04:22:35.437184+00:00",
+    "resolutiondate": "2026-07-24T03:22:34.298188+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "cache invalidation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-177",
+   "fields": {
+    "summary": "[Pinecone Foods] Shared report link asks for login",
+    "description": "Shared report link asks for login. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-08-07T08:46:31.012244+00:00",
+    "resolutiondate": "2026-08-11T04:45:54.283318+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "data pipeline lag",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-178",
+   "fields": {
+    "summary": "[Helios Health] Session expires too quickly",
+    "description": "Session expires too quickly. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-07-10T02:17:43.791135+00:00",
+    "resolutiondate": "2026-07-12T04:14:16.502431+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "user error",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-179",
+   "fields": {
+    "summary": "[Brightpath Learning] New admin can't see the user list",
+    "description": "New admin can't see the user list. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-10-21T13:55:48.820115+00:00",
+    "resolutiondate": "2026-10-24T23:29:38.454644+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "session policy",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-180",
+   "fields": {
+    "summary": "[Helios Health] Export file name has odd characters",
+    "description": "Export file name has odd characters. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-12-05T19:56:15.923289+00:00",
+    "resolutiondate": "2026-12-11T11:12:45.376605+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-181",
+   "fields": {
+    "summary": "[Vector Mobility] Session expires too quickly",
+    "description": "Session expires too quickly. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-09-05T10:51:43.597752+00:00",
+    "resolutiondate": "2026-09-05T18:33:52.643187+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "SSO attribute mapping",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-182",
+   "fields": {
+    "summary": "[Vector Mobility] Export to PDF cuts off the table",
+    "description": "Export to PDF cuts off the table. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-08-20T17:27:56.997302+00:00",
+    "resolutiondate": "2026-08-23T21:05:30.862320+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-183",
+   "fields": {
+    "summary": "[Meridian Telecom] Invoice address is wrong",
+    "description": "Invoice address is wrong. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-012"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-07-25T16:38:48.059209+00:00",
+    "resolutiondate": "2026-08-02T16:35:06.615383+00:00",
+    "customfield_10050": "ACC-012",
+    "customfield_10060": "contact data",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-184",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Mobile app crashes on Android 15 settings page",
+    "description": "Mobile app crashes on Android 15 settings page. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-08-02T04:59:34.410744+00:00",
+    "resolutiondate": "2026-08-08T06:25:36.964240+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "OS update",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-185",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Teams app shows wrong channel",
+    "description": "Teams app shows wrong channel. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "integrations"
+     }
+    ],
+    "created": "2026-09-06T00:20:58.284051+00:00",
+    "resolutiondate": "2026-09-08T15:32:00.409991+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "configuration",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-9",
+     "fields": {
+      "summary": "Integrations",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-186",
+   "fields": {
+    "summary": "[Kite Analytics] Pagination cursor skips a record",
+    "description": "Pagination cursor skips a record. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-009"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-10-02T21:31:07.233846+00:00",
+    "resolutiondate": "2026-10-09T18:09:00.456262+00:00",
+    "customfield_10050": "ACC-009",
+    "customfield_10060": "documentation gap",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-187",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Invite email never arrived",
+    "description": "Invite email never arrived. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "login"
+     }
+    ],
+    "created": "2026-08-22T06:22:33.933243+00:00",
+    "resolutiondate": "2026-08-29T17:20:21.189726+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-2",
+     "fields": {
+      "summary": "Sign-in and SSO",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-188",
+   "fields": {
+    "summary": "[Orbit Fintech] Too many alert emails",
+    "description": "Too many alert emails. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-005"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-11-16T03:41:08.090278+00:00",
+    "resolutiondate": "2026-11-24T19:22:39.707741+00:00",
+    "customfield_10050": "ACC-005",
+    "customfield_10060": "spam filtering",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.1.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-189",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Scheduled export ran twice",
+    "description": "Scheduled export ran twice. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-07-28T21:06:49.654902+00:00",
+    "resolutiondate": "2026-08-03T20:43:17.012896+00:00",
+    "customfield_10050": "ACC-007",
+    "customfield_10060": "data volume",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-190",
+   "fields": {
+    "summary": "[Atlas Manufacturing] Excel export shows dates as numbers",
+    "description": "Excel export shows dates as numbers. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-010"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-09-20T21:01:46.898459+00:00",
+    "resolutiondate": "2026-09-26T17:01:26.672775+00:00",
+    "customfield_10050": "ACC-010",
+    "customfield_10060": "locale formatting",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-191",
+   "fields": {
+    "summary": "[Brightpath Learning] Tablet layout cuts off buttons",
+    "description": "Tablet layout cuts off buttons. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-003"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-07-02T01:32:24.834744+00:00",
+    "resolutiondate": "2026-07-06T06:34:07.070194+00:00",
+    "customfield_10050": "ACC-003",
+    "customfield_10060": "OS update",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-192",
+   "fields": {
+    "summary": "[Northwind Logistics] Dashboard filter resets after refresh",
+    "description": "Dashboard filter resets after refresh. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-07-31T20:14:44.513765+00:00",
+    "resolutiondate": "2026-08-03T17:41:27.976726+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "cache invalidation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-193",
+   "fields": {
+    "summary": "[Pinecone Foods] Report scheduler timezone wrong",
+    "description": "Report scheduler timezone wrong. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "reports"
+     }
+    ],
+    "created": "2026-09-13T23:51:34.720408+00:00",
+    "resolutiondate": "2026-09-16T19:40:01.617769+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "permission setup",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-8",
+     "fields": {
+      "summary": "Reporting",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-194",
+   "fields": {
+    "summary": "[Helios Health] Scheduled export ran twice",
+    "description": "Scheduled export ran twice. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "export"
+     }
+    ],
+    "created": "2026-08-02T23:46:14.511719+00:00",
+    "resolutiondate": "2026-08-08T18:39:07.860952+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "file naming",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-3",
+     "fields": {
+      "summary": "Data export",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-195",
+   "fields": {
+    "summary": "[Pinecone Foods] Need a copy of last invoice",
+    "description": "Need a copy of last invoice. Reported by the customer.",
+    "issuetype": {
+     "name": "Task"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-011"
+    ],
+    "components": [
+     {
+      "name": "billing"
+     }
+    ],
+    "created": "2026-08-19T02:27:11.760604+00:00",
+    "resolutiondate": "2026-08-24T02:02:28.783080+00:00",
+    "customfield_10050": "ACC-011",
+    "customfield_10060": "billing data error",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-5",
+     "fields": {
+      "summary": "Billing and invoices",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-196",
+   "fields": {
+    "summary": "[Vector Mobility] Chart legend overlaps on small screens",
+    "description": "Chart legend overlaps on small screens. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-008"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-09-03T03:31:06.773087+00:00",
+    "resolutiondate": "2026-09-10T10:14:04.418450+00:00",
+    "customfield_10050": "ACC-008",
+    "customfield_10060": "cache invalidation",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-197",
+   "fields": {
+    "summary": "[Quanta Retail] Custom dashboard won't save layout",
+    "description": "Custom dashboard won't save layout. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-08-03T00:47:17.981591+00:00",
+    "resolutiondate": "2026-08-04T08:06:20.295591+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "timezone handling",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-198",
+   "fields": {
+    "summary": "[Northwind Logistics] Offline mode loses draft notes",
+    "description": "Offline mode loses draft notes. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-001"
+    ],
+    "components": [
+     {
+      "name": "mobile"
+     }
+    ],
+    "created": "2026-09-21T23:11:03.038526+00:00",
+    "resolutiondate": "2026-09-26T02:35:59.367667+00:00",
+    "customfield_10050": "ACC-001",
+    "customfield_10060": "offline cache bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-7",
+     "fields": {
+      "summary": "Mobile app",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.2"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-199",
+   "fields": {
+    "summary": "[Lumen Studios] API returns 400 for valid date filter",
+    "description": "API returns 400 for valid date filter. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Low"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-006"
+    ],
+    "components": [
+     {
+      "name": "api"
+     }
+    ],
+    "created": "2026-12-11T05:15:09.832116+00:00",
+    "resolutiondate": "2026-12-12T13:19:57.990441+00:00",
+    "customfield_10050": "ACC-006",
+    "customfield_10060": "validation bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-4",
+     "fields": {
+      "summary": "Public API",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-200",
+   "fields": {
+    "summary": "[Helios Health] Dashboard widget shows stale numbers",
+    "description": "Dashboard widget shows stale numbers. Reported by the customer.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "dashboard"
+     }
+    ],
+    "created": "2026-08-16T17:31:32.370554+00:00",
+    "resolutiondate": "2026-08-26T06:28:30.248904+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "front-end bug",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "parent": {
+     "key": "SUP-1",
+     "fields": {
+      "summary": "Dashboard performance",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.0.1"
+     }
+    ],
+    "fixVersions": [
+     {
+      "name": "4.1.0"
+     }
+    ],
+    "customfield_10090": null,
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-201",
+   "fields": {
+    "summary": "[Helios Health] Weekly summary messages sent twice since 4.2.0",
+    "description": "Customers receive the weekly summary two times. Started with the digest v2 release.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "High"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-002"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-12-04T10:03:00+00:00",
+    "resolutiondate": "2026-12-19T10:03:00+00:00",
+    "customfield_10050": "ACC-002",
+    "customfield_10060": "release 4.2.0 regression: notification digest v2",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "customfield_10090": "4.2.0",
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "issuelinks": []
+   }
+  },
+  {
+   "key": "SUP-202",
+   "fields": {
+    "summary": "[Quanta Retail] Duplicate weekly summary messages every Monday",
+    "description": "Same defect as the first report.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "Done"
+    },
+    "labels": [
+     "acct-ACC-004"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-12-09T07:48:00+00:00",
+    "resolutiondate": "2026-12-19T07:48:00+00:00",
+    "customfield_10050": "ACC-004",
+    "customfield_10060": "release 4.2.0 regression: notification digest v2",
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "customfield_10090": "4.2.0",
+    "fixVersions": [
+     {
+      "name": "4.2.1"
+     }
+    ],
+    "issuelinks": [
+     {
+      "type": {
+       "name": "Duplicate"
+      },
+      "outwardIssue": {
+       "key": "SUP-201"
+      }
+     }
+    ],
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ]
+   }
+  },
+  {
+   "key": "SUP-203",
+   "fields": {
+    "summary": "[Cedar & Pine Legal] Weekly summary preview garbled on phones",
+    "description": "Digest v2 preview is broken in the mobile layout.",
+    "issuetype": {
+     "name": "Bug"
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "status": {
+     "name": "In Progress"
+    },
+    "labels": [
+     "acct-ACC-007"
+    ],
+    "components": [
+     {
+      "name": "notifications"
+     }
+    ],
+    "created": "2026-12-12T08:43:00+00:00",
+    "resolutiondate": null,
+    "customfield_10050": "ACC-007",
+    "customfield_10060": null,
+    "customfield_10070": null,
+    "customfield_10080": null,
+    "customfield_10090": "4.2.0",
+    "fixVersions": [
+     {
+      "name": "4.2.2"
+     }
+    ],
+    "parent": {
+     "key": "SUP-6",
+     "fields": {
+      "summary": "Notification digest",
+      "issuetype": {
+       "name": "Epic"
+      }
+     }
+    },
+    "versions": [
+     {
+      "name": "4.2.0"
+     }
+    ],
+    "issuelinks": []
+   }
+  }
+ ]
+}

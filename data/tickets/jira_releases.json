@@ -1,0 +1,57 @@
+{
+ "project": "SUP",
+ "releases": [
+  {
+   "name": "4.0.0",
+   "releaseDate": "2026-06-16",
+   "released": true,
+   "description": "Platform 4.0"
+  },
+  {
+   "name": "4.0.1",
+   "releaseDate": "2026-07-21",
+   "released": true,
+   "description": "Maintenance release"
+  },
+  {
+   "name": "4.0.2",
+   "releaseDate": "2026-08-25",
+   "released": true,
+   "description": "Maintenance release"
+  },
+  {
+   "name": "4.1.0",
+   "releaseDate": "2026-10-13",
+   "released": true,
+   "description": "Feature: Query engine v2",
+   "feature": "Query engine v2",
+   "epic": "SUP-1"
+  },
+  {
+   "name": "4.1.1",
+   "releaseDate": "2026-11-03",
+   "released": true,
+   "description": "Maintenance release"
+  },
+  {
+   "name": "4.2.0",
+   "releaseDate": "2026-12-01",
+   "released": true,
+   "description": "Feature: Notification digest v2",
+   "feature": "Notification digest v2",
+   "epic": "SUP-6"
+  },
+  {
+   "name": "4.2.1",
+   "releaseDate": "2026-12-19",
+   "released": true,
+   "description": "Hotfix: duplicate weekly summaries"
+  },
+  {
+   "name": "4.2.2",
+   "releaseDate": "2027-01-12",
+   "released": false,
+   "description": "Planned: digest v2 mobile preview fix"
+  }
+ ]
+}

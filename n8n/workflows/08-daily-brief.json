@@ -1,0 +1,170 @@
+{
+  "name": "08 Daily brief",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "ba15ac71-e78e-5417-846c-536f4b2ea39c",
+      "name": "Weekdays at 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4ee72e1e-25e2-5dcb-b0dd-9979d7a7612e",
+      "name": "Test it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "6b1034b4-d978-5dc3-802b-fcb425d09890",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').first().json.service_url }}/v1/insights?limit=5",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "d44747f9-b2db-539e-871d-3fd2c71c1b6a",
+      "name": "Service: action queue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.ops_channel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "14f60018-9c5b-5ada-8921-5a4443bcdf61",
+      "name": "Slack: post the brief",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack ask bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Weekdays at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Service: action queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: action queue": {
+      "main": [
+        [
+          {
+            "node": "Slack: post the brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test it now": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

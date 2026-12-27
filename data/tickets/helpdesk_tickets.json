@@ -1,0 +1,1349 @@
+{
+ "exported_at": "2026-12-22T17:00:00+00:00",
+ "tickets": [
+  {
+   "ticket_id": "HD-5001",
+   "requester": "support@atlasmfg.example",
+   "subject": "Plant dashboard times out",
+   "body": "Plant dashboard times out. Same thing as before, it keeps coming back.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-10-21T16:35:00+00:00",
+   "solved_at": "2026-10-24T14:37:19.426160+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "database connection pool exhaustion",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5002",
+   "requester": "support@atlasmfg.example",
+   "subject": "Dashboard spinning forever at shift change",
+   "body": "Dashboard spinning forever at shift change. Same thing as before, it keeps coming back.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-11-05T15:16:00+00:00",
+   "solved_at": "2026-11-07T01:18:48.231074+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "database connection pool exhaustion",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5003",
+   "requester": "support@atlasmfg.example",
+   "subject": "Plant dashboard times out",
+   "body": "Plant dashboard times out. Same thing as before, it keeps coming back.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-11-19T09:48:00+00:00",
+   "solved_at": "2026-11-20T16:03:34.545418+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "database connection pool exhaustion",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5004",
+   "requester": "support@atlasmfg.example",
+   "subject": "Plant overview page timeout again",
+   "body": "Plant overview page timeout again. Our operations director is asking whether we should look at alternatives.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-11T07:42:00+00:00",
+   "solved_at": "2026-12-14T00:06:34.720314+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "database connection pool exhaustion",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5005",
+   "requester": "support@atlasmfg.example",
+   "subject": "Production dashboard not loading",
+   "body": "Production dashboard not loading. This is the tenth time. We are reviewing other vendors before renewal.",
+   "severity": 2,
+   "state": "open",
+   "opened_at": "2026-12-20T12:16:00+00:00",
+   "solved_at": null,
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": null,
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5006",
+   "requester": "support@brightpath.example",
+   "subject": "SSO redirect loop for staff",
+   "body": "SSO redirect loop for staff. Same thing as before, it keeps coming back.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-11-15T12:16:00+00:00",
+   "solved_at": "2026-11-17T18:41:41.652001+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "identity provider config",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5007",
+   "requester": "support@brightpath.example",
+   "subject": "Teachers stuck in SSO login loop",
+   "body": "Teachers stuck in SSO login loop. Same thing as before, it keeps coming back.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-08T11:08:00+00:00",
+   "solved_at": "2026-12-10T12:58:47.455422+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "identity provider config",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5008",
+   "requester": "support@brightpath.example",
+   "subject": "Login loop with Google SSO",
+   "body": "Login loop with Google SSO. Frustrated, the term starts soon.",
+   "severity": 2,
+   "state": "open",
+   "opened_at": "2026-12-19T09:10:00+00:00",
+   "solved_at": null,
+   "tags": [
+    "login"
+   ],
+   "root_cause": null,
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5009",
+   "requester": "support@quanta.example",
+   "subject": "Payments marked unpaid although customer paid",
+   "body": "Invoices stay unpaid for hours; payment confirmation arrives late.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-06T12:00:00+00:00",
+   "solved_at": "2026-12-07T02:50:12.505671+00:00",
+   "tags": [
+    "billing",
+    "paybridge"
+   ],
+   "root_cause": "third-party webhook delay",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5010",
+   "requester": "support@lumenstudios.example",
+   "subject": "Payments marked unpaid although customer paid",
+   "body": "Invoices stay unpaid for hours; payment confirmation arrives late.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-07T15:49:00+00:00",
+   "solved_at": "2026-12-09T00:36:04.838025+00:00",
+   "tags": [
+    "billing",
+    "paybridge"
+   ],
+   "root_cause": "third-party webhook delay",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5011",
+   "requester": "support@helioshealth.example",
+   "subject": "Payments marked unpaid although customer paid",
+   "body": "Invoices stay unpaid for hours; payment confirmation arrives late.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-11T10:47:00+00:00",
+   "solved_at": "2026-12-12T21:40:04.703977+00:00",
+   "tags": [
+    "billing",
+    "paybridge"
+   ],
+   "root_cause": "third-party webhook delay",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5012",
+   "requester": "support@orbitfin.example",
+   "subject": "API returns 429 too many requests",
+   "body": "Our integration fails at night because of rate limits.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-27T10:32:00+00:00",
+   "solved_at": "2026-11-29T10:32:00+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "rate limiting",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5013",
+   "requester": "support@kite.example",
+   "subject": "API returns 429 too many requests",
+   "body": "Our integration fails at night because of rate limits.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-12-02T10:10:00+00:00",
+   "solved_at": "2026-12-04T10:10:00+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "rate limiting",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5014",
+   "requester": "support@northwind.example",
+   "subject": "Export still missing rows",
+   "body": "Customer chased again.",
+   "severity": 2,
+   "state": "pending",
+   "opened_at": "2026-12-12T14:34:00+00:00",
+   "solved_at": null,
+   "tags": [
+    "export"
+   ],
+   "root_cause": null,
+   "related": [
+    "SUP-107"
+   ]
+  },
+  {
+   "ticket_id": "HD-5015",
+   "requester": "admin@helioshealth.example",
+   "subject": "Token refresh returns 500 sometimes",
+   "body": "Token refresh returns 500 sometimes. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-10T04:47:38.398564+00:00",
+   "solved_at": "2026-08-16T03:05:19.048206+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "token service bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5016",
+   "requester": "admin@kite.example",
+   "subject": "Monthly report totals don't match dashboard",
+   "body": "Monthly report totals don't match dashboard. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-17T22:01:29.184435+00:00",
+   "solved_at": "2026-09-19T05:46:02.436254+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5017",
+   "requester": "ops@vectormobility.example",
+   "subject": "Report scheduler timezone wrong",
+   "body": "Report scheduler timezone wrong. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-26T13:55:36.666051+00:00",
+   "solved_at": "2026-11-29T05:28:52.781602+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "filter serialisation",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5018",
+   "requester": "ops@brightpath.example",
+   "subject": "Invoice address is wrong",
+   "body": "Invoice address is wrong. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-12T07:47:24.985486+00:00",
+   "solved_at": "2026-11-17T20:06:52.506394+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "billing data error",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5019",
+   "requester": "ops@quanta.example",
+   "subject": "Scheduled export ran twice",
+   "body": "Scheduled export ran twice. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-08-29T14:03:39.352008+00:00",
+   "solved_at": "2026-09-03T02:46:50.316611+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "file naming",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5020",
+   "requester": "it@helioshealth.example",
+   "subject": "CSV export missing last column",
+   "body": "CSV export missing last column. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-07-16T17:53:09.545159+00:00",
+   "solved_at": "2026-07-26T00:07:31.427786+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "locale formatting",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5021",
+   "requester": "admin@helioshealth.example",
+   "subject": "User locked out after password change",
+   "body": "User locked out after password change. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-14T00:24:02.735005+00:00",
+   "solved_at": "2026-10-16T09:31:01.812325+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "session policy",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5022",
+   "requester": "support@quanta.example",
+   "subject": "iOS app shows blank screen after update",
+   "body": "iOS app shows blank screen after update. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-14T07:31:42.236529+00:00",
+   "solved_at": "2026-09-16T13:45:48.119473+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "layout bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5023",
+   "requester": "support@brightpath.example",
+   "subject": "Export file name has odd characters",
+   "body": "Export file name has odd characters. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-30T16:16:38.608369+00:00",
+   "solved_at": "2026-08-05T08:10:45.242293+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "front-end bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5024",
+   "requester": "it@pineconefoods.example",
+   "subject": "Monthly report totals don't match dashboard",
+   "body": "Monthly report totals don't match dashboard. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-01T22:49:01.162322+00:00",
+   "solved_at": "2026-10-04T20:50:26.231245+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "filter serialisation",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5025",
+   "requester": "ops@pineconefoods.example",
+   "subject": "Export to PDF cuts off the table",
+   "body": "Export to PDF cuts off the table. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-07-24T04:46:15.617340+00:00",
+   "solved_at": "2026-07-29T15:11:48.776938+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "file naming",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5026",
+   "requester": "admin@meridiantel.example",
+   "subject": "Reminder emails go to spam",
+   "body": "Reminder emails go to spam. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-11-21T14:20:40.224331+00:00",
+   "solved_at": "2026-11-28T20:06:07.656928+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "configuration",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5027",
+   "requester": "support@pineconefoods.example",
+   "subject": "HubSpot sync skips new contacts",
+   "body": "HubSpot sync skips new contacts. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-01T16:45:29.462164+00:00",
+   "solved_at": "2026-07-10T21:51:08.124617+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5028",
+   "requester": "support@quanta.example",
+   "subject": "API returns 400 for valid date filter",
+   "body": "API returns 400 for valid date filter. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-25T18:26:46.354245+00:00",
+   "solved_at": "2026-07-30T09:16:29.423849+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "schema change",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5029",
+   "requester": "ops@quanta.example",
+   "subject": "Slack notification link broken",
+   "body": "Slack notification link broken. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-17T12:24:06.606132+00:00",
+   "solved_at": "2026-08-19T23:25:27.776460+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "spam filtering",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5030",
+   "requester": "admin@meridiantel.example",
+   "subject": "Excel export shows dates as numbers",
+   "body": "Excel export shows dates as numbers. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-17T08:26:23.927808+00:00",
+   "solved_at": "2026-11-23T07:54:38.952823+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "file naming",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5031",
+   "requester": "support@northwind.example",
+   "subject": "Export file name has odd characters",
+   "body": "Export file name has odd characters. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-28T10:10:42.467920+00:00",
+   "solved_at": "2026-10-01T08:24:03.200938+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "locale formatting",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5032",
+   "requester": "admin@helioshealth.example",
+   "subject": "iOS app shows blank screen after update",
+   "body": "iOS app shows blank screen after update. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-11-17T05:29:16.247068+00:00",
+   "solved_at": "2026-11-20T03:15:40.447985+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "OS update",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5033",
+   "requester": "support@northwind.example",
+   "subject": "Push notifications stopped on iPhone",
+   "body": "Push notifications stopped on iPhone. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-10T09:07:48.007953+00:00",
+   "solved_at": "2026-08-17T02:01:46.613654+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "configuration",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5034",
+   "requester": "support@brightpath.example",
+   "subject": "Request to change billing contact",
+   "body": "Request to change billing contact. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-06-26T01:13:29.645928+00:00",
+   "solved_at": "2026-07-05T20:07:47.767167+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "billing data error",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5035",
+   "requester": "it@meridiantel.example",
+   "subject": "Report scheduler timezone wrong",
+   "body": "Report scheduler timezone wrong. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-12-15T15:24:57.505568+00:00",
+   "solved_at": "2026-12-18T17:37:33.427171+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "data pipeline lag",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5036",
+   "requester": "support@meridiantel.example",
+   "subject": "Zapier trigger not firing",
+   "body": "Zapier trigger not firing. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-17T14:41:30.995574+00:00",
+   "solved_at": "2026-07-26T18:20:38.686607+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "sync cursor bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5037",
+   "requester": "admin@pineconefoods.example",
+   "subject": "Push notifications stopped on iPhone",
+   "body": "Push notifications stopped on iPhone. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-07-30T16:29:01.250958+00:00",
+   "solved_at": "2026-08-01T06:23:23.030704+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "push certificate expired",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5038",
+   "requester": "support@orbitfin.example",
+   "subject": "SSO group mapping question",
+   "body": "SSO group mapping question. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-07T11:39:53.282389+00:00",
+   "solved_at": "2026-10-14T02:30:08.751435+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "webhook retry bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5039",
+   "requester": "ops@meridiantel.example",
+   "subject": "Chart legend overlaps on small screens",
+   "body": "Chart legend overlaps on small screens. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-11-01T23:35:38.142078+00:00",
+   "solved_at": "2026-11-07T11:27:09.373713+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "query plan regression",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5040",
+   "requester": "it@kite.example",
+   "subject": "Teams app shows wrong channel",
+   "body": "Teams app shows wrong channel. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-29T14:47:09.420237+00:00",
+   "solved_at": "2026-10-30T18:54:45.807310+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "webhook retry bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5041",
+   "requester": "ops@atlasmfg.example",
+   "subject": "Monthly report totals don't match dashboard",
+   "body": "Monthly report totals don't match dashboard. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-12-09T06:35:43.109682+00:00",
+   "solved_at": "2026-12-10T10:06:26.146024+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "data pipeline lag",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5042",
+   "requester": "ops@vectormobility.example",
+   "subject": "Calendar sync duplicates events",
+   "body": "Calendar sync duplicates events. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-23T11:56:27.109810+00:00",
+   "solved_at": "2026-11-01T06:12:47.944028+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5043",
+   "requester": "admin@kite.example",
+   "subject": "Question about seat proration",
+   "body": "Question about seat proration. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-10-19T16:22:40.750544+00:00",
+   "solved_at": "2026-10-24T14:35:20.156098+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "invoice template",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5044",
+   "requester": "admin@meridiantel.example",
+   "subject": "VAT number missing on invoice",
+   "body": "VAT number missing on invoice. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-09T22:10:58.973011+00:00",
+   "solved_at": "2026-09-19T16:11:47.071963+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "billing data error",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5045",
+   "requester": "ops@orbitfin.example",
+   "subject": "Chart legend overlaps on small screens",
+   "body": "Chart legend overlaps on small screens. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-07-01T10:45:22.058358+00:00",
+   "solved_at": "2026-07-07T16:56:21.081303+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "front-end bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5046",
+   "requester": "ops@orbitfin.example",
+   "subject": "Teams app shows wrong channel",
+   "body": "Teams app shows wrong channel. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-12-08T01:37:36.987886+00:00",
+   "solved_at": "2026-12-08T19:48:26.931728+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "third-party API change",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5047",
+   "requester": "admin@orbitfin.example",
+   "subject": "Report builder drops a filter on save",
+   "body": "Report builder drops a filter on save. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-08T11:47:17.516741+00:00",
+   "solved_at": "2026-09-13T02:21:56.038296+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "data pipeline lag",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5048",
+   "requester": "admin@quanta.example",
+   "subject": "Report scheduler timezone wrong",
+   "body": "Report scheduler timezone wrong. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-11-17T05:54:43.858240+00:00",
+   "solved_at": "2026-11-20T08:16:56.946553+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "timezone handling",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5049",
+   "requester": "support@kite.example",
+   "subject": "iOS app shows blank screen after update",
+   "body": "iOS app shows blank screen after update. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-11-24T01:35:48.494512+00:00",
+   "solved_at": "2026-12-01T19:45:32.435354+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "offline cache bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5050",
+   "requester": "it@lumenstudios.example",
+   "subject": "Too many alert emails",
+   "body": "Too many alert emails. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-08-22T06:14:41.590601+00:00",
+   "solved_at": "2026-08-28T10:39:24.946423+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "push certificate expired",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5051",
+   "requester": "admin@meridiantel.example",
+   "subject": "Offline mode loses draft notes",
+   "body": "Offline mode loses draft notes. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-22T15:37:46.272130+00:00",
+   "solved_at": "2026-09-30T20:33:44.422508+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "offline cache bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5052",
+   "requester": "ops@helioshealth.example",
+   "subject": "Custom dashboard won't save layout",
+   "body": "Custom dashboard won't save layout. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-31T07:12:57.992912+00:00",
+   "solved_at": "2026-11-01T20:39:36.540928+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "browser extension conflict",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5053",
+   "requester": "it@northwind.example",
+   "subject": "Too many alert emails",
+   "body": "Too many alert emails. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-14T21:01:29.822116+00:00",
+   "solved_at": "2026-09-21T18:51:44.244746+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "push certificate expired",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5054",
+   "requester": "ops@cedarpine.example",
+   "subject": "Reminder emails go to spam",
+   "body": "Reminder emails go to spam. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-02T14:51:51.535404+00:00",
+   "solved_at": "2026-10-06T06:35:10.554628+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "spam filtering",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5055",
+   "requester": "support@meridiantel.example",
+   "subject": "Email digest arrives late",
+   "body": "Email digest arrives late. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-17T19:54:03.950616+00:00",
+   "solved_at": "2026-10-24T16:24:59.375446+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "spam filtering",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5056",
+   "requester": "it@kite.example",
+   "subject": "Excel export shows dates as numbers",
+   "body": "Excel export shows dates as numbers. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-17T13:55:25.256112+00:00",
+   "solved_at": "2026-09-20T12:16:17.455033+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "front-end bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5057",
+   "requester": "admin@helioshealth.example",
+   "subject": "Excel export shows dates as numbers",
+   "body": "Excel export shows dates as numbers. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-07-22T00:09:29.723432+00:00",
+   "solved_at": "2026-07-29T04:44:34.280388+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "data volume",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5058",
+   "requester": "admin@vectormobility.example",
+   "subject": "Zapier trigger not firing",
+   "body": "Zapier trigger not firing. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-30T08:56:13.079471+00:00",
+   "solved_at": "2026-11-06T13:09:16.084016+00:00",
+   "tags": [
+    "integrations"
+   ],
+   "root_cause": "configuration",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5059",
+   "requester": "ops@helioshealth.example",
+   "subject": "Need a copy of last invoice",
+   "body": "Need a copy of last invoice. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-11-22T01:21:59.465251+00:00",
+   "solved_at": "2026-11-24T11:11:49.664725+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "invoice template",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5060",
+   "requester": "support@kite.example",
+   "subject": "Report scheduler timezone wrong",
+   "body": "Report scheduler timezone wrong. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-31T07:11:29.831986+00:00",
+   "solved_at": "2026-11-04T17:20:44.992848+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5061",
+   "requester": "support@orbitfin.example",
+   "subject": "Request to change billing contact",
+   "body": "Request to change billing contact. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-06T10:04:31.965873+00:00",
+   "solved_at": "2026-09-11T20:04:54.746626+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "invoice template",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5062",
+   "requester": "support@orbitfin.example",
+   "subject": "Push notifications stopped on iPhone",
+   "body": "Push notifications stopped on iPhone. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-22T21:48:39.856569+00:00",
+   "solved_at": "2026-08-30T22:00:28.092620+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "email provider delay",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5063",
+   "requester": "support@brightpath.example",
+   "subject": "Question about seat proration",
+   "body": "Question about seat proration. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-12T14:03:35.093273+00:00",
+   "solved_at": "2026-09-22T09:53:14.531505+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "how-to question",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5064",
+   "requester": "support@vectormobility.example",
+   "subject": "Invite email never arrived",
+   "body": "Invite email never arrived. Reported by the customer.",
+   "severity": 1,
+   "state": "solved",
+   "opened_at": "2026-08-21T10:27:57.212326+00:00",
+   "solved_at": "2026-08-27T00:42:31.736823+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "session policy",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5065",
+   "requester": "it@atlasmfg.example",
+   "subject": "Webhook payload missing a field",
+   "body": "Webhook payload missing a field. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-08T00:29:21.919608+00:00",
+   "solved_at": "2026-08-14T13:12:16.604644+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "validation bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5066",
+   "requester": "support@pineconefoods.example",
+   "subject": "Dashboard filter resets after refresh",
+   "body": "Dashboard filter resets after refresh. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-10T21:18:54.354680+00:00",
+   "solved_at": "2026-07-19T07:07:11.166373+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "query plan regression",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5067",
+   "requester": "admin@helioshealth.example",
+   "subject": "Question about seat proration",
+   "body": "Question about seat proration. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-17T10:45:40.862249+00:00",
+   "solved_at": "2026-07-23T13:20:09.254802+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "invoice template",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5068",
+   "requester": "admin@meridiantel.example",
+   "subject": "iOS app shows blank screen after update",
+   "body": "iOS app shows blank screen after update. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-20T07:07:15.440791+00:00",
+   "solved_at": "2026-09-21T10:21:19.917569+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "OS update",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5069",
+   "requester": "ops@helioshealth.example",
+   "subject": "Report scheduler timezone wrong",
+   "body": "Report scheduler timezone wrong. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-27T13:55:35.837109+00:00",
+   "solved_at": "2026-11-05T19:50:28.161238+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5070",
+   "requester": "support@orbitfin.example",
+   "subject": "Webhook payload missing a field",
+   "body": "Webhook payload missing a field. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-12T02:15:24.709374+00:00",
+   "solved_at": "2026-11-16T18:04:04.251182+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "pagination bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5071",
+   "requester": "it@cedarpine.example",
+   "subject": "New admin can't see the user list",
+   "body": "New admin can't see the user list. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-08-21T13:42:05.968130+00:00",
+   "solved_at": "2026-08-26T18:32:30.987897+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "session policy",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5072",
+   "requester": "ops@northwind.example",
+   "subject": "Dashboard widget shows stale numbers",
+   "body": "Dashboard widget shows stale numbers. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-06T15:54:45.725968+00:00",
+   "solved_at": "2026-10-07T10:53:05.374117+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "browser extension conflict",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5073",
+   "requester": "ops@orbitfin.example",
+   "subject": "New admin can't see the user list",
+   "body": "New admin can't see the user list. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-11-19T13:11:38.243274+00:00",
+   "solved_at": "2026-11-20T23:56:45.569052+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "SSO attribute mapping",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5074",
+   "requester": "it@quanta.example",
+   "subject": "Invoice address is wrong",
+   "body": "Invoice address is wrong. Reported by the customer.",
+   "severity": 2,
+   "state": "solved",
+   "opened_at": "2026-07-03T06:09:35.191599+00:00",
+   "solved_at": "2026-07-05T07:39:12.056856+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "contact data",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5075",
+   "requester": "it@atlasmfg.example",
+   "subject": "Chart legend overlaps on small screens",
+   "body": "Chart legend overlaps on small screens. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-09-18T18:12:05.249127+00:00",
+   "solved_at": "2026-09-25T12:09:56.714029+00:00",
+   "tags": [
+    "dashboard"
+   ],
+   "root_cause": "browser extension conflict",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5076",
+   "requester": "ops@meridiantel.example",
+   "subject": "Export file name has odd characters",
+   "body": "Export file name has odd characters. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-08-01T21:34:12.813003+00:00",
+   "solved_at": "2026-08-07T00:09:24.136342+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "front-end bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5077",
+   "requester": "admin@orbitfin.example",
+   "subject": "Excel export shows dates as numbers",
+   "body": "Excel export shows dates as numbers. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-11T02:50:27.162804+00:00",
+   "solved_at": "2026-08-12T05:09:59.340190+00:00",
+   "tags": [
+    "export"
+   ],
+   "root_cause": "locale formatting",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5078",
+   "requester": "it@quanta.example",
+   "subject": "Offline mode loses draft notes",
+   "body": "Offline mode loses draft notes. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-10-28T17:27:51.541751+00:00",
+   "solved_at": "2026-11-07T04:20:43.443908+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "OS update",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5079",
+   "requester": "it@kite.example",
+   "subject": "API docs example is outdated",
+   "body": "API docs example is outdated. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-09-06T09:19:33.579097+00:00",
+   "solved_at": "2026-09-11T23:30:33.537310+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "token service bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5080",
+   "requester": "ops@helioshealth.example",
+   "subject": "Report builder drops a filter on save",
+   "body": "Report builder drops a filter on save. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-14T05:27:50.470813+00:00",
+   "solved_at": "2026-08-17T08:53:10.075325+00:00",
+   "tags": [
+    "reports"
+   ],
+   "root_cause": "timezone handling",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5081",
+   "requester": "ops@lumenstudios.example",
+   "subject": "Mobile app crashes on Android 15 settings page",
+   "body": "Mobile app crashes on Android 15 settings page. Reported by the customer.",
+   "severity": 2,
+   "state": "open",
+   "opened_at": "2026-12-20T12:43:57.409935+00:00",
+   "solved_at": null,
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": null,
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5082",
+   "requester": "admin@meridiantel.example",
+   "subject": "Invite email never arrived",
+   "body": "Invite email never arrived. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-03T19:27:20.502235+00:00",
+   "solved_at": "2026-10-06T07:59:07.466235+00:00",
+   "tags": [
+    "login"
+   ],
+   "root_cause": "permission setup",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5083",
+   "requester": "it@atlasmfg.example",
+   "subject": "VAT number missing on invoice",
+   "body": "VAT number missing on invoice. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-10-30T15:00:27.789869+00:00",
+   "solved_at": "2026-11-04T20:47:53.248805+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "billing data error",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5084",
+   "requester": "support@helioshealth.example",
+   "subject": "Request to change billing contact",
+   "body": "Request to change billing contact. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-08-30T23:07:58.038961+00:00",
+   "solved_at": "2026-09-06T08:57:43.338745+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "billing data error",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5085",
+   "requester": "ops@lumenstudios.example",
+   "subject": "Webhook payload missing a field",
+   "body": "Webhook payload missing a field. Reported by the customer.",
+   "severity": 4,
+   "state": "solved",
+   "opened_at": "2026-06-26T05:20:53.810583+00:00",
+   "solved_at": "2026-06-29T09:08:49.370449+00:00",
+   "tags": [
+    "api"
+   ],
+   "root_cause": "pagination bug",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5086",
+   "requester": "it@kite.example",
+   "subject": "Request to change billing contact",
+   "body": "Request to change billing contact. Reported by the customer.",
+   "severity": 1,
+   "state": "solved",
+   "opened_at": "2026-08-03T23:51:46.942091+00:00",
+   "solved_at": "2026-08-12T11:53:38.070164+00:00",
+   "tags": [
+    "billing"
+   ],
+   "root_cause": "how-to question",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5087",
+   "requester": "ops@helioshealth.example",
+   "subject": "Tablet layout cuts off buttons",
+   "body": "Tablet layout cuts off buttons. Reported by the customer.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-07-20T13:47:34.940716+00:00",
+   "solved_at": "2026-07-27T11:13:15.632447+00:00",
+   "tags": [
+    "mobile"
+   ],
+   "root_cause": "mobile release regression",
+   "related": []
+  },
+  {
+   "ticket_id": "HD-5088",
+   "requester": "support@pineconefoods.example",
+   "subject": "Staff received the weekly summary twice",
+   "body": "Following up on the case.",
+   "severity": 3,
+   "state": "pending",
+   "opened_at": "2026-12-11T07:17:00+00:00",
+   "solved_at": null,
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": null,
+   "related": [
+    "SUP-201"
+   ]
+  },
+  {
+   "ticket_id": "HD-5089",
+   "requester": "support@helioshealth.example",
+   "subject": "Weekly summary sent two times",
+   "body": "Reported by IT.",
+   "severity": 3,
+   "state": "solved",
+   "opened_at": "2026-12-05T03:16:00+00:00",
+   "solved_at": "2026-12-20T12:52:00+00:00",
+   "tags": [
+    "notifications"
+   ],
+   "root_cause": "release 4.2.0 regression: notification digest v2",
+   "related": [
+    "SUP-201"
+   ]
+  }
+ ]
+}

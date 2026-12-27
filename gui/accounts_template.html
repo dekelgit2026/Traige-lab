@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--__REFRESH__-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer health: unified tickets</title>
+<meta name="description" content="Customer tickets from Salesforce, Jira and a helpdesk in one place, with suggested actions. All data is invented sample data.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ebee,#0c0d0f);--panel:light-dark(#fff,#17191d);--soft:light-dark(#f4f5f7,#1e2126);
+--ink:light-dark(#111316,#f1f2f4);--mute:light-dark(#555b63,#a0a6af);--line:light-dark(#d9dce1,#2c3037);
+--sig:#ffd400;--onsig:#111316;--acc:light-dark(#111316,#ffd400);--accbg:light-dark(#fff1a3,#332d08);
+--board:#101114;--board2:#1b1d22;--bink:#f5f5f2;--bmute:#a3a7ae;
+--hot:light-dark(#c02a17,#ff7a66);--hotbg:light-dark(#fde7e3,#3b1813);--warn:light-dark(#8a5a00,#f2b63d);--warnbg:light-dark(#fdf0d0,#36280b);
+--ok:light-dark(#1f6d3c,#74cf93);--okbg:light-dark(#e0f3e6,#12301d);--chip:light-dark(#e8eaed,#262a30);
+--sf:light-dark(#0b6cbf,#3987e5);--jira:light-dark(#c0357f,#d55181);--hd:light-dark(#9a5b00,#c98500);
+--sign:Bahnschrift,"DIN Alternate","Barlow","Roboto Condensed","Arial Narrow",sans-serif;--ease:cubic-bezier(.2,.75,.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+h1,h2,h3,.fig b,.big2,.kpi b,.brand,.nav button{font-family:var(--sign)}
+h1{margin:0;font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.01em}
+h2{margin:0;font-size:21px;line-height:1.2;font-weight:650}h3{margin:0 0 8px;font-size:15px;font-weight:650}
+.hidden{display:none!important}.muted,.note{color:var(--mute)}.note{font-size:13px;margin:3px 0 12px}.empty{padding:26px;text-align:center;color:var(--mute)}
+/* signboard */
+.sign{position:sticky;top:0;z-index:25;background:var(--board);color:var(--bink);display:flex;align-items:stretch;gap:6px 20px;padding:0 clamp(12px,2.6vw,34px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:650;white-space:nowrap;padding:11px 0}.brand i{display:grid;place-items:center;width:34px;height:34px;background:var(--sig);color:var(--onsig);border-radius:4px}
+.nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav button{position:relative;flex:none;border:0;background:none;color:var(--bmute);padding:0 15px;min-height:58px;font-size:16.5px;white-space:nowrap;transition:color .2s}
+.nav button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav button:hover{color:var(--bink)}.nav button.on{color:var(--bink)}.nav button.on::after{transform:none}.nav button:focus-visible{outline-offset:-4px;box-shadow:none}
+.cnt{display:inline-block;margin-left:7px;padding:0 6px;border-radius:3px;background:var(--sig);color:var(--onsig);font-size:13px;font-weight:700;line-height:19px}
+.tools{display:flex;align-items:center;gap:7px}.tools button{border:1px solid #43474f;background:none;color:var(--bmute);border-radius:4px;padding:5px 10px;font-size:12.5px;white-space:nowrap}.tools button:hover{color:var(--bink);border-color:var(--bmute)}
+.top{padding:26px clamp(12px,2.6vw,34px) 4px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}.top p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.top-right{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1 1 480px;justify-content:flex-end}
+main{padding:16px clamp(12px,2.6vw,34px) 44px}.stack{display:flex;flex-direction:column;gap:16px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:3px;font-weight:600;color:var(--mute);transition:background .2s,color .2s}.seg button:hover{color:var(--ink)}.seg button.on{background:var(--sig);color:var(--onsig)}
+.find{position:relative;flex:1 1 230px;max-width:340px}.find input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 38px 8px 12px;min-height:40px}
+.find kbd{position:absolute;right:9px;top:9px;font:600 11.5px/20px ui-monospace,Consolas,monospace;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 6px}
+.found{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 5px);min-width:300px;background:var(--panel);border:1px solid var(--line);border-radius:5px;box-shadow:0 18px 44px -16px rgba(0,0,0,.5);padding:4px;max-height:360px;overflow:auto}
+.found div{padding:8px 10px;border-radius:3px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.found small{color:var(--mute);white-space:nowrap}.found div[aria-selected=true]{background:var(--accbg)}
+.card{background:var(--panel);border-radius:6px;padding:20px 22px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.c75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cardhd{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start}
+/* departures board */
+.board{background:var(--board);color:var(--bink);border-radius:6px;padding:14px 20px 8px}
+.board .bh{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;margin-bottom:8px}.board h2{font-size:clamp(19px,1.9vw,24px);line-height:1.15}.board h2 em{font-style:normal;color:var(--sig)}
+.bbtn{border:0;background:var(--sig);color:var(--onsig);font-weight:650;border-radius:4px;padding:8px 15px;transition:transform .15s}.bbtn:hover{transform:translateY(-1px)}.bbtn.alt{background:var(--board2);color:var(--bink)}
+.brow{display:grid;grid-template-columns:52px 210px minmax(0,1fr) 128px 74px;gap:16px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #2b2e35;background:none;color:inherit;padding:7px 6px;transition:background .2s}
+button.brow:hover{background:var(--board2)}.brow.head{color:var(--bmute);font-size:12.5px;padding:5px 6px;border-top:0}.brow .w{font-size:15.5px;line-height:1.3}.brow .o{color:var(--bmute)}.brow .m{font-family:var(--sign);font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.brow .d{color:var(--sig);font-weight:650;font-size:14px}.brow .n{font-family:var(--sign);font-weight:600;font-size:17px;line-height:1.2}
+#rows.turn{animation:turn .18s var(--ease)}@keyframes turn{from{transform:translateY(5px)}}
+/* figures */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;border-radius:6px;overflow:hidden}
+.kpi{background:var(--panel);padding:16px 18px;display:flex;flex-direction:column}.kpi .lab{color:var(--mute);font-size:13.5px}.kpi .fig{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.kpi b{font-size:44px;line-height:1.08;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.kpi small{color:var(--mute);font-size:12.5px;margin-top:3px}
+.delta{font-size:12.5px;font-weight:650}.delta.bad{color:var(--hot)}.delta.good{color:var(--ok)}.delta.same{color:var(--mute);font-weight:500}
+.spark{overflow:visible;margin-bottom:9px}.spark path{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark circle{fill:var(--sig);stroke:var(--ink);stroke-width:1.5}
+.big2{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1}
+/* charts */
+svg text{fill:var(--mute);font:12px "Segoe UI",system-ui,sans-serif}svg text.k{fill:var(--ink);font-weight:600}svg .grid{stroke:var(--line);stroke-width:1}.halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.scrollx{overflow-x:auto}.flow{min-width:680px;display:block}.flow .rb{fill:none;opacity:.32;transition:opacity .2s}.flow .pt{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 34;animation:run 3.4s linear infinite;opacity:.9;pointer-events:none;transition:opacity .2s}@keyframes run{to{stroke-dashoffset:-34.1}}
+.flow .nd{cursor:default}.flow.f .rb:not(.lit),.flow.f .pt:not(.lit){opacity:.05}.flow.f .rb.lit{opacity:.6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-bottom:8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bub{transition:opacity .2s;cursor:pointer}.bub circle{stroke:var(--panel);stroke-width:2;fill-opacity:.82;transition:fill-opacity .2s}.bub:hover circle{fill-opacity:1}.run:hover .bub:not(:hover){opacity:.35}
+.col .x{stroke:var(--ink);stroke-width:1.5;opacity:0}.col.h .x{opacity:1}.area{stroke:var(--panel);stroke-width:2}
+.heat{display:grid;grid-template-columns:104px repeat(12,minmax(20px,1fr));gap:3px;min-width:460px;align-items:center;font-size:13px}.heat b{font:600 12.5px/28px var(--sign);text-align:center;border-radius:3px;transition:transform .15s}.heat b:hover{transform:scale(1.14)}.heat small{color:var(--mute);font-size:11px;text-align:center;white-space:nowrap}
+.tip{position:fixed;z-index:40;pointer-events:none;background:var(--board);color:var(--bink);border:1px solid #43474f;border-radius:4px;padding:8px 11px;font-size:13px;line-height:1.5;opacity:0;transition:opacity .12s;max-width:270px}.tip b{display:block}
+#detail,#tDetail{overflow-x:auto}
+details.tbl{margin-top:10px;font-size:13px;color:var(--mute)}details.tbl summary{cursor:pointer}details.tbl div{max-height:240px;overflow:auto}
+/* labels */
+.badge,.pill,.flag,.mgd,.chip{display:inline-block;font-size:12px;font-weight:650;padding:1px 8px;border-radius:3px;white-space:nowrap}.badge::first-letter{text-transform:uppercase}
+.high,.pill.hot,.flag.hot,.flag.sla{background:var(--hotbg);color:var(--hot)}.medium,.pill.warn,.flag.warn,.mgd.no{background:var(--warnbg);color:var(--warn)}.low,.pill.ok{background:var(--okbg);color:var(--ok)}.flag.rec{background:var(--accbg);color:var(--ink)}.flag.link,.mgd.yes{background:var(--chip);color:var(--mute)}.flag{margin:3px 4px 0 0;font-size:11.5px}
+.src-salesforce{--s:var(--sf)}.src-jira{--s:var(--jira)}.src-helpdesk{--s:var(--hd)}
+.chip{background:var(--chip)}.chip::before,.tid::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--s,var(--mute));margin-right:6px}
+.tid{font-weight:650;white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--s) 60%,transparent)}.tid::after{content:"↗";margin-left:3px;color:var(--mute);display:inline-block;transition:transform .2s;text-decoration:none}.tid:hover{text-decoration-color:var(--s)}.tid:hover::after{transform:translate(2px,-2px);color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:6px 12px;font-size:13px;font-weight:650;align-self:flex-start;text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}.btn:hover{background:var(--sig);border-color:var(--sig);color:var(--onsig)}.btn:active,.bbtn:active{transform:scale(.97)}.btn.go{background:var(--sig);border-color:var(--sig);color:var(--onsig)}
+.p{font-weight:700}.P1{color:var(--hot)}.P2{color:var(--warn)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+/* shared blocks */
+.alerts,.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.alert,.rel,.group,.box{background:var(--soft);border-radius:5px;padding:14px 16px}.alert{display:flex;flex-direction:column;gap:8px}.alert .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.alert b{font-size:16px}.alert .facts b{font-size:inherit}.alert ul{margin:0;padding-left:18px}.alert .btn{margin-top:auto}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:13px}.facts b{color:var(--ink);font-weight:650}
+.stat{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:13.5px}.stat span{color:var(--mute)}
+.hbar{display:grid;grid-template-columns:134px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:5px 0}.hbar .t{height:14px;background:var(--chip);border-radius:2px;overflow:hidden}.hbar .t i{display:block;height:100%}.hbar b{text-align:right}
+.group{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}.group .meta{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;color:var(--mute);font-size:13px}.group .note{margin:0}
+.rel{border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .2s}.rel:hover{background:var(--accbg)}.rel>b{font:650 19px var(--sign)}.rel .note{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mute);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr{transition:background .15s}tbody tr:hover{background:var(--soft)}
+.filters,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.filters select,.filters input,.chips select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 10px;min-height:38px}.filters input{flex:1 1 200px}
+.wrap,.tgrid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px}.list,.tlist{padding:6px;max-height:calc(100vh - 210px);overflow:auto;position:sticky;top:74px;align-self:start}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px}.row,.trow{padding:10px 12px;border-radius:4px;cursor:pointer;transition:background .15s}.row:hover,.trow:hover{background:var(--soft)}.row.on,.trow.on{background:var(--accbg)}.row small{color:var(--mute);grid-column:1/-1}.trow{display:flex;flex-direction:column;gap:2px}.trow .l1{display:flex;justify-content:space-between;gap:8px}.trow small{color:var(--mute)}
+.detail{display:flex;flex-direction:column;gap:18px}.dhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between}.dhead p{margin:4px 0 0;color:var(--mute)}
+.score{display:flex;align-items:center;gap:12px}.ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:650 20px var(--sign);background:conic-gradient(var(--c) calc(var(--v)*1%),var(--chip) 0)}.ring i{width:46px;height:46px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal}
+.reasons{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.reasons li{padding:8px 12px;border-radius:4px;background:var(--soft)}.escalate{padding:11px 14px;border-radius:4px;background:var(--hotbg);color:var(--hot);font-weight:600}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.sel{outline:2px solid var(--sig)}.reachbox{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;padding:15px 17px;border-radius:5px;background:var(--accbg)}.reachbox .note{margin:0}
+/* actions */
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;border-radius:6px;overflow:hidden}.agent{border:0;text-align:left;background:var(--panel);padding:13px 15px;display:flex;flex-direction:column;gap:3px;transition:background .2s}.agent:hover{background:var(--soft)}.agent.on{background:var(--sig);color:var(--onsig)}.agent.on small{color:inherit}.agent b{font:650 16px var(--sign);display:flex;justify-content:space-between;gap:8px}.agent small{color:var(--mute);line-height:1.35}
+.act{background:var(--panel);border-radius:6px;padding:17px 20px;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:6px 18px;scroll-margin-top:80px}.act .ring{--c:var(--sig)}.act h3{font-size:19px;margin:0}.act ul{margin:7px 0;padding-left:18px}.act .do{font-weight:600;margin:7px 0 10px}.act .bt{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.act .rt{text-align:right;color:var(--mute);font-size:13px}.act .rt b{display:block;color:var(--ink);font:650 22px var(--sign)}.act .tk{display:flex;flex-wrap:wrap;gap:5px 15px}
+.act.off{opacity:.55}.act.off ul,.act.off .do,.act.off .tk{display:none}.act.aim{animation:aim 1.8s ease-out}@keyframes aim{0%,40%{box-shadow:0 0 0 4px var(--sig)}}.draft{margin-top:12px}.draft textarea{width:100%;min-height:150px;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:11px 13px;resize:vertical}
+.duehd{display:flex;gap:10px;align-items:baseline;margin:8px 0 -4px}.prog{height:8px;background:var(--chip);border-radius:2px;overflow:hidden;flex:1;min-width:120px}.prog i{display:block;height:100%;background:var(--sig);transition:width .5s var(--ease)}
+/* network story map */
+.ngrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:16px;align-items:start}.map{position:relative;display:grid;grid-template-columns:3fr 4fr 3fr;gap:0 clamp(46px,7vw,108px);min-width:720px;padding-top:6px}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lane{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-around;gap:9px;padding-top:30px}.lane h3{position:absolute;top:0;left:0;color:var(--mute);margin:0;font-weight:500}
+.node{border:0;border-radius:4px;background:var(--soft);text-align:left;padding:9px 12px;display:flex;flex-direction:column;gap:1px;transition:opacity .35s,background .35s,color .35s,transform .35s var(--ease);line-height:1.3}.node b{font-weight:650}.node small{color:var(--mute)}.node:hover{background:var(--accbg)}.node.lit{background:var(--sig);color:var(--onsig);transform:scale(1.035)}.node.lit small{color:inherit}.node.k-cause{background:var(--board);color:var(--bink)}.node.k-cause small{color:var(--bmute)}.node.k-cause.lit{background:var(--sig);color:var(--onsig)}.node.k-cause.lit small{color:inherit}.map.f .node:not(.lit):not(.near){opacity:.5}
+.lk{fill:none;stroke:var(--mute);opacity:.28;transition:opacity .35s}.lk.o{stroke:var(--hot);opacity:.42}.map.f .lk{opacity:.12}.map.f .lk.lit{opacity:.75}.lp{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 26;opacity:0}.lp.lit{opacity:1;animation:run2 1.5s linear infinite}@keyframes run2{to{stroke-dashoffset:-26.1}}
+.story{position:sticky;top:74px;background:var(--board);color:var(--bink);border-radius:6px;padding:20px 22px}.story .note{color:var(--bmute)}.story .beat{min-height:190px}.story .beat h2{font-size:25px;margin:4px 0 10px}.story .beat p{font-size:15.5px;margin:0 0 10px}.story .step{color:var(--sig);font-weight:650}
+.dots{display:flex;gap:4px;margin:14px 0}.dots button{flex:1;height:18px;border:0;background:none;padding:6px 0}.dots i{display:block;height:6px;border-radius:1px;background:#3a3e46;overflow:hidden}.dots i::after{content:"";display:block;height:100%;width:0;background:var(--sig)}.dots .past i::after,.dots .now i::after{width:100%}.dots.play .now i::after{animation:fillx 5s linear}@keyframes fillx{from{width:0}}
+.story .ctl{display:flex;gap:7px;flex-wrap:wrap}.slist{display:flex;flex-direction:column;margin-top:18px}.slist button{border:0;border-top:1px solid #2b2e35;background:none;text-align:left;padding:9px 4px;color:var(--bmute);transition:color .2s}.slist button:hover,.slist .on{color:var(--bink)}.slist .on{font-weight:650}
+.toast{position:fixed;z-index:50;right:20px;bottom:20px;max-width:360px;background:var(--board);color:var(--bink);border-radius:5px;padding:14px 18px;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);animation:toast .5s var(--ease) both}.toast b{display:block}.toast small{color:var(--sig);font-weight:700}.toast .note{color:var(--bmute)}
+.livedot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:8px;animation:beat 2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}}
+/* architecture */
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:14px}.lan{position:relative;display:flex;flex-direction:column;gap:7px}.lan h3{color:var(--mute);font-weight:500;margin:0 0 2px}.lan+.lan::before{content:"→";position:absolute;left:-26px;top:calc(50% + 4px);font-size:20px;line-height:1;color:var(--mute)}
+.part{background:var(--soft);border-radius:4px;padding:6px 12px;line-height:1.3;transition:background .35s,color .35s,transform .35s var(--ease)}.part b{display:block;font-weight:650}.part small{color:var(--mute)}.part.lit{background:var(--sig);color:var(--onsig);transform:scale(1.03)}.part.lit small{color:inherit}
+.wfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:2px;border-radius:6px;overflow:hidden}.wfs button{border:0;text-align:left;background:var(--panel);padding:11px 12px;display:flex;flex-direction:column;gap:3px;transition:background .2s}.wfs button:hover{background:var(--soft)}.wfs button.on{background:var(--sig);color:var(--onsig)}.wfs b{font:650 16px/1.25 var(--sign)}.wfs small{color:var(--mute);margin-top:auto}.wfs .on small{color:inherit}.wfs small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mute)}.wfs .s-on i{background:var(--ok)}.wfs .s-hand i{background:var(--sf)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:16px;align-items:start}.cv{position:relative;overflow:auto;max-height:560px;margin-top:12px;background:var(--soft);border-radius:5px}.cv .in{position:relative}.cv svg{position:absolute;inset:0;pointer-events:none}
+.wire{fill:none;stroke:var(--mute);stroke-width:1.5;opacity:.45;transition:opacity .3s}.wire.done{stroke:var(--ink);stroke-width:2.5;opacity:.9}
+.stp{position:absolute;width:118px;border:0;background:none;padding:0;text-align:center;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:9px;transition:opacity .3s}.stp.dim{opacity:.4}.stp span{overflow-wrap:anywhere}
+.bb{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;font-size:17px;font-weight:700;font-style:normal;line-height:1;background:var(--kb);color:var(--kf);transition:box-shadow .3s,transform .3s var(--ease)}.stp:hover .bb{transform:scale(1.1)}.stp.now{opacity:1;font-weight:650}.stp.now .bb{transform:scale(1.18);box-shadow:0 0 0 3px var(--soft),0 0 0 7px var(--sig)}
+.k-start{--kb:#ffd400;--kf:#111316}.k-prep{--kb:light-dark(#d3d7dd,#454b55);--kf:var(--ink)}.k-service{--kb:light-dark(#111316,#f1f2f4);--kf:light-dark(#fff,#111316)}.k-check{--kb:light-dark(#8a5a00,#f2b63d);--kf:light-dark(#fff,#111316)}.k-person{--kb:light-dark(#c02a17,#ff7a66);--kf:light-dark(#fff,#111316)}.k-outside{--kb:light-dark(#0b6cbf,#3987e5);--kf:#fff}.k-handoff{--kb:light-dark(#1f6d3c,#74cf93);--kf:light-dark(#fff,#111316)}
+.dotgo{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--sig);border:3px solid var(--ink);z-index:3;pointer-events:none;opacity:0}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px 18px;margin-top:16px}.keys button{border:0;background:none;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:4px;border-radius:4px;align-items:start;font-size:13px;line-height:1.35}.keys button:hover,.keys button.on{background:var(--accbg)}.keys .bb{width:30px;height:30px;font-size:14px}.keys b{display:block}.keys small{color:var(--mute);font-size:12.5px}
+.story pre{font:13px/1.55 ui-monospace,Consolas,monospace;background:var(--board2);border-radius:4px;padding:11px 13px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:84px}.story .kd{display:flex;gap:9px;align-items:center;color:var(--bmute);font-size:13px;margin-bottom:8px}.story .kd .bb{width:26px;height:26px;font-size:12px}.story .k-service{--kb:#f1f2f4;--kf:#111316}.story .k-prep{--kb:#454b55;--kf:#fff}
+.lesson{border-top:1px solid #2b2e35;margin-top:16px;padding-top:12px;font-size:14px;color:var(--bmute)}.lesson b{color:var(--sig)}
+@media (max-height:1000px) and (min-width:981px){.part small,#arMap .note{display:none}.part{padding:5px 12px}#arMap{padding:14px 22px;scroll-margin-top:66px}.lanes{margin-top:8px}.cv{max-height:calc(100vh - 560px);min-height:250px}.story .beat{min-height:0}.story{padding:16px 20px}}
+dialog.rec{width:min(900px,94vw);height:min(720px,88vh);border:0;border-radius:6px;padding:0;background:var(--panel);color:var(--ink)}dialog.rec::backdrop{background:rgba(0,0,0,.55)}dialog.rec iframe{width:100%;height:calc(100% - 46px);border:0}dialog.rec .btn{margin:6px 10px;float:right}
+/* entrance: once, when a page opens. Never while filtering, never on a live reload. */
+.enter>*>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}.enter .rb,.enter .lk{stroke-dasharray:1;animation:draw 1.1s .3s ease-out both}.enter .bub{animation:pop .5s calc(.3s + var(--n)*45ms) var(--ease) both;transform-box:fill-box;transform-origin:center}.enter .area{animation:up .8s .2s var(--ease) both;transform-origin:0 190px}.enter .bar{animation:up .6s calc(.2s + var(--n)*30ms) var(--ease) both;transform-origin:0 150px}.enter .heat b{animation:fade .5s calc(var(--n)*5ms + .2s) both}
+@property --v{syntax:"<number>";inherits:true;initial-value:0}.ring.new{animation:fill .9s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(0)}}@keyframes up{from{transform:scaleY(0)}}@keyframes fade{from{opacity:0}}@keyframes fill{from{--v:0}}@keyframes toast{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:1180px){.brow{grid-template-columns:52px 210px minmax(0,1fr) 74px}.brow .o{display:none}.tools #print{display:none}}
+@media (max-width:980px){.cols,.c75,.wrap,.tgrid,.ngrid,.agrid{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lan:nth-child(3)::before{display:none}.list,.tlist{position:static;max-height:300px}.story{position:static;order:-1}.brand span{display:none}.sign{gap:10px}.top-right{justify-content:flex-start}
+.brow{grid-template-columns:52px minmax(0,1fr) 70px;gap:2px 12px}.brow .w{grid-column:1/-1;order:5}.brow.head{display:none}}
+@media (max-width:560px){.lanes{grid-template-columns:1fr;gap:18px}.lan+.lan::before{display:none}.card,.board{padding:16px 14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:13px}.kpi b{font-size:32px}.kpi .spark{display:none}.cmp{grid-template-columns:1fr}.find{max-width:none;flex-basis:100%}.nav button{padding:0 10px;font-size:15px}.tools{display:none}.act{grid-template-columns:minmax(0,1fr) auto;padding:15px}.act .ring{display:none}.act>div:nth-child(2){grid-column:1/-1;grid-row:2}.act .rt{grid-column:1/-1;text-align:left}}
+@media print{.sign,.find,#cov,.btn,.bbtn,details.tbl,.tools{display:none!important}.card,.alert,.act{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow .pt{display:none}}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="brand"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg></i><span>Customer health</span></div>
+  <div class="nav" id="tabs" role="tablist" aria-label="View">
+    <button data-view="exec" role="tab" aria-controls="v-exec">Executive</button>
+    <button data-view="act" role="tab" aria-controls="v-act">Actions</button>
+    <button data-view="ops" role="tab" aria-controls="v-ops">Operations</button>
+    <button data-view="trace" role="tab" aria-controls="v-trace">Traces</button>
+    <button data-view="net" role="tab" aria-controls="v-net">Network</button>
+    <button data-view="acct" role="tab" aria-controls="v-acct">Accounts</button>
+    <button data-view="arch" role="tab" aria-controls="v-arch">Architecture</button>
+  </div>
+  <div class="tools"><button id="theme" type="button">Theme: auto</button><button id="print" type="button">Print or PDF</button></div>
+</header>
+<div class="top">
+  <div><h1 id="title">Executive</h1><p><span id="subtitle"></span> Invented sample data as of <span id="asof"></span>.</p></div>
+  <div class="top-right">
+    <div class="find" role="combobox" aria-expanded="false" aria-haspopup="listbox"><input id="find" type="search" placeholder="Find a customer or ticket" aria-label="Find a customer or ticket" autocomplete="off"><kbd aria-hidden="true">/</kbd><div class="found hidden" id="found" role="listbox"></div></div>
+    <div class="seg" id="cov" role="group" aria-label="Account coverage"><button class="on" data-cov="all">All accounts</button><button data-cov="managed">Managed</button><button data-cov="pooled">Non-managed</button></div>
+  </div>
+</div>
+<main>
+  <section id="v-exec"></section>
+  <section id="v-act" class="hidden"></section>
+  <section id="v-ops" class="hidden"></section>
+  <section id="v-trace" class="hidden"></section>
+  <section id="v-net" class="hidden"></section>
+  <section id="v-acct" class="hidden"></section>
+  <section id="v-arch" class="hidden"></section>
+</main>
+<div class="tip" id="tip" role="status"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TODAY = new Date(D.as_of), DAY = 864e5;
+const COL = {high:'var(--hot)', medium:'var(--warn)', low:'var(--ok)'};
+const SRC = {
+  salesforce: {label:'Salesforce', role:'Customer cases', owner:'Support'},
+  jira: {label:'Jira', role:'Engineering bugs', owner:'Engineering'},
+  helpdesk: {label:'Helpdesk', role:'Helpdesk requests', owner:'Support'}};
+const SRCS = Object.keys(SRC);
+const fmt = iso => iso ? new Date(iso).toLocaleDateString(undefined, {month:'short', day:'numeric'}) : '';
+const money = n => n >= 1e6 ? '$' + Number((n / 1e6).toFixed(2)) + 'M' : '$' + Math.round(n / 1e3) + 'k';
+const ageDays = iso => Math.max(0, Math.floor((TODAY - new Date(iso)) / DAY));
+const daysTo = iso => Math.ceil((new Date(iso) - TODAY) / DAY);
+const sum = (xs, f = x => x) => xs.reduce((n, x) => n + f(x), 0);
+const median = xs => { if (!xs.length) return null; const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const isOpen = t => t.status !== 'resolved';
+const owner = a => a.csm || a.supervisor;
+
+D.byId = Object.fromEntries(D.accounts.map(a => [a.id, a]));
+$('#asof').textContent = D.live ? 'simulated ' + TODAY.toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : TODAY.toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+const recurringUids = new Set([...D.accounts.flatMap(a => a.recurring.flatMap(g => g.ticket_uids)), ...D.orgs.flatMap(o => o.recurring.flatMap(g => g.ticket_uids))]);
+const MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let quiet = false;                                                // quiet: a live reload must not replay the entrance
+let cover = 'all', view = 'exec';
+const inScope = a => !!a && (cover === 'all' || (cover === 'managed') === !!a.risk.managed);
+const ACC = () => D.accounts.filter(inScope);
+const TIX = () => D.tickets.filter(t => inScope(D.byId[t.account_id]));
+const OPEN = () => TIX().filter(isOpen);
+const ORGS = () => D.orgs.filter(o => o.accounts.some(a => inScope(D.byId[a.account_id])));
+const SHARED = () => D.shared.filter(s => s.accounts.some(id => inScope(D.byId[id])));
+const mg = a => a.risk.managed ? '<span class="mgd yes">Managed</span>' : '<span class="mgd no">Non-managed</span>';
+const ownerWho = a => a.risk.managed ? esc(owner(a)) : esc(owner(a)) + ' (supervisor, no CSM)';
+
+function flags(t) {
+  const a = D.byId[t.account_id], f = [];
+  if (a && a.risk.level === 'high') f.push('<span class="flag hot">Churn risk: high</span>');
+  else if (a && a.risk.level === 'medium') f.push('<span class="flag warn">Churn risk: medium</span>');
+  if (recurringUids.has(t.uid)) f.push('<span class="flag rec">Recurring</span>');
+  if (D.sla && D.sla[t.uid]) f.push(`<span class="flag sla" title="First response was due within ${D.sla[t.uid].limit_h} h">Past SLA</span>`);
+  if (t.links.length) f.push('<span class="flag link">Linked across systems</span>');
+  return f.join('');
+}
+/* history from the tickets' own dates: how many were open at a moment */
+const openAt = (ts, at) => ts.filter(t => new Date(t.created_at) <= at && (!t.resolved_at || new Date(t.resolved_at) > at)).length;
+const ago = d => new Date(TODAY - d * DAY);
+function delta(now, before, unit = 'than 7 days ago') {            // more open tickets is bad
+  const d = now - before;
+  return d ? `<span class="delta ${d > 0 ? 'bad' : 'good'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} ${unit}</span>` : `<span class="delta same">Same as 7 days ago</span>`;
+}
+function spark(vals, label) {
+  const w = 74, h = 26, lo = Math.min(...vals), hi = Math.max(...vals), y = v => h - 3 - (v - lo) / (hi - lo || 1) * (h - 6), x = i => i * w / (vals.length - 1);
+  return `<svg class="spark" width="${w}" height="${h}" role="img" aria-label="${esc(label)}: ${vals.join(', ')}"><title>${esc(label)}: ${vals.join(', ')}</title><path pathLength="1" d="M${vals.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('L')}"/><circle cx="${w}" cy="${y(vals.at(-1))}" r="4"/></svg>`;
+}
+const weeksBack = ts => Array.from({length: 12}, (_, i) => openAt(ts, ago((11 - i) * 7)));
+const srcChip = s => `<span class="chip src-${s}">${SRC[s].label}</span>`;
+
+/* Every ticket id is a link to the system it came from. links.local.json (git-ignored, see scripts/set_links.py) maps ids to
+   real records; without it, or for a ticket it does not list, the link opens the lab's own copy of the record. */
+const byUid = Object.fromEntries(D.tickets.map(t => [t.uid, t]));
+let LINKS = {};
+const safeBase = {jira: /^https:\/\/[a-z0-9-]+\.atlassian\.net\//, salesforce: /^https:\/\/[a-z0-9.-]+\.(lightning\.force|my\.salesforce)\.com\//};
+function linkOf(uid) {
+  const [s, id] = uid.split(':'), m = LINKS[s], real = m && Object.hasOwn(m.ids, id) ? m.ids[id] : null;
+  return real && safeBase[s]?.test(m.base) ? {href: m.base.replace('{id}', encodeURIComponent(real)), title: `Opens ${s === 'jira' ? real + ' in Jira' : 'the case in Salesforce'}`}
+    : {href: 'record.html#' + encodeURIComponent(uid), title: `Opens the lab copy of this ${SRC[s].label} record`};
+}
+function tid(t, text) {
+  const uid = t.uid || `${t.source}:${t.source_id}`, l = linkOf(uid);
+  return `<a class="tid src-${uid.split(':')[0]}" data-tid="${esc(uid)}" href="${esc(l.href)}" title="${esc(l.title)}" target="_blank" rel="noopener">${esc(text || uid.split(':')[1])}</a>`;
+}
+/* The one-file demo carries its own ticket copies, so a ticket opens in a window on the page. */
+if (D.demo) document.addEventListener('click', e => {
+  const a = e.target.closest('[data-tid]'); if (!a) return; e.preventDefault();
+  const box = document.createElement('dialog'); box.className = 'rec'; box.innerHTML = '<button class="btn" autofocus>Close</button><iframe title="Lab copy of the ticket"></iframe>';
+  box.querySelector('iframe').srcdoc = D.demo.replace('location.hash.slice(1)', () => JSON.stringify(encodeURIComponent(a.dataset.tid)));
+  document.body.append(box); box.querySelector('button').onclick = () => box.close(); box.onclose = () => box.remove(); box.showModal();
+});
+else fetch('links.local.json').then(r => r.ok ? r.json() : {}).then(x => { LINKS = x || {}; document.querySelectorAll('[data-tid]').forEach(a => { const l = linkOf(a.dataset.tid); a.href = l.href; a.title = l.title; }); }).catch(() => { /* no local links: keep the lab copies */ });
+
+/* ------------------------------------------------------------------ actions */
+const DUE = {today: 'Today', this_week: 'This week', this_month: 'This month'};
+const store = {get: k => { try { return JSON.parse(localStorage.getItem('ch.' + k)) || {}; } catch { return {}; } }, set: (k, v) => { try { localStorage.setItem('ch.' + k, JSON.stringify(v)); } catch { /* storage may be blocked */ } }};
+let marks = store.get('actions'), agentSel = null, draftOpen = null, aim = null;
+const stateOf = a => { const m = marks[a.id]; return !m ? null : m.s === 'later' && Date.now() - m.at > DAY ? null : m.s; };
+const ACTS = () => D.actions.filter(a => a.accounts.some(id => inScope(D.byId[id])));
+const whoOf = a => a.accounts.length === 1 ? D.byId[a.accounts[0]].name : a.accounts.length + ' customers';
+function badgeActs() { const n = ACTS().filter(a => a.due === 'today' && !stateOf(a)).length, b = $('[data-view=act]'); b.innerHTML = 'Actions' + (n ? `<span class="cnt" title="${n} for today">${n}</span>` : ''); }
+function actCard(a) {
+  const st = stateOf(a), p = a.score_parts;
+  return `<article class="act ${st ? 'off' : ''}" id="${esc(a.id)}"><div class="ring" style="--v:${a.score}" data-tip="${esc(`<b>Rank ${a.score} of 100</b>Urgency ${p.urgency}<br>Money ${p.money}<br>Customers ${p.spread}<br>Renewal deadline ${p.deadline}`)}"><i>${a.score}</i></div>
+    <div><h3>${esc(a.title)}</h3><ul>${a.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul><p class="do">${esc(a.step)}</p>
+      <div class="tk">${a.tickets.slice(0, 8).map(u => byUid[u] ? tid(byUid[u]) : '').join('')}${a.tickets.length > 8 ? `<span class="muted">and ${a.tickets.length - 8} more</span>` : ''}</div>
+      <div class="bt"><button class="btn go" data-draft="${esc(a.id)}" aria-expanded="${draftOpen === a.id}">${draftOpen === a.id ? 'Hide the message' : 'Write the message'}</button>
+        <button class="btn" data-mark="${st === 'done' ? '' : 'done'}" data-act="${esc(a.id)}">${st === 'done' ? 'Not done yet' : 'Mark as done'}</button><button class="btn" data-mark="${st === 'later' ? '' : 'later'}" data-act="${esc(a.id)}">${st === 'later' ? 'Bring back' : 'Tomorrow'}</button>
+        ${a.accounts.length === 1 ? `<button class="btn" data-open="${esc(a.accounts[0])}">Open account</button>` : ''}</div>
+      ${draftOpen === a.id ? `<div class="draft"><label class="note" for="draftText">Draft to ${esc(a.draft.to)}. Edit it, then copy it. Nothing is sent from here.</label><textarea id="draftText">${esc(a.draft.text)}</textarea><button class="btn go" data-copy>Copy</button></div>` : ''}</div>
+    <div class="rt"><b>${money(a.arr_usd)}</b>ARR affected<br>${esc(a.owner)}<br>${esc(D.agents[a.agent].name)}</div></article>`;
+}
+function actView() {
+  const all = ACTS(), list = all.filter(a => !agentSel || a.agent === agentSel), done = all.filter(a => stateOf(a) === 'done').length;
+  $('#v-act').innerHTML = `<div class="stack">
+    <div class="agents">${Object.entries(D.agents).map(([k, g]) => `<button class="agent ${agentSel === k ? 'on' : ''}" data-agent="${k}" aria-pressed="${agentSel === k}"><b>${esc(g.name)}<span>${all.filter(a => a.agent === k).length}</span></b><small>${esc(g.does)}</small></button>`).join('')}</div>
+    <div class="card filters"><b>${done} of ${all.length} done</b><div class="prog"><i style="width:${done / (all.length || 1) * 100}%"></i></div><span class="muted">Seven rule-based agents look for these. A person decides and sends. Your marks stay in this browser.</span></div>
+    ${Object.entries(DUE).map(([k, l]) => { const xs = list.filter(a => a.due === k).sort((a, b) => !!stateOf(a) - !!stateOf(b) || b.score - a.score); return xs.length ? `<div class="duehd"><h2>${l}</h2><span class="muted">${xs.length}</span></div>${xs.map(actCard).join('')}` : ''; }).join('') || '<div class="card empty">Nothing to do here.</div>'}</div>`;
+  const el = $('#v-act');
+  el.querySelectorAll('[data-agent]').forEach(b => b.onclick = () => { agentSel = agentSel === b.dataset.agent ? null : b.dataset.agent; actView(); });
+  el.querySelectorAll('[data-draft]').forEach(b => b.onclick = () => { draftOpen = draftOpen === b.dataset.draft ? null : b.dataset.draft; actView(); $('#draftText')?.focus(); });
+  el.querySelectorAll('[data-mark]').forEach(b => b.onclick = () => { if (b.dataset.mark) marks[b.dataset.act] = {s: b.dataset.mark, at: Date.now()}; else delete marks[b.dataset.act]; store.set('actions', marks); badgeActs(); actView(); });
+  el.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const t = $('#draftText'); try { await navigator.clipboard.writeText(t.value); b.textContent = 'Copied'; } catch { t.select(); b.textContent = 'Press Ctrl+C to copy'; } });
+  bindOpen('#v-act');
+  if (aim) { const x = document.getElementById(aim); aim = null; if (x) setTimeout(() => { x.scrollIntoView({block: 'start', behavior: MOTION ? 'smooth' : 'auto'}); x.classList.add('aim'); }, 60); }
+}
+function goAct(id) { aim = id; agentSel = null; show('act'); }
+
+/* ---------------------------------------------------------------- Executive */
+let bPage = 0, flowMode = '90d';
+const PER = 3;                                                      // the text is there at once; only turning a page moves
+function boardRows() {
+  const xs = ACTS().filter(a => !stateOf(a)), n = Math.max(1, Math.ceil(xs.length / PER)); bPage %= n;
+  $('#rows').innerHTML = xs.slice(bPage * PER, bPage * PER + PER).map(a => `<button class="brow" data-goact="${esc(a.id)}"><span class="d">${{today: 'Today', this_week: 'Week', this_month: 'Month'}[a.due]}</span><span class="n">${esc(whoOf(a))}</span><span class="w">${esc(a.title)}</span><span class="o">${esc(a.owner)}</span><span class="m">${money(a.arr_usd)}</span></button>`).join('') || '<p class="note">Every action is done or put off until tomorrow.</p>';
+  $('#bNext').textContent = `Next ${PER} (${bPage + 1} of ${n})`; $('#bNext').classList.toggle('hidden', n < 2);
+  document.querySelectorAll('#rows [data-goact]').forEach(b => b.onclick = () => goAct(b.dataset.goact));
+}
+const CSRC = {salesforce: 'var(--sf)', jira: 'var(--jira)', helpdesk: 'var(--hd)'}, RISKN = {high: 'High churn risk', medium: 'Watch list', low: 'Healthy'};
+function flowChart() {                                              // system -> product area -> how healthy the customer is
+  const ts = (flowMode === 'open' ? OPEN() : TIX().filter(t => new Date(t.created_at) > ago(90))).filter(t => D.byId[t.account_id]);
+  if (!ts.length) { $('#flow').innerHTML = '<div class="empty">No tickets here.</div>'; return; }
+  const cnt = f => ts.reduce((m, t) => (m[f(t)] = (m[f(t)] || 0) + 1, m), {}), comp = t => t.component || 'other', lvl = t => D.byId[t.account_id].risk.level;
+  const cs = cnt(t => t.source), cc = cnt(comp), cl = cnt(lvl);
+  const cols = [SRCS.filter(s => cs[s]).map(s => ['s:' + s, SRC[s].label, cs[s]]), Object.entries(cc).sort((a, b) => b[1] - a[1]).map(([c, n]) => ['c:' + c, c, n]), ['high', 'medium', 'low'].filter(l => cl[l]).map(l => ['l:' + l, RISKN[l], cl[l]])];
+  const H = 360, pad = 15, X = [150, 500, 850], k = Math.min(...cols.map(c => (H - pad * (c.length - 1)) / ts.length)), pos = {};
+  cols.forEach((c, i) => { let y = (H - c.reduce((s, n) => s + n[2] * k, 0) - pad * (c.length - 1)) / 2; c.forEach(([id, label, n]) => { pos[id] = {x: X[i], y, h: n * k, label, n, i, l: 0, r: 0}; y += n * k + pad; }); });
+  let rb = '', pt = '';
+  const link = (a, b, n, col) => { const A = pos[a], B = pos[b], w = n * k, y1 = A.y + A.r + w / 2, y2 = B.y + B.l + w / 2, x1 = A.x + 12, x2 = B.x, m = (x1 + x2) / 2; A.r += w; B.l += w;
+    const d = `M${x1} ${y1.toFixed(1)}C${m} ${y1.toFixed(1)} ${m} ${y2.toFixed(1)} ${x2} ${y2.toFixed(1)}`;
+    rb += `<path class="rb" pathLength="1" data-l="${esc(a + '|' + b)}" d="${d}" style="stroke:${col};stroke-width:${Math.max(1, w).toFixed(1)}"/>`; pt += `<path class="pt" data-l="${esc(a + '|' + b)}" d="${d}" style="stroke:${col};animation-duration:${(5.5 - Math.min(3, n / 6)).toFixed(1)}s"/>`; };
+  cols[0].forEach(([s]) => cols[1].forEach(([c]) => { const n = ts.filter(t => 's:' + t.source === s && 'c:' + comp(t) === c).length; if (n) link(s, c, n, CSRC[s.slice(2)]); }));
+  cols[1].forEach(([c]) => cols[2].forEach(([l]) => { const n = ts.filter(t => 'c:' + comp(t) === c && 'l:' + lvl(t) === l).length; if (n) link(c, l, n, COL[l.slice(2)]); }));
+  const nd = Object.entries(pos).map(([id, p]) => { const col = id[0] === 's' ? CSRC[id.slice(2)] : id[0] === 'l' ? COL[id.slice(2)] : 'var(--ink)', [tx, an] = p.i === 0 ? [p.x - 10, 'end'] : [p.x + 22, 'start'];
+    return `<g class="nd" data-n="${esc(id)}" data-tip="${esc(`<b>${esc(p.label)}</b>${p.n} ticket${p.n === 1 ? '' : 's'}, ${(p.n / ts.length * 100).toFixed(0)}%`)}"><rect x="${p.x - 8}" y="${p.y - 4}" width="150" height="${p.h + 8}" fill="transparent"/><rect x="${p.x}" y="${p.y.toFixed(1)}" width="12" height="${Math.max(2, p.h).toFixed(1)}" rx="1" style="fill:${col}"/><text class="k halo" style="font-size:14px" x="${tx}" y="${(p.y + p.h / 2 + 5).toFixed(1)}" text-anchor="${an}">${esc(p.label)} <tspan style="font-weight:400;fill:var(--mute)">${p.n}</tspan></text></g>`; }).join('');
+  $('#flow').innerHTML = `<div class="scrollx"><svg class="flow" viewBox="0 -8 1000 ${H + 16}" role="img" aria-label="Tickets flowing from each system, through product areas, to customers by churn risk. The numbers are in the table below.">${rb}${pt}${nd}</svg></div>
+    <details class="tbl"><summary>Show the numbers</summary><div><table><thead><tr><th>Product area</th>${SRCS.map(s => `<th>${SRC[s].label}</th>`).join('')}${['high', 'medium', 'low'].map(l => `<th>${RISKN[l]}</th>`).join('')}</tr></thead><tbody>${cols[1].map(([, c]) => { const x = ts.filter(t => comp(t) === c); return `<tr><td>${esc(c)}</td>${SRCS.map(s => `<td>${x.filter(t => t.source === s).length}</td>`).join('')}${['high', 'medium', 'low'].map(l => `<td>${x.filter(t => lvl(t) === l).length}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div></details>`;
+  const svg = $('#flow svg');
+  svg.querySelectorAll('.nd').forEach(g => { g.onpointerenter = () => { svg.classList.add('f'); svg.querySelectorAll('[data-l]').forEach(p => p.classList.toggle('lit', p.dataset.l.split('|').includes(g.dataset.n))); }; g.onpointerleave = () => svg.classList.remove('f'); });
+  // the headline is computed, so it stays true when the filter or the data changes
+  const [top, tn] = Object.entries(cc).sort((a, b) => b[1] - a[1])[0], risky = ts.filter(t => lvl(t) !== 'low').length;
+  $('#flowSay').textContent = `${top[0].toUpperCase() + top.slice(1)} produces the most tickets (${tn} of ${ts.length}). ${(risky / ts.length * 100).toFixed(0)}% of all tickets come from customers who may leave.`;
+}
+function runway(A) {                                                // churn score against time to renewal
+  const W = 640, H = 340, L = 34, B = 34, T = 14, xm = Math.max(120, ...A.map(a => daysTo(a.renewal_date))) * 1.08, big = Math.max(1, ...A.map(a => a.arr_usd));
+  const x = d => L + Math.max(0, d) / xm * (W - L - 12), y = s => T + (100 - s) / 112 * (H - B - T), taken = [];
+  const pts = [...A].sort((a, b) => b.arr_usd - a.arr_usd).map((a, i) => ({a, i, x: x(daysTo(a.renewal_date)), y: y(a.risk.score), r: 6 + 20 * Math.sqrt(a.arr_usd / big)}));
+  pts.forEach(p => taken.push([p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]));
+  const lab = [...pts].sort((p, q) => q.a.risk.score - p.a.risk.score).map(p => { const w = p.a.name.length * 6.7, spots = [[p.x + p.r + 5, p.y + 4, 'start'], [p.x - p.r - 5, p.y + 4, 'end'], [p.x, p.y - p.r - 6, 'middle'], [p.x, p.y + p.r + 14, 'middle']];
+    for (const [lx, ly, an] of spots) { const x0 = an === 'start' ? lx : an === 'end' ? lx - w : lx - w / 2, b = [x0, ly - 11, x0 + w, ly + 3]; if (b[0] < L || b[2] > W || b[3] > H - B + 2 || b[1] < 0 || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) continue; taken.push(b); return `<text class="k halo" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}">${esc(p.a.name)}</text>`; } return ''; }).join('');
+  return `<svg class="run" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Churn score against days to renewal for each customer. The numbers are on the Accounts page."><rect x="${L}" y="${T}" width="${(x(90) - L).toFixed(1)}" height="${(y(40) - T).toFixed(1)}" style="fill:var(--sig);opacity:.22"/><text class="k" x="${L + 7}" y="${T + 16}">Act now</text>
+    ${[0, 50, 100].map(s => `<line class="grid" x1="${L}" x2="${W}" y1="${y(s)}" y2="${y(s)}"/><text x="${L - 6}" y="${y(s) + 4}" text-anchor="end">${s}</text>`).join('')}${[0, 90, 180, 270, 360].filter(d => d < xm).map(d => `<text x="${x(d)}" y="${H - 14}" text-anchor="middle">${d === 0 ? 'today' : d + ' days'}</text>`).join('')}
+    ${pts.map(p => `<g class="bub" style="--n:${p.i}" data-open="${esc(p.a.id)}" role="button" tabindex="0" aria-label="${esc(p.a.name)}" data-tip="${esc(`<b>${esc(p.a.name)}</b>Churn score ${p.a.risk.score} (${p.a.risk.level})<br>${money(p.a.arr_usd)} ARR<br>Renews ${fmt(p.a.renewal_date)}, in ${daysTo(p.a.renewal_date)} days`)}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" style="fill:${COL[p.a.risk.level]}"/></g>`).join('')}${lab}</svg>`;
+}
+function inOut(tix) {                                               // opened above the line, resolved below it, one scale
+  const n = 12, wk = Array.from({length: n}, (_, i) => { const a = ago((n - i) * 7), b = ago((n - 1 - i) * 7), c = f => tix.filter(t => t[f] && new Date(t[f]) > a && new Date(t[f]) <= b).length; return {a, i: c('created_at'), o: c('resolved_at')}; });
+  const m = Math.max(1, ...wk.flatMap(w => [w.i, w.o])), h = 150, w = 34, L = 74;
+  return `<svg viewBox="0 -14 ${L + n * (w + 6)} ${h * 2 + 50}" width="100%" role="img" aria-label="Tickets opened and resolved per week, last 12 weeks"><text class="k" x="0" y="${h - 14}">Opened</text><text class="k" x="0" y="${h + 26}">Resolved</text>
+    ${wk.map((v, i) => { const x = L + i * (w + 6), a = v.i / m * (h - 6), b = v.o / m * (h - 6), g = v.i - v.o; return `<g data-tip="${esc(`<b>Week from ${fmt(v.a)}</b>${v.i} opened, ${v.o} resolved<br>${g > 0 ? 'Backlog grew by ' + g : g < 0 ? 'Backlog shrank by ' + -g : 'Backlog unchanged'}`)}"><rect x="${x - 3}" y="-10" width="${w + 6}" height="${h * 2 + 20}" fill="transparent"/><g class="bar" style="--n:${i}"><rect x="${x}" y="${h - 1 - a}" width="${w}" height="${a}" rx="2" style="fill:${g > 0 ? 'var(--hot)' : 'var(--mute)'}"/><rect x="${x}" y="${h + 1}" width="${w}" height="${b}" rx="2" style="fill:var(--ok)"/></g><text x="${x + w / 2}" y="${h - 6 - a}" text-anchor="middle">${v.i}</text><text x="${x + w / 2}" y="${h + 14 + b}" text-anchor="middle">${v.o}</text></g>`; }).join('')}
+    <text x="${L}" y="${h * 2 + 32}">${fmt(wk[0].a)}</text><text x="${L + n * (w + 6) - 6}" y="${h * 2 + 32}" text-anchor="end">this week</text></svg>`;
+}
+function volume(tix) {
+  const n = 26, wk = Array.from({length: n}, () => ({salesforce: 0, jira: 0, helpdesk: 0})), H = 190, L = 28, step = 25;
+  tix.forEach(t => { const w = n - 1 - Math.floor((TODAY - new Date(t.created_at)) / (7 * DAY)); if (w >= 0 && w < n) wk[w][t.source]++; });
+  const top = Math.ceil(Math.max(1, ...wk.map(w => sum(SRCS, s => w[s]))) / 5) * 5, y = v => H - v / top * (H - 8), x = i => L + i * step, at = i => new Date(TODAY - (n - i) * 7 * DAY), base = wk.map(() => 0);
+  const curve = pts => pts.map((p, i) => i ? `C${p[0] - step / 2} ${pts[i - 1][1].toFixed(1)} ${p[0] - step / 2} ${p[1].toFixed(1)} ${p[0]} ${p[1].toFixed(1)}` : '').join('');
+  const areas = SRCS.map(s => { const lo = wk.map((_, i) => [x(i), y(base[i])]); wk.forEach((w, i) => base[i] += w[s]); const hi = wk.map((_, i) => [x(i), y(base[i])]), back = [...lo].reverse();
+    return `<path class="area" style="fill:${CSRC[s]}" d="M${hi[0][0]} ${hi[0][1]}${curve(hi)}L${back[0][0]} ${back[0][1]}${back.map((p, i) => i ? `C${p[0] + step / 2} ${back[i - 1][1].toFixed(1)} ${p[0] + step / 2} ${p[1].toFixed(1)} ${p[0]} ${p[1].toFixed(1)}` : '').join('')}Z"/>`; }).join('');
+  return `<div class="legend">${SRCS.map(s => `<span><i style="background:${CSRC[s]}"></i>${SRC[s].role}</span>`).join('')}</div>
+    <svg viewBox="0 -4 ${L + (n - 1) * step + 14} ${H + 30}" width="100%" role="img" aria-label="Tickets created per week by system, last 26 weeks. The numbers are in the table below.">${[0, top / 2, top].map(v => `<line class="grid" x1="${L}" x2="${x(n - 1)}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Number.isInteger(v) ? v : ''}</text>`).join('')}${areas}
+    ${wk.map((w, i) => `<g class="col" data-tip="${esc(`<b>Week from ${fmt(at(i))}</b>${SRCS.map(s => `${SRC[s].label}: ${w[s]}`).join('<br>')}<br>Total: ${sum(SRCS, s => w[s])}`)}"><rect x="${x(i) - step / 2}" y="0" width="${step}" height="${H}" fill="transparent"/><line class="x" x1="${x(i)}" x2="${x(i)}" y1="0" y2="${H}"/></g>`).join('')}${[0, 6, 12, 18, 25].map(i => `<text x="${x(i)}" y="${H + 18}" text-anchor="${i === 25 ? 'end' : i ? 'middle' : 'start'}">${fmt(at(i))}</text>`).join('')}</svg>
+    <details class="tbl"><summary>Show the numbers</summary><div><table><thead><tr><th>Week from</th>${SRCS.map(s => `<th>${SRC[s].label}</th>`).join('')}</tr></thead><tbody>${wk.map((w, i) => `<tr><td>${fmt(at(i))}</td>${SRCS.map(s => `<td>${w[s]}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div></details>`;
+}
+function heat(tix) {
+  const n = 12, rows = {}; tix.forEach(t => { const w = n - 1 - Math.floor((TODAY - new Date(t.created_at)) / (7 * DAY)); if (w >= 0) (rows[t.component || 'other'] ??= Array(n).fill(0))[w]++; });
+  const max = Math.max(1, ...Object.values(rows).flat()), sorted = Object.entries(rows).sort((a, b) => sum(b[1]) - sum(a[1])); let k = 0;
+  return `<div class="scrollx"><div class="heat">${sorted.map(([c, v]) => `<span>${esc(c)}</span>${v.map((q, i) => { const p = q / max * 88; return `<b style="--n:${k++};background:color-mix(in srgb,var(--ink) ${q ? 8 + p.toFixed(0) * .92 : 3}%,var(--panel));color:${p > 42 ? 'var(--panel)' : 'var(--ink)'}" data-tip="${esc(`<b>${esc(c)}</b>${q} ticket${q === 1 ? '' : 's'} in the week from ${fmt(ago((n - i) * 7))}`)}">${q || ''}</b>`; }).join('')}`).join('')}<span></span>${Array.from({length: n}, (_, i) => `<small>${i % 3 ? '' : i === n - 1 ? 'now' : fmt(ago((n - i) * 7))}</small>`).join('')}</div></div>`;
+}
+function execView() {
+  const A = ACC(), openT = OPEN(), tix = TIX(), hi = A.filter(a => a.risk.level === 'high'), me = A.filter(a => a.risk.level === 'medium');
+  const total = sum(A, a => a.arr_usd), risk = sum([...hi, ...me], a => a.arr_usd), isHi = t => ['P1', 'P2'].includes(t.priority), hiT = tix.filter(isHi), p12 = openT.filter(isHi);
+  const wait = openT.filter(t => t.status === 'open'), late = D.sla ? wait.filter(t => D.sla[t.uid]) : [], ren = A.filter(a => { const d = daysTo(a.renewal_date); return d >= 0 && d <= 90; }), renRisk = ren.filter(a => a.risk.level !== 'low');
+  const today = ACTS().filter(a => a.due === 'today' && !stateOf(a)).length;
+  const kpis = [
+    {v: money(risk), l: 'ARR at risk', s: `${(risk / (total || 1) * 100).toFixed(0)}% of ${money(total)}, in ${hi.length + me.length} customer${hi.length + me.length === 1 ? '' : 's'}`},
+    {v: openT.length, l: 'Open tickets', s: `${wait.length} not started`, x: spark(weeksBack(tix), 'Open tickets, last 12 weeks'), d: delta(openT.length, openAt(tix, ago(7)))},
+    {v: p12.length, l: 'Open P1 and P2', s: 'Critical and high priority', x: spark(weeksBack(hiT), 'Open P1 and P2, last 12 weeks'), d: delta(p12.length, openAt(hiT, ago(7)))},
+    ...(D.sla ? [{v: late.length, l: 'Waiting too long', s: `past the first-response target, of ${wait.length} not started`}] : []),
+    {v: ren.length, l: 'Renewals in 90 days', s: `${money(sum(ren, a => a.arr_usd))} ARR, ${renRisk.length} at risk`}];
+  const orgOnly = ORGS().filter(o => o.level !== 'low' && o.accounts.every(a => a.level === 'low'));
+  const cards = [...hi, ...me].sort((a, b) => b.risk.score - a.risk.score).map(a => `<div class="alert"><div class="hd"><div><b>${esc(a.name)}</b><div class="muted">${money(a.arr_usd)} ARR, renews ${fmt(a.renewal_date)}</div></div><span class="badge ${a.risk.level}">${a.risk.level} risk, ${a.risk.score}</span></div>
+      <ul>${a.risk.reasons.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="facts"><span>${ownerWho(a)}</span></div><button class="btn" data-open="${esc(a.id)}">Open account</button></div>`).join('')
+    + orgOnly.map(o => `<div class="alert"><div class="hd"><div><b>${esc(o.org_name)}</b><div class="muted">${o.accounts.length} accounts, ${money(o.arr_usd)} ARR together</div></div><span class="badge ${o.level}">${o.level} risk, ${o.score}</span></div><ul>${o.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="facts"><span>Each account looks fine alone</span></div><button class="btn" data-org="${esc(o.org_id)}">Open organisation</button></div>`).join('');
+  const cmp = [true, false].map(m => { const as = D.accounts.filter(a => !!a.risk.managed === m), ts = D.tickets.filter(t => as.some(a => a.id === t.account_id) && isOpen(t));
+    return `<div class="box ${(cover === 'managed') === m && cover !== 'all' ? 'sel' : ''}">${m ? '<h3>Managed</h3>' : '<h3>Non-managed</h3>'}<div class="big2">${as.length}</div><p class="note">${m ? 'accounts with a named success manager' : 'accounts that only a supervisor covers'}</p>
+      <div class="stat"><span>ARR</span><b>${money(sum(as, a => a.arr_usd))}</b></div><div class="stat"><span>High or medium risk</span><b>${as.filter(a => a.risk.level !== 'low').length}</b></div><div class="stat"><span>Open tickets, P1 and P2</span><b>${ts.length}, ${ts.filter(isHi).length}</b></div><div class="stat"><span>Covered by</span><b>${esc([...new Set(as.map(owner))].join(', '))}</b></div></div>`; }).join('');
+  const live = D.live ? `<div class="card"><h2><span class="livedot"></span>Live feed, step ${D.live.step} of ${D.live.total_steps}</h2><p class="note">Simulated time ${TODAY.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'})}. The page reloads by itself when the feed moves.</p>${D.live.recent.map(r => `<div class="group"><b>${esc(r.summary)}</b><div class="meta"><span>${fmt(r.at)}</span>${r.tickets.map(id => { const t = D.tickets.find(t => t.source_id === id); return t ? tid(t) : `<span class="chip">${esc(id)}</span>`; }).join('')}</div></div>`).join('') || '<p class="note">Waiting for the first event.</p>'}</div>` : '';
+  $('#v-exec').innerHTML = `<div class="stack">${live}
+    <div class="board"><div class="bh"><h2>${risk ? `<em>${money(risk)}</em> of yearly revenue is at risk. ${today ? `<em>${today} action${today === 1 ? '' : 's'}</em> can't wait until tomorrow.` : 'Nothing has to happen today.'}` : 'No customer is at risk right now.'}</h2><div class="filters"><button class="bbtn alt" id="bNext"></button><button class="bbtn" id="bAll">See all actions</button></div></div>
+      <div class="brow head"><span>When</span><span>Customer</span><span>What to do</span><span class="o">Owner</span><span style="text-align:right">ARR</span></div><div id="rows"></div></div>
+    <div class="kpis">${kpis.map(c => `<div class="kpi"><span class="lab">${c.l}</span><div class="fig"><b data-count>${c.v}</b>${c.x || ''}</div>${c.d || ''}<small>${c.s}</small></div>`).join('')}</div>
+    <div class="card"><div class="cardhd"><div><h2>Where the pain comes from, and who feels it</h2><p class="note" id="flowSay"></p></div><div class="seg" id="flowMode">${[['90d', 'Last 90 days'], ['open', 'Open now']].map(([k, l]) => `<button data-fm="${k}" class="${flowMode === k ? 'on' : ''}">${l}</button>`).join('')}</div></div><div id="flow"></div></div>
+    <div class="cols c75"><div class="card"><h2>Who could leave, and when</h2><p class="note">Higher means a higher churn score. Further left means the contract ends sooner. Bigger means more ARR.</p>${runway(A)}</div>
+      <div class="card"><h2>Are we keeping up?</h2><p class="note">Red weeks: more tickets came in than went out.</p>${inOut(tix)}</div></div>
+    <div class="card"><h2>Customers to watch</h2><p class="note">The scores come from rules, not a model, and each one shows its reasons.</p><div class="alerts">${cards || '<p class="note">Nobody right now.</p>'}</div></div>
+    <div class="cols"><div class="card"><h2>New tickets each week</h2><p class="note">Last 26 weeks, by the system they arrived in.</p>${volume(tix)}</div><div class="card"><h2>Which part of the product hurts</h2><p class="note">Tickets each week, last 12 weeks. Darker means more.</p>${heat(tix)}</div></div>
+    <div class="cols"><div class="card"><h2>Releases that caused bugs</h2><p class="note">Pick one to see its bugs and customers.</p><div class="rels">${relCards()}</div></div><div class="card"><h2>Managed and non-managed accounts</h2><p class="note">Nobody watches a non-managed account from day to day.</p><div class="cmp">${cmp}</div></div></div></div>`;
+  boardRows(); flowChart();
+  $('#bNext').onclick = () => { bPage++; boardRows(); const e = $('#rows'); e.classList.remove('turn'); void e.offsetWidth; e.classList.add('turn'); }; $('#bAll').onclick = () => show('act');
+  document.querySelectorAll('[data-fm]').forEach(b => b.onclick = () => { flowMode = b.dataset.fm; document.querySelectorAll('[data-fm]').forEach(x => x.classList.toggle('on', x === b)); flowChart(); });
+  document.querySelectorAll('.bub').forEach(b => b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } });
+}
+const relCards = () => D.release_impact.filter(r => r.bug_count).map(r => `<button class="rel" data-rel="${esc(r.release)}"><b>Release ${esc(r.release)}</b><span class="note">${esc(r.feature || '')}${r.released_on ? ', shipped ' + fmt(r.released_on) : ''}</span><div class="facts"><span><b>${r.bug_count}</b> bugs</span><span><b>${r.customer_count}</b> customer${r.customer_count === 1 ? '' : 's'}</span><span><b>${money(r.arr_usd)}</b> ARR</span><span><b>${r.open_bugs}</b> still open</span></div></button>`).join('') || '<p class="note">None recorded.</p>';
+
+/* --------------------------------------------------------------- Operations */
+let role = 'all', csmSel = '';
+function opsView() {
+  const csms = [...new Set(ACC().map(owner))].sort();
+  if (!csms.includes(csmSel)) csmSel = csms[0];
+  let scope = OPEN(), accts = ACC(), title = 'All open tickets';
+  if (role === 'support') { scope = OPEN().filter(t => t.source !== 'jira'); title = 'Support: open customer cases and helpdesk requests'; }
+  if (role === 'eng') { scope = OPEN().filter(t => t.source === 'jira'); title = 'Engineering: open bugs'; }
+  if (role === 'csm') { accts = ACC().filter(a => owner(a) === csmSel); const ids = new Set(accts.map(a => a.id)); scope = OPEN().filter(t => ids.has(t.account_id)); title = `Account owner: ${csmSel}`; }
+  const rank = {P1: 0, P2: 1, P3: 2, P4: 3};
+  const rows = [...scope].sort((a, b) => rank[a.priority] - rank[b.priority] || ageDays(b.created_at) - ageDays(a.created_at));
+  const arrHit = sum([...new Set(scope.map(t => t.account_id))].map(id => D.byId[id]).filter(Boolean), a => a.arr_usd);
+  const stats = `<div class="kpis"><div class="kpi"><span class="lab">Open tickets</span><b data-count>${scope.length}</b></div><div class="kpi"><span class="lab">Open P1 and P2</span><b data-count>${scope.filter(t => ['P1', 'P2'].includes(t.priority)).length}</b></div>
+    ${D.sla ? `<div class="kpi"><span class="lab">Past first-response target</span><b data-count>${scope.filter(t => D.sla[t.uid]).length}</b></div>` : ''}
+    <div class="kpi"><span class="lab">Oldest open ticket, days</span><b data-count>${scope.length ? Math.max(...scope.map(t => ageDays(t.created_at))) : 0}</b></div><div class="kpi"><span class="lab">ARR of the accounts affected</span><b data-count>${money(arrHit)}</b></div></div>`;
+  const csmPanel = role === 'csm' ? `<div class="alerts" style="margin-bottom:12px">${accts.sort((a, b) => b.risk.score - a.risk.score).map(a => `<div class="alert"><div class="hd"><div><b>${esc(a.name)}</b> ${mg(a)}</div><span class="badge ${a.risk.level}">${a.risk.level} · ${a.risk.score}</span></div>
+      <div class="facts"><span>ARR <b>${money(a.arr_usd)}</b></span><span>Renews <b>${fmt(a.renewal_date)}</b> (${daysTo(a.renewal_date)} d)</span><span><b>${a.risk.open_tickets}</b> open</span></div>
+      ${a.risk.reasons.length ? `<ul>${a.risk.reasons.slice(0, 2).map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<div class="note">No warning signs.</div>'}<button class="btn" data-open="${esc(a.id)}">Open account</button></div>`).join('')}</div>` : '';
+  const engPanel = (role === 'eng' || role === 'all') ? (() => {
+    const groups = ACC().flatMap(a => a.recurring.map(g => ({...g, acct: a}))).sort((a, b) => b.acct.arr_usd - a.acct.arr_usd).slice(0, 4);
+    return `<div class="card" style="margin-bottom:12px"><h2>Problems that cost the most ARR</h2><p class="note">Recurring issues ranked by the ARR of the account that keeps hitting them.</p>${groups.map(g => `<div class="group"><b>${esc(g.issue)}</b><div class="meta"><span>${esc(g.acct.name)} (${money(g.acct.arr_usd)})</span><span>·</span><span>${g.count} tickets</span>${g.sources.map(srcChip).join('')}${g.root_causes.length ? `<span>· cause: ${g.root_causes.map(esc).join(', ')}</span>` : ''}</div></div>`).join('')}</div>`;
+  })() : '';
+  const table = rows.length ? `<table><thead><tr><th>Pri</th><th>System</th><th>Ticket</th><th>Account</th><th>Age</th></tr></thead><tbody>${rows.map(t => { const a = D.byId[t.account_id];
+    return `<tr><td class="p ${t.priority}">${t.priority}</td><td>${srcChip(t.source)}</td><td><b>${esc(t.title)}</b><div class="muted">${tid(t)} · ${t.status.replace('_', ' ')}</div><div>${flags(t)}</div></td>
+      <td>${a ? `<span class="dot" style="--c:${COL[a.risk.level]}"></span>${esc(a.name)}${a.risk.managed ? '' : ' ' + mg(a)}` : esc(t.account_name || 'unmatched')}</td><td>${ageDays(t.created_at)} d</td></tr>`; }).join('')}</tbody></table>` : '<div class="empty">Nothing open here.</div>';
+  $('#v-ops').innerHTML = `<div class="stack"><div class="chips"><div class="seg" role="tablist" aria-label="Role">
+      ${[['all', 'Everyone'], ['support', 'Support'], ['eng', 'Engineering'], ['csm', 'Account owner']].map(([k, l]) => `<button class="${role === k ? 'on' : ''}" data-role="${k}">${l}</button>`).join('')}</div>
+      ${role === 'csm' ? `<select id="csmSel" aria-label="Account owner">${csms.map(c => `<option ${c === csmSel ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}</div>
+    ${stats}${csmPanel}${engPanel}<div class="card"><h2>${esc(title)}</h2><div class="scrollx">${table}</div></div></div>`;
+  $('#csmSel')?.addEventListener('change', e => { csmSel = e.target.value; opsView(); });
+  document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { role = b.dataset.role; opsView(); });
+  bindOpen('#v-ops');
+}
+
+/* ----------------------------------------------------------------- Accounts */
+let amode = 'account', sel = null;
+function acctShell() {
+  $('#v-acct').innerHTML = `<div class="stack"><div class="filters" aria-label="Filters">
+    <div class="seg" role="tablist" aria-label="Group by"><button data-am="account" class="${amode === 'account' ? 'on' : ''}">Accounts</button><button data-am="org" class="${amode === 'org' ? 'on' : ''}">Organisations</button></div>
+    <input id="q" type="search" placeholder="Search tickets: title or description" aria-label="Search tickets">
+    <select id="fSource" aria-label="System"><option value="">All systems</option>${SRCS.map(s => `<option value="${s}">${SRC[s].label}</option>`).join('')}</select>
+    <select id="fStatus" aria-label="Status"><option value="">Any status</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select>
+    <select id="fPrio" aria-label="Priority"><option value="">Any priority</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+    <select id="fComp" aria-label="Component"><option value="">Any component</option>${[...new Set(D.tickets.map(t => t.component).filter(Boolean))].sort().map(c => `<option>${esc(c)}</option>`).join('')}</select>
+    <select id="fRisk" aria-label="Risk"><option value="">Any risk</option><option value="high">High risk</option><option value="medium">Medium risk</option><option value="low">Low risk</option></select></div>
+    <div class="wrap"><div class="card list" id="list" role="listbox" aria-label="Accounts"></div><div class="card" id="detail"></div></div></div>`;
+  document.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { amode = b.dataset.am; sel = null; acctShell(); });
+  ['#q', '#fSource', '#fStatus', '#fPrio', '#fComp', '#fRisk'].forEach(id => $(id).addEventListener('input', acctRows));
+  $('#list').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) { sel = r.dataset.id; acctRows(); } });
+  $('#list').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('row')) { e.preventDefault(); sel = e.target.dataset.id; acctRows(); } });
+  acctRows();
+}
+function filtered() {
+  const q = $('#q').value.toLowerCase(), s = $('#fSource').value, st = $('#fStatus').value, p = $('#fPrio').value, c = $('#fComp').value;
+  return TIX().filter(t => (!s || t.source === s) && (!st || t.status === st) && (!p || t.priority === p) && (!c || t.component === c)
+    && (!q || (t.title + ' ' + t.description).toLowerCase().includes(q)));
+}
+function acctRows() {
+  const risk = $('#fRisk').value, tickets = filtered();
+  const items = amode === 'account'
+    ? ACC().map(a => ({id: a.id, name: a.name, m: mg(a), sub: `${a.org_name === a.name ? 'No parent organisation' : a.org_name} · ${tickets.filter(t => t.account_id === a.id).length} tickets`, risk: a.risk}))
+    : ORGS().map(o => ({id: o.org_id, name: o.org_name, sub: `${o.accounts.length} accounts · ${tickets.filter(t => t.org_id === o.org_id).length} tickets`, risk: o}));
+  const shown = items.filter(i => !risk || i.risk.level === risk).sort((a, b) => b.risk.score - a.risk.score);
+  if (!sel || !shown.some(i => i.id === sel)) sel = shown[0]?.id ?? null;
+  $('#list').innerHTML = shown.map(i => `<div class="row ${i.id === sel ? 'on' : ''}" style="--c:${COL[i.risk.level]}" role="option" tabindex="0" aria-selected="${i.id === sel}" data-id="${esc(i.id)}">
+      <b>${esc(i.name)}</b><span class="badge ${i.risk.level}">${i.risk.level} · ${i.risk.score}</span><small>${i.m || ''} ${esc(i.sub)}</small></div>`).join('') || '<div class="empty">No matches for these filters.</div>';
+  acctDetail(tickets);
+}
+function ticketTable(list) {
+  list = [...list].sort((a, b) => isOpen(b) - isOpen(a) || b.created_at.localeCompare(a.created_at));   // open first, then newest
+  if (!list.length) return '<div class="empty">No tickets match the filters.</div>';
+  return `<table><thead><tr><th>System</th><th>Ticket</th><th>Pri</th><th>Status</th><th>Opened</th></tr></thead><tbody>${list.slice(0, 40).map(t =>
+    `<tr><td>${srcChip(t.source)}</td><td><b>${esc(t.title)}</b><div class="muted">${tid(t)}${t.account_name && amode === 'org' ? ' · ' + esc(t.account_name) : ''}${t.root_cause ? ' · cause: ' + esc(t.root_cause) : ''}${t.links.length ? ' · linked to ' + t.links.map(u => byUid[u] ? tid(byUid[u]) : esc(u)).join(', ') : ''}</div><div>${flags(t)}</div></td>
+     <td class="p ${t.priority}">${t.priority}</td><td>${t.status.replace('_', ' ')}</td><td class="muted">${fmt(t.created_at)}</td></tr>`).join('')}</tbody></table>
+     ${list.length > 40 ? `<p class="note">Showing 40 of ${list.length}. Narrow the filters to see more.</p>` : ''}`;
+}
+function groups(rec) {
+  return rec.length ? rec.map(g => `<div class="group"><b>${esc(g.issue)}</b><div class="meta"><span>${g.count} tickets</span><span>·</span><span>${fmt(g.first_seen)} to ${fmt(g.last_seen)}</span><span>·</span>${g.sources.map(srcChip).join('')}${g.open ? `<span>· ${g.open} open</span>` : ''}</div>
+    ${g.root_causes.length ? `<div class="note">Root cause: ${g.root_causes.map(esc).join(', ')}</div>` : ''}${g.accounts.length > 1 ? `<div class="note">Accounts: ${g.accounts.map(id => esc(D.byId[id]?.name || id)).join(', ')}</div>` : ''}</div>`).join('')
+    : '<p class="note">Nothing has come back three or more times in 90 days.</p>';
+}
+function srcBars(list) {
+  const by = {salesforce: 0, jira: 0, helpdesk: 0}; list.forEach(t => by[t.source]++);
+  const max = Math.max(1, ...Object.values(by));
+  return SRCS.map(s => `<div class="hbar src-${s}"><span>${SRC[s].role}</span><div class="t"><i style="width:${by[s] / max * 100}%;background:var(--s)"></i></div><b>${by[s]}</b></div>`).join('');
+}
+function acctDetail(tickets) {
+  const el = $('#detail'); if (!sel) { el.innerHTML = '<div class="empty">Choose an account.</div>'; return; }
+  if (amode === 'account') {
+    const a = D.byId[sel], mine = tickets.filter(t => t.account_id === sel);
+    el.innerHTML = `<div class="detail" style="--c:${COL[a.risk.level]}">
+      <div class="dhead"><div><h2>${esc(a.name)} ${mg(a)}</h2><p>${esc(a.tier)} · ARR ${money(a.arr_usd)} · renews ${fmt(a.renewal_date)} (${daysTo(a.renewal_date)} days) · ${a.risk.managed ? 'CSM' : 'covered by'} ${ownerWho(a)}${a.org_name !== a.name ? ' · part of ' + esc(a.org_name) : ''}</p></div>
+        <div class="score"><div class="ring" style="--v:${a.risk.score}"><i>${a.risk.score}</i></div><div><span class="badge ${a.risk.level}">${a.risk.level} churn risk</span><div class="note">${a.risk.open_tickets} open · ${a.risk.tickets_90d} in 90 days</div></div></div></div>
+      ${a.risk.level === 'high' ? `<div class="escalate">▲ Escalate: ${ownerWho(a)} should contact this customer. New requests from this account go to a person for approval.</div>` : ''}
+      ${a.risk.reasons.length ? `<div><h3>Why</h3><ul class="reasons">${a.risk.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '<p class="note">No warning signs.</p>'}
+      <div class="cols"><div><h3>Tickets by system</h3>${srcBars(mine)}</div><div><h3>Recurring issues</h3>${groups(a.recurring)}</div></div>
+      <div><h3>Tickets</h3>${ticketTable(mine)}</div></div>`;
+  } else {
+    const o = D.orgs.find(x => x.org_id === sel), mine = tickets.filter(t => t.org_id === sel);
+    el.innerHTML = `<div class="detail" style="--c:${COL[o.level]}">
+      <div class="dhead"><div><h2>${esc(o.org_name)}</h2><p>${o.accounts.length} accounts · combined ARR ${money(o.arr_usd)}</p></div>
+        <div class="score"><div class="ring" style="--v:${o.score}"><i>${o.score}</i></div><span class="badge ${o.level}">${o.level} risk</span></div></div>
+      ${o.reasons.length ? `<div><h3>Why</h3><ul class="reasons">${o.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+      <div><h3>Accounts</h3>${o.accounts.map(a => `<div class="group"><b>${esc(a.account_name)} <span class="badge ${a.level}">${a.level} · ${a.score}</span></b>${a.reasons.length ? `<div class="note">${a.reasons.map(esc).join(' · ')}</div>` : ''}</div>`).join('')}</div>
+      <div class="cols"><div><h3>Tickets by system</h3>${srcBars(mine)}</div><div><h3>Issues across the organisation</h3>${groups(o.recurring)}</div></div>
+      <div><h3>Tickets</h3>${ticketTable(mine)}</div></div>`;
+  }
+}
+
+/* ------------------------------------------------------------------- traces */
+let tSys = 'jira', tSel = null, tQ = '';
+const STATE = {open: ['Open', 'hot'], in_progress: ['In progress', 'warn'], resolved: ['Resolved', 'ok']};
+const pill = t => `<span class="pill ${STATE[t.status][1]}">${STATE[t.status][0]}</span>`;
+const SRCLBL = {salesforce: 'Salesforce case', jira: 'Jira issue', helpdesk: 'Helpdesk ticket'};
+const bugOf = t => t.source === 'jira' ? t.uid : t.links.find(u => u.startsWith('jira:'));
+const reachOf = t => D.reach[bugOf(t)] || null;
+const whenTxt = t => t.status === 'resolved' ? `opened ${fmt(t.created_at)}, resolved ${fmt(t.resolved_at)}` : `opened ${fmt(t.created_at)}, ${ageDays(t.created_at)} days ago`;
+
+function traceItems() {
+  const q = tQ.toLowerCase(), rank = {open: 0, in_progress: 0, resolved: 1};
+  return TIX().filter(t => t.source === tSys && (!q || (t.title + ' ' + t.source_id + ' ' + (t.account_name || '')).toLowerCase().includes(q)))
+    .sort((a, b) => ((reachOf(b)?.customer_count || 0) - (reachOf(a)?.customer_count || 0)) || rank[a.status] - rank[b.status] || b.created_at.localeCompare(a.created_at));
+}
+function chipsFor(reports) {
+  return reports.map(r => `${tid(r)} ${pill(r)}`).join('<br>');
+}
+function custTable(r) {
+  return `<table><thead><tr><th>Customer</th><th>Tier · ARR</th><th>Covered by</th><th>Reports and their state</th></tr></thead><tbody>${r.customers.map(c => {
+    const a = D.byId[c.account_id];
+    return `<tr><td><b>${esc(c.name)}</b> ${a ? mg(a) : ''}<div class="muted">${esc(c.org_name && c.org_name !== c.name ? c.org_name : '')}</div></td><td>${esc(c.tier)} · ${money(c.arr_usd)}</td><td>${esc(c.owner)}</td><td>${chipsFor(c.reports)}</td></tr>`; }).join('')}</tbody></table>`;
+}
+function reachBox(r) {
+  const bs = r.by_source;
+  return `<div class="reachbox"><div><div class="big2">${r.customer_count}</div><div class="note">customer${r.customer_count === 1 ? '' : 's'} connected</div></div>
+    <div><div class="big2">${r.report_count}</div><div class="note">report${r.report_count === 1 ? '' : 's'}, ${r.open_reports} still open</div></div>
+    <div><div class="big2">${money(r.arr_usd)}</div><div class="note">ARR behind it</div></div>
+    <div class="facts" style="flex-direction:column"><span>Reported through</span><span><span class="chip src-salesforce">Salesforce</span> <b>${bs.salesforce}</b> &nbsp; <span class="chip src-helpdesk">Helpdesk</span> <b>${bs.helpdesk}</b> &nbsp; <span class="chip src-jira">Jira</span> <b>${bs.jira}</b></span></div></div>`;
+}
+function traceDetail() {
+  const t = byUid[tSel], el = $('#tDetail');
+  if (!t) { el.innerHTML = '<div class="empty">Choose a ticket.</div>'; return; }
+  const a = D.byId[t.account_id], r = reachOf(t), rel = t.release || {}, bug = byUid[bugOf(t)];
+  const head = `<div class="dhead"><div><h2>${esc(t.title)}</h2><p>${tid(t)} · ${SRCLBL[t.source]}, ${whenTxt(t)}</p></div><div>${pill(t)} <span class="p ${t.priority}">${t.priority}</span></div></div>`;
+  let body = '';
+  if (t.source === 'jira') {
+    const rimp = D.release_impact.find(x => x.release === rel.introduced_in);
+    const sib = rimp ? rimp.bugs.filter(b => b.uid !== t.uid) : D.tickets.filter(x => x.source === 'jira' && x.epic && t.epic && x.epic.key === t.epic.key && x.uid !== t.uid)
+      .sort((x, y) => (D.reach[y.uid]?.customer_count || 0) - (D.reach[x.uid]?.customer_count || 0)).slice(0, 5).map(x => ({uid: x.uid, key: x.source_id, title: x.title, status: x.status, fix_release: x.release.fix}));
+    body = `<div class="facts"><span>Feature area <b>${esc(t.epic?.name || 'none')}</b> (${esc(t.epic?.key || '')})</span><span>Found in <b>${esc(rel.affects || 'unknown')}</b></span>
+        <span>Introduced in <b>${esc(rel.introduced_in || 'not traced')}</b></span><span>Fix <b>${esc(rel.fix ? 'release ' + rel.fix : 'not scheduled')}</b></span><span>Root cause <b>${esc(t.root_cause || 'not yet known')}</b></span></div>
+      ${reachBox(r)}
+      <div><h3>Who reported it, and where each report stands</h3>${custTable(r)}</div>
+      <div><h3>${rimp ? `The release behind it: ${esc(rimp.release)}${rimp.feature ? ' (' + esc(rimp.feature) + ')' : ''}` : `Other bugs in ${esc(t.epic?.name || 'this feature area')}`}</h3>
+        ${rimp ? `<p class="note">This release introduced <b>${rimp.bug_count}</b> bug${rimp.bug_count === 1 ? '' : 's'} affecting <b>${rimp.customer_count}</b> customers (${money(rimp.arr_usd)} ARR). ${rimp.open_bugs ? rimp.open_bugs + ' still open.' : 'All fixed.'}</p>` : '<p class="note">No release has been traced as the cause of this bug.</p>'}
+        ${sib.map(b => `<div class="group"><b><a href="#" data-pick="${esc(b.uid)}">${esc(b.key)}</a> · ${esc(b.title)}</b><div class="meta">${pill(b)}${tid(b, 'Open')}<span>${(D.reach[b.uid]?.customer_count || 0)} customer(s)</span><span>fix: ${esc(b.fix_release || 'not scheduled')}</span></div></div>`).join('') || '<p class="note">None.</p>'}</div>`;
+  } else {
+    body = `<div class="card" style="background:var(--soft)"><h3>The customer</h3><div class="dhead"><div><b style="font-size:16px">${esc(a.name)}</b> ${mg(a)}<p>${esc(a.tier)} · ARR ${money(a.arr_usd)} · renews ${fmt(a.renewal_date)} · ${a.risk.managed ? 'CSM' : 'covered by'} ${ownerWho(a)}</p></div>
+        <div><span class="badge ${a.risk.level}">${a.risk.level} churn risk · ${a.risk.score}</span> <button class="btn" data-open="${esc(a.id)}">Open account</button></div></div></div>
+      ${bug && r ? `<div><h3>The bug it is connected to</h3><div class="group"><b><a href="#" data-pick="${esc(bug.uid)}">${esc(bug.source_id)}</a> · ${esc(bug.title)}</b><div class="meta">${pill(bug)}${tid(bug, 'Open')}<span>${bug.epic ? esc(bug.epic.name) : ''}</span><span>found in ${esc(bug.release?.affects || '?')}</span><span>fix: ${esc(bug.release?.fix || 'not scheduled')}</span></div></div></div>
+        ${reachBox(r)}<div><h3>Everyone else behind the same bug</h3>${custTable(r)}</div>`
+        : '<p class="note">This ticket is not linked to a Jira bug. It stands alone: only this customer reported it.</p>'}`;
+  }
+  el.innerHTML = `<div class="detail">${head}${body}</div>`;
+  bindOpen('#tDetail');
+  el.querySelectorAll('[data-pick]').forEach(x => x.onclick = e => { e.preventDefault(); tSys = byUid[x.dataset.pick].source; tSel = x.dataset.pick; traceView(); });
+}
+function traceView() {
+  const items = traceItems();
+  if (!tSel || !byUid[tSel] || byUid[tSel].source !== tSys || !inScope(D.byId[byUid[tSel].account_id])) tSel = items[0]?.uid ?? null;
+  $('#v-trace').innerHTML = `<div class="stack">
+    <div class="card"><h2>Bugs traced to the release that introduced them</h2><p class="note">Pick a release to see its bugs and every customer behind them.</p><div class="rels">${relCards()}</div></div>
+    <div class="filters"><div class="seg" id="tSys">${[['jira', 'Jira bugs'], ['salesforce', 'Salesforce cases'], ['helpdesk', 'Helpdesk tickets']].map(([k, l]) => `<button data-sys="${k}" class="${tSys === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <input id="tQ" type="search" placeholder="Search by id, title or customer" value="${esc(tQ)}" aria-label="Search tickets"></div>
+    <div class="tgrid"><div class="card tlist" id="tList" role="listbox" aria-label="Tickets">${items.map(t => { const r = reachOf(t), c = r ? r.customer_count : 0;
+      return `<div class="trow ${t.uid === tSel ? 'on' : ''}" role="option" tabindex="0" aria-selected="${t.uid === tSel}" data-uid="${esc(t.uid)}"><div class="l1"><b>${esc(t.source_id)}</b>${pill(t)}</div>
+        <span>${esc(t.title)}</span><small>${esc(t.account_name || '')} · ${t.source === 'jira' ? (c ? c + ' customer' + (c === 1 ? '' : 's') + ' connected' : 'no linked reports') : (c ? 'linked to ' + bugOf(t).split(':')[1] + ' (' + c + ' customers)' : 'not linked to a bug')}</small></div>`; }).join('') || '<div class="empty">No tickets.</div>'}</div>
+      <div class="card" id="tDetail" style="padding:16px 18px"></div></div></div>`;
+  document.querySelectorAll('#tSys button').forEach(b => b.onclick = () => { tSys = b.dataset.sys; tSel = null; traceView(); });
+  $('#tQ').addEventListener('input', e => { tQ = e.target.value; const pos = e.target.selectionStart; traceView(); const q = $('#tQ'); q.focus(); q.setSelectionRange(pos, pos); });
+  $('#tList').addEventListener('click', e => { const r = e.target.closest('.trow'); if (r) { tSel = r.dataset.uid; traceView(); } });
+  $('#tList').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('trow')) { e.preventDefault(); tSel = e.target.dataset.uid; traceView(); } });
+  document.querySelectorAll('#v-trace [data-rel]').forEach(x => x.onclick = () => { const rr = D.release_impact.find(r => r.release === x.dataset.rel); const b = rr.bugs.find(b => b.status !== 'resolved') || rr.bugs[0]; tSys = 'jira'; tSel = b.uid; tQ = ''; traceView(); window.scrollTo({top: $('#tDetail').offsetTop - 80, behavior: MOTION ? 'smooth' : 'auto'}); });
+  traceDetail();
+}
+
+/* ------------------------------------------------------------------ network: cause -> problem -> customer, told as stories */
+let nStory = 0, nBeat = 0, nPick = null, nPlay = null;
+const LANE = {cause: 'Where it starts', problem: 'What goes wrong', customer: 'Who feels it'};
+function netGraph() {
+  const nodes = new Map(), links = [];
+  const add = (id, o) => { if (!nodes.has(id)) nodes.set(id, {id, n: 0, open: 0, probs: [], ...o}); return nodes.get(id); };
+  D.problems.filter(p => p.accounts.some(id => inScope(D.byId[id]))).forEach(p => {
+    const ts = p.tickets.map(u => byUid[u]).filter(t => t && inScope(D.byId[t.account_id])), op = ts.filter(isOpen).length; if (!ts.length) return;
+    const c = add('c:' + p.cause.kind + p.cause.label, {kind: 'cause', cause: p.cause, label: p.cause.kind === 'release' ? 'Release ' + p.cause.label : p.cause.label[0].toUpperCase() + p.cause.label.slice(1)}), m = add('p:' + p.id, {kind: 'problem', p, label: p.label, ts});
+    [c, m].forEach(x => { x.n += ts.length; x.open += op; x.probs.push(p); });
+    links.push({a: c.id, b: m.id, n: ts.length, open: op, p});
+    p.accounts.filter(id => inScope(D.byId[id])).forEach(id => { const mine = ts.filter(t => t.account_id === id), o = mine.filter(isOpen).length, u = add('u:' + id, {kind: 'customer', acc: D.byId[id], label: D.byId[id].name}); u.n += mine.length; u.open += o; u.probs.push(p); links.push({a: m.id, b: u.id, n: mine.length, open: o, p}); });
+  });
+  // place causes and customers next to the problems they belong to, so the lines cross as little as possible
+  const lane = k => [...nodes.values()].filter(n => n.kind === k), mid = lane('problem'), rank = new Map(mid.map((n, i) => [n.p.id, i])), avg = n => sum(n.probs, p => rank.get(p.id)) / n.probs.length;
+  return {nodes, links, lanes: {cause: lane('cause').sort((a, b) => avg(a) - avg(b)), problem: mid, customer: lane('customer').sort((a, b) => avg(a) - avg(b))}};
+}
+function stories(g) {
+  return g.lanes.problem.filter(n => n.p.action).map(n => {
+    const p = n.p, act = D.actions.find(a => a.id === p.action), names = p.accounts.map(i => D.byId[i].name), rel = D.releases.find(r => r.name === p.cause.label), src = [...new Set(n.ts.map(t => SRC[t.source].label))], one = names.length === 1;
+    const list = names.length > 3 ? names.slice(0, 3).join(', ') + ` and ${names.length - 3} more` : names.join(' and ');
+    const cause = {release: `It started with release ${p.cause.label}${rel?.feature ? ` (${rel.feature})` : ''}${rel ? `, shipped ${fmt(rel.releaseDate)}` : ''}.`, party: `It starts outside our product, at ${p.cause.label}. No release of ours can fix it.`, cause: `The tickets name the cause: ${p.cause.label}.`, unknown: 'Nobody has found the cause yet. That is the real gap.'}[p.cause.kind];
+    return {n, act, title: p.label, beats: [
+      {t: 'What customers see', h: `${one ? list + ' keeps asking for help' : names.length + ' customers report trouble'}`, b: `${list} opened ${n.ts.length} tickets since ${fmt(p.first_seen)}, in ${src.join(', ')}. Together they pay ${money(p.arr_usd)} a year.`, on: ['customer']},
+      {t: 'What it really is', h: p.label, b: `${n.ts.length} tickets, one problem. ${p.open ? p.open + (p.open === 1 ? ' is' : ' are') + ' still open.' : 'All are closed for now.'}`, on: ['problem', 'customer']},
+      {t: 'Where it starts', h: p.cause.kind === 'release' ? 'Release ' + p.cause.label : p.cause.label[0].toUpperCase() + p.cause.label.slice(1), b: cause + (p.since_fix ? ` The bugs were marked fixed by ${fmt(p.fixed_at)}, but ${p.since_fix} more ticket${p.since_fix === 1 ? '' : 's'} arrived after that.` : ''), on: ['cause', 'problem']},
+      {t: 'What to do', h: act.title, b: act.step, on: ['cause', 'problem', 'customer'], act}]};
+  });
+}
+function netStop() { clearInterval(nPlay); nPlay = null; }
+function netView() {
+  netStop();
+  const g = netGraph(), st = stories(g); nStory = Math.min(nStory, Math.max(0, st.length - 1)); if (nPick && !g.nodes.has(nPick)) nPick = null;
+  const sub = n => n.kind === 'customer' ? `${money(n.acc.arr_usd)} ARR, ${n.acc.risk.level} risk` : `${n.n} tickets${n.open ? `, ${n.open} open` : ', all closed'}`;
+  $('#v-net').innerHTML = `<div class="ngrid"><div class="card"><div class="cardhd"><div><h2>From one cause to many customers</h2><p class="note">Thicker lines carry more tickets. Red lines still have an open one. Select any box to follow it.</p></div></div>
+      ${g.nodes.size ? `<div class="scrollx"><div class="map" id="map"><svg aria-hidden="true"></svg>${Object.entries(g.lanes).map(([k, xs]) => `<div class="lane"><h3>${LANE[k]}</h3>${xs.map(n => `<button class="node k-${k}" data-node="${esc(n.id)}"><b>${esc(n.label)}</b><small>${esc(sub(n))}</small></button>`).join('')}</div>`).join('')}</div></div>` : '<div class="empty">No shared problems in this group.</div>'}</div>
+    <div class="story" id="story" aria-live="polite"></div></div>`;
+  if (!g.nodes.size) { $('#story').innerHTML = '<p>Nothing to tell for this group of accounts.</p>'; return; }
+  const map = $('#map'), el = id => map.querySelector(`[data-node="${CSS.escape(id)}"]`);
+  const draw = () => {
+    if (!map.isConnected || !map.offsetWidth) return;
+    const edge = (id, side) => { const n = el(id); return {x: n.offsetLeft + n.offsetParent.offsetLeft + (side === 'r' ? n.offsetWidth : 0), y: n.offsetTop + n.offsetParent.offsetTop, h: n.offsetHeight}; }, use = {}, w = l => 2 + l.n * 1.9;
+    const total = (id, side) => sum(g.links.filter(l => l[side] === id), l => w(l) + 1), ord = new Map(Object.values(g.lanes).flat().map((n, i) => [n.id, i])), order = [...g.links].sort((a, b) => ord.get(a.b) - ord.get(b.b)), y1 = new Map(), y2 = new Map();
+    const slot = (id, side, l, e) => { const k = id + side, f = Math.min(1, (e.h - 6) / total(id, side)); use[k] ??= e.y + e.h / 2 - total(id, side) * f / 2; const y = use[k] + w(l) * f / 2; use[k] += (w(l) + 1) * f; return y; };
+    order.forEach(l => y1.set(l, slot(l.a, 'a', l, edge(l.a, 'r')))); [...g.links].sort((a, b) => ord.get(a.a) - ord.get(b.a)).forEach(l => y2.set(l, slot(l.b, 'b', l, edge(l.b, 'l'))));
+    map.querySelector('svg').innerHTML = g.links.map((l, i) => { const x1 = edge(l.a, 'r').x, x2 = edge(l.b, 'l').x, m = (x1 + x2) / 2, d = `M${x1} ${y1.get(l).toFixed(1)}C${m} ${y1.get(l).toFixed(1)} ${m} ${y2.get(l).toFixed(1)} ${x2} ${y2.get(l).toFixed(1)}`; return `<path class="lk ${l.open ? 'o' : ''}" pathLength="1" data-i="${i}" d="${d}" style="stroke-width:${w(l).toFixed(1)}"/><path class="lp" data-i="${i}" d="${d}"/>`; }).join('');
+    light();
+  };
+  const light = () => {
+    let on, near, ls;
+    if (nPick) { const n = g.nodes.get(nPick), ids = new Set(n.probs.map(p => p.id)); ls = g.links.filter(l => ids.has(l.p.id) && (n.kind !== 'customer' || l.b === n.id || g.nodes.get(l.b).kind === 'problem')); on = new Set([nPick]); near = new Set(ls.flatMap(l => [l.a, l.b])); }
+    else if (st.length) { const s = st[nStory], b = s.beats[nBeat]; ls = g.links.filter(l => l.p.id === s.n.p.id && b.on.includes(g.nodes.get(l.a).kind) && b.on.includes(g.nodes.get(l.b).kind)); const all = g.links.filter(l => l.p.id === s.n.p.id).flatMap(l => [l.a, l.b]); on = new Set(all.filter(id => b.on.includes(g.nodes.get(id).kind))); near = new Set(); }
+    else { map.classList.remove('f'); return; }
+    const lit = new Set(ls.map(l => String(g.links.indexOf(l)))); map.classList.add('f');
+    map.querySelectorAll('.node').forEach(n => { n.classList.toggle('lit', on.has(n.dataset.node)); n.classList.toggle('near', near.has(n.dataset.node)); });
+    map.querySelectorAll('[data-i]').forEach(p => p.classList.toggle('lit', lit.has(p.dataset.i)));
+  };
+  const panel = () => {
+    const box = $('#story');
+    if (nPick) {
+      const n = g.nodes.get(nPick), rows = (n.kind === 'problem' ? n.ts : n.probs.flatMap(p => p.tickets.map(u => byUid[u])).filter(t => t && (n.kind !== 'customer' || t.account_id === n.acc.id) && inScope(D.byId[t.account_id]))).sort((a, b) => isOpen(b) - isOpen(a) || b.created_at.localeCompare(a.created_at));
+      box.innerHTML = `<span class="step">${LANE[n.kind]}</span><h2 style="margin:4px 0 8px">${esc(n.label)}</h2><p>${n.kind === 'customer' ? `${n.probs.length} shared problem${n.probs.length === 1 ? '' : 's'}. Churn risk is ${n.acc.risk.level} (${n.acc.risk.score}). Covered by ${ownerWho(n.acc)}.` : n.kind === 'cause' ? `Behind ${n.probs.length} problem${n.probs.length === 1 ? '' : 's'} and ${new Set(n.probs.flatMap(p => p.accounts)).size} customer${new Set(n.probs.flatMap(p => p.accounts)).size === 1 ? '' : 's'}.` : `${money(n.p.arr_usd)} ARR behind it. First seen ${fmt(n.p.first_seen)}, last seen ${fmt(n.p.last_seen)}.`}</p>
+        ${rows.slice(0, 7).map(t => `<div style="padding:7px 0;border-top:1px solid #2b2e35">${tid(t)} <span class="note">${STATE[t.status][0]}</span><br>${esc(t.title)}</div>`).join('')}${rows.length > 7 ? `<p class="note">and ${rows.length - 7} more</p>` : ''}
+        <div class="ctl" style="margin-top:12px"><button class="bbtn" id="nBack">Back to the stories</button>${n.kind === 'customer' ? `<button class="bbtn alt" data-open="${esc(n.acc.id)}">Open account</button>` : ''}</div>`;
+      $('#nBack').onclick = () => { nPick = null; light(); panel(); }; bindOpen('#story'); return;
+    }
+    if (!st.length) { box.innerHTML = '<p>Select a box to see its tickets.</p>'; return; }
+    const s = st[nStory], b = s.beats[nBeat];
+    box.innerHTML = `<span class="note">Story ${nStory + 1} of ${st.length}</span><div class="beat"><span class="step">${b.t}</span><h2>${esc(b.h)}</h2><p>${esc(b.b)}</p>${b.act ? `<p class="note">${esc(b.act.owner)}, ${DUE[b.act.due].toLowerCase()}</p><button class="bbtn" id="nAct">Open the action</button>` : ''}</div>
+      <div class="dots ${nPlay ? 'play' : ''}">${s.beats.map((x, i) => `<button class="${i < nBeat ? 'past' : i === nBeat ? 'now' : ''}" data-beat="${i}" aria-label="${x.t}"><i></i></button>`).join('')}</div>
+      <div class="ctl"><button class="bbtn" id="nPlay">${nPlay ? 'Pause' : 'Play the stories'}</button><button class="bbtn alt" id="nPrev">Back</button><button class="bbtn alt" id="nNext">Next</button></div>
+      <div class="slist">${st.map((x, i) => `<button data-story="${i}" class="${i === nStory ? 'on' : ''}">${esc(x.title)}</button>`).join('')}</div>`;
+    const move = d => { nBeat += d; if (nBeat > 3) { nBeat = 0; nStory = (nStory + 1) % st.length; } if (nBeat < 0) { nStory = (nStory - 1 + st.length) % st.length; nBeat = 3; } light(); panel(); };
+    const to = fn => () => { netStop(); fn(); };
+    $('#nPlay').onclick = () => { if (nPlay) netStop(); else nPlay = setInterval(() => move(1), 5000); panel(); };
+    $('#nPrev').onclick = to(() => move(-1)); $('#nNext').onclick = to(() => move(1)); if (b.act) $('#nAct').onclick = () => goAct(b.act.id);
+    box.querySelectorAll('[data-beat]').forEach(x => x.onclick = to(() => { nBeat = +x.dataset.beat; light(); panel(); })); box.querySelectorAll('[data-story]').forEach(x => x.onclick = to(() => { nStory = +x.dataset.story; nBeat = 0; light(); panel(); }));
+  };
+  map.querySelectorAll('.node').forEach(b => b.onclick = () => { netStop(); nPick = nPick === b.dataset.node ? null : b.dataset.node; light(); panel(); });
+  panel(); draw(); new ResizeObserver(draw).observe(map);
+}
+
+/* -------------------------------------------------------------- architecture
+   Drawn from the real n8n workflow files; the words and the sample values are in gui/architecture.json. */
+let arWf = '06', arRoute = 0, arAt = 0, arPlay = null, arKind = null, arLook = null, arBusy = 0;
+const AR = D.arch, AR_STATE = {on: 'Switched on', hand: 'You press start', off: 'Ready, off'};
+const bubble = k => `<i class="bb k-${k}" aria-hidden="true">${AR.kinds[k].glyph}</i>`;
+function arStop() { clearInterval(arPlay); arPlay = null; arBusy++; }
+function archView() {
+  $('#v-arch').innerHTML = `<div class="stack">
+    <div class="card" id="arMap"><h2>The whole system</h2><p class="note">n8n moves things, the triage service decides, and people approve. The yellow boxes show who is working in the step below.</p>
+      <div class="lanes">${AR.lanes.map(l => `<div class="lan"><h3>${esc(l.title)}</h3>${l.items.map(p => `<div class="part" data-part="${p.id}" data-tip="${esc(`<b>${esc(p.label)}</b>${esc(p.what)}`)}"><b>${esc(p.label)}</b><small>${esc(p.what)}</small></div>`).join('')}</div>`).join('')}</div></div>
+    <div class="wfs" role="group" aria-label="Choose a workflow">${Object.entries(AR.workflows).map(([id, w]) => `<button data-wf="${id}" class="s-${w.state}"><b>${id} ${esc(w.name)}</b><small><i></i>${AR_STATE[w.state]}</small></button>`).join('')}</div>
+    <div class="agrid"><div class="card"><div class="cardhd"><div><h2 id="arName"></h2><p class="note" id="arGoal" style="margin-bottom:0"></p></div><div class="seg" id="arRoutes" role="group" aria-label="Choose an example"></div></div>
+      <div class="cv" id="arCv" tabindex="0" aria-label="Workflow drawing"></div>
+      <div class="keys" id="arKeys" role="group" aria-label="What the bubbles mean">${Object.entries(AR.kinds).map(([k, v]) => `<button data-kind="${k}" aria-pressed="false">${bubble(k)}<span><b>${esc(v.label)}</b><small>${esc(v.tip)}</small></span></button>`).join('')}</div></div>
+    <div class="story" id="arStory" aria-live="polite"></div></div></div>`;
+  document.querySelectorAll('[data-wf]').forEach(b => b.onclick = () => { arStop(); arWf = b.dataset.wf; arRoute = arAt = 0; arLook = null; arDraw(); });
+  document.querySelectorAll('#arKeys button').forEach(b => b.onclick = () => { arStop(); arKind = arKind === b.dataset.kind ? null : b.dataset.kind; arMark(); });
+  arDraw();
+}
+const arW = () => AR.workflows[arWf], arSteps = () => arW().routes[arRoute].steps;
+function arDraw() {
+  const w = arW(), full = Math.max(...w.nodes.map(n => n.x)) + 134, stretch = Math.min(1.7, Math.max(1, ($('#arCv').clientWidth - 2) / full)), wide = Math.floor(full * stretch), high = Math.max(...w.nodes.map(n => n.y)) + 104, at = Object.fromEntries(w.nodes.map(n => [n.name, {...n, x: 8 + (n.x - 8) * stretch}]));
+  document.querySelectorAll('[data-wf]').forEach(b => { b.classList.toggle('on', b.dataset.wf === arWf); b.setAttribute('aria-pressed', b.dataset.wf === arWf); });
+  $('#arName').textContent = `${arWf} ${w.name}`; $('#arGoal').textContent = w.goal;
+  $('#arRoutes').innerHTML = w.routes.map((r, i) => `<button data-r="${i}" class="${i === arRoute ? 'on' : ''}" aria-pressed="${i === arRoute}">${esc(r.name)}</button>`).join('');
+  document.querySelectorAll('#arRoutes button').forEach(b => b.onclick = () => { arStop(); arRoute = +b.dataset.r; arAt = 0; arLook = null; arDraw(); });
+  const path = ([a, b]) => { const p = at[a], q = at[b], x1 = p.x + 80, y1 = p.y + 21, x2 = q.x + 38, y2 = q.y + 21, m = Math.max(24, (x2 - x1) / 2); return `M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`; };
+  $('#arCv').innerHTML = `<div class="in" style="width:${wide}px;height:${high}px"><svg width="${wide}" height="${high}" aria-hidden="true">${w.edges.map(e => `<path class="wire" data-a="${esc(e[0])}" data-b="${esc(e[1])}" d="${path(e)}"/>`).join('')}</svg>
+    ${w.nodes.map(n => `<button class="stp" data-n="${esc(n.name)}" data-k="${n.kind}" style="left:${at[n.name].x}px;top:${n.y}px" aria-label="${esc(n.name.trim())}: ${esc(AR.kinds[n.kind].label)}">${bubble(n.kind)}<span>${esc(n.name.trim())}</span></button>`).join('')}<div class="dotgo" id="arDot"></div></div>`;
+  document.querySelectorAll('#arCv .stp').forEach(b => b.onclick = () => { arStop(); const i = arSteps().findIndex(s => s[0] === b.dataset.n); if (i >= 0) { arAt = i; arLook = null; } else arLook = b.dataset.n; arMark(); });
+  $('#arCv').scrollTo(0, 0); arMark();
+}
+function arMark() {
+  const w = arW(), steps = arSteps(), names = steps.map(s => s[0]), now = arLook ?? names[arAt], n = w.nodes.find(x => x.name === now), last = arAt === steps.length - 1;
+  document.querySelectorAll('#arCv .stp').forEach(b => { b.classList.toggle('now', b.dataset.n === now); b.classList.toggle('dim', arKind ? b.dataset.k !== arKind : !names.includes(b.dataset.n)); });
+  document.querySelectorAll('#arCv .wire').forEach(p => p.classList.toggle('done', !arLook && names.slice(1, arAt + 1).some((x, i) => names[i] === p.dataset.a && x === p.dataset.b)));
+  document.querySelectorAll('#arKeys button').forEach(b => { b.classList.toggle('on', b.dataset.kind === arKind); b.setAttribute('aria-pressed', b.dataset.kind === arKind); });
+  document.querySelectorAll('#v-arch .part').forEach(p => p.classList.toggle('lit', n.parts.includes(p.dataset.part)));
+  $('#arStory').innerHTML = `<div class="step">${arLook ? 'Not used in this example' : `Step ${arAt + 1} of ${steps.length}`}</div><div class="beat"><h2>${esc(now.trim())}</h2><div class="kd">${bubble(n.kind)}<span>${esc(AR.kinds[n.kind].label)}</span></div><p>${esc(n.text)}</p>${arLook ? '' : `<pre>${esc(steps[arAt][1])}</pre>`}</div>
+    <div class="dots ${arPlay ? 'play' : ''}" ${arLook ? 'hidden' : ''}>${steps.map((s, i) => `<button data-go="${i}" class="${i < arAt ? 'past' : i === arAt ? 'now' : ''}" aria-label="Step ${i + 1}: ${esc(s[0].trim())}"><i></i></button>`).join('')}</div>
+    <div class="ctl"><button class="bbtn" id="arRun">${arPlay ? 'Pause' : last && !arLook ? 'Run again' : 'Run the demo'}</button><button class="bbtn alt" id="arBack" ${arAt || arLook ? '' : 'disabled'}>Back</button><button class="bbtn alt" id="arNext" ${last && !arLook ? 'disabled' : ''}>Next</button></div>
+    <p class="note" style="margin:12px 0 0">A simulation with sample data. Nothing is sent.</p><div class="lesson"><b>What to learn here</b><br>${esc(w.lesson)}</div>`;
+  $('#arRun').onclick = () => { if (arPlay) { arStop(); arMark(); return; } arKind = arLook = null; if (last) arAt = 0; $('#arMap').scrollIntoView({behavior: MOTION ? 'smooth' : 'auto'}); arPlay = setInterval(() => { if (arAt >= arSteps().length - 1) { arStop(); arMark(); } else arGo(arAt + 1); }, 5000); arMark(); };
+  $('#arBack').onclick = () => { arStop(); if (arLook) arLook = null; else arAt--; arMark(); };
+  $('#arNext').onclick = () => { arStop(); arKind = null; if (arLook) { arLook = null; arMark(); } else arGo(arAt + 1); };
+  document.querySelectorAll('#arStory [data-go]').forEach(b => b.onclick = () => { arStop(); arAt = +b.dataset.go; arMark(); });
+  if (!arKind) $('#arCv').scrollTo({left: $('#arCv .stp.now').offsetLeft + 59 - $('#arCv').clientWidth / 2, top: n.y + 40 - $('#arCv').clientHeight / 2, behavior: MOTION ? 'smooth' : 'auto'});
+}
+function arGo(i) {                                                 // the bubble travels along the wire, then the step opens
+  const a = arSteps()[i - 1][0], b = arSteps()[i][0], wire = [...document.querySelectorAll('#arCv .wire')].find(p => p.dataset.a === a && p.dataset.b === b), dot = $('#arDot'), run = ++arBusy;
+  const open = () => { if (run !== arBusy) return; dot.style.opacity = 0; arAt = i; arMark(); };
+  if (!MOTION || !wire) return open();
+  const len = wire.getTotalLength(), t0 = performance.now(), ms = 650;
+  const tick = t => { if (run !== arBusy) { dot.style.opacity = 0; return; } const k = Math.min(1, Math.max(0, (t - t0) / ms)), p = wire.getPointAtLength(len * k); dot.style.cssText = `left:${p.x}px;top:${p.y}px;opacity:1`; if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); setTimeout(open, ms + 40);
+}
+
+/* ------------------------------------------------------------------ routing */
+const VIEWS = ['exec', 'act', 'ops', 'trace', 'net', 'acct', 'arch'];
+const TITLES = {exec: ['Executive', 'Which customers need attention, and why.'], act: ['Actions', 'What to do next, who should do it, and a message to start from.'], ops: ['Operations', 'What to work on next, by role.'], trace: ['Traces', 'From one ticket to every customer behind it.'],
+  net: ['Network', 'One cause, many tickets: follow a problem from its source to the customers.'], acct: ['Accounts', 'Every customer, with the reasons behind the score.'], arch: ['Architecture', 'How the system works, one step at a time.']};
+const mem = {get: k => { try { return JSON.parse(sessionStorage.getItem('ch.' + k)); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem('ch.' + k, JSON.stringify(v)); } catch { /* storage may be blocked */ } }};
+let shown = null;
+function countUp(el) {
+  const full = el.textContent, m = full.match(/^(\D*)(\d+(?:\.\d+)?)(\D*)$/); if (!m || +m[2] === 0) return;
+  const end = +m[2], dp = (m[2].split('.')[1] || '').length, t0 = performance.now(), ms = 700;
+  const step = t => { const p = Math.min(1, (t - t0) / ms); el.textContent = p < 1 ? m[1] + (end * (1 - (1 - p) ** 3)).toFixed(dp) + m[3] : full; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); setTimeout(() => { el.textContent = full; }, ms + 200);   // the true number always wins
+}
+function enter(v) {
+  const box = $('#v-' + v); if (!MOTION || quiet) return;
+  [...(box.firstElementChild?.children || [])].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 6)));
+  box.classList.add('enter'); setTimeout(() => box.classList.remove('enter'), 1700);
+  box.querySelectorAll('[data-count]').forEach(countUp); box.querySelectorAll('.ring').forEach(r => r.classList.add('new'));
+}
+function show(v) {
+  view = v; netStop(); arStop(); $('#cov').classList.toggle('hidden', v === 'arch'); badgeActs();
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  VIEWS.forEach(x => $('#v-' + x).classList.toggle('hidden', x !== v));
+  $('#title').textContent = TITLES[v][0]; $('#subtitle').textContent = TITLES[v][1];
+  if (v === 'exec') { execView(); bindOpen('#v-exec'); bindRel(); } if (v === 'act') actView(); if (v === 'ops') opsView(); if (v === 'trace') traceView(); if (v === 'net') netView(); if (v === 'acct') acctShell(); if (v === 'arch') archView();
+  if (location.hash.slice(1) !== v) location.hash = v;
+  if (shown !== v) { if (shown) scrollTo(0, 0); enter(v); shown = v; }
+}
+function bindRel() {
+  document.querySelectorAll('#v-exec [data-rel]').forEach(x => x.onclick = () => { const rr = D.release_impact.find(r => r.release === x.dataset.rel); const b = rr.bugs.find(b => b.status !== 'resolved') || rr.bugs[0]; tSys = 'jira'; tSel = b.uid; tQ = ''; show('trace'); });
+}
+function bindOpen(root) {
+  document.querySelectorAll(root + ' [data-open]').forEach(b => b.onclick = () => { amode = 'account'; sel = b.dataset.open; show('acct'); });
+  document.querySelectorAll(root + ' [data-org]').forEach(b => b.onclick = () => { amode = 'org'; sel = b.dataset.org; show('acct'); });
+}
+const setCover = c => { cover = c; document.querySelectorAll('#cov button').forEach(x => { x.classList.toggle('on', x.dataset.cov === c); x.setAttribute('aria-pressed', x.dataset.cov === c); }); };
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.view));
+$('#tabs').addEventListener('keydown', e => { const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); show(VIEWS[(VIEWS.indexOf(view) + d + VIEWS.length) % VIEWS.length]); $('#tabs .on').focus(); });
+document.querySelectorAll('#cov button').forEach(b => b.onclick = () => { setCover(b.dataset.cov); show(view); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h) && h !== view) show(h); });
+
+/* find a customer or a ticket from any page */
+let hits = [], at = 0;
+function findDraw() {
+  const box = $('#found'); box.classList.toggle('hidden', !$('#find').value.trim()); $('.find').setAttribute('aria-expanded', !!$('#find').value.trim());
+  box.innerHTML = hits.map((h, i) => `<div role="option" aria-selected="${i === at}" data-i="${i}"><span>${esc(h.name)}</span><small>${esc(h.sub)}</small></div>`).join('') || '<p class="note" style="margin:8px 10px">No customer or ticket matches.</p>';
+}
+function findRun() {
+  const q = $('#find').value.trim().toLowerCase(); at = 0;
+  hits = !q ? [] : [...D.accounts.filter(a => (a.name + ' ' + a.org_name).toLowerCase().includes(q)).sort((a, b) => b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q) || b.risk.score - a.risk.score).map(a => ({name: a.name, sub: `Customer · ${a.risk.level} risk`, go() { amode = 'account'; sel = a.id; show('acct'); }})),
+    ...D.tickets.filter(t => (t.source_id + ' ' + t.title).toLowerCase().includes(q)).sort((a, b) => isOpen(b) - isOpen(a) || b.created_at.localeCompare(a.created_at)).map(t => ({name: `${t.source_id} · ${t.title}`, sub: t.status.replace('_', ' '), go() { tSys = t.source; tSel = t.uid; tQ = ''; show('trace'); }}))].slice(0, 9);
+  findDraw();
+}
+function findGo(i) { const h = hits[i]; if (!h) return; $('#find').value = ''; hits = []; findDraw(); $('#find').blur(); if (cover !== 'all') setCover('all'); h.go(); }
+$('#find').addEventListener('input', findRun);
+$('#find').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % (hits.length || 1); findDraw(); } if (e.key === 'Enter') findGo(at); if (e.key === 'Escape') { e.target.value = ''; findRun(); e.target.blur(); } });
+$('#found').addEventListener('pointerdown', e => { const d = e.target.closest('[data-i]'); if (d) { e.preventDefault(); findGo(+d.dataset.i); } });
+$('#find').addEventListener('blur', () => $('#found').classList.add('hidden')); $('#find').addEventListener('focus', () => $('#find').value && findRun());
+addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); $('#find').focus(); } });
+
+/* chart tooltip */
+addEventListener('pointermove', e => { const c = e.target.closest?.('[data-tip]'), tip = $('#tip'); document.querySelectorAll('.col.h').forEach(x => x !== c && x.classList.remove('h'));
+  if (!c) { tip.style.opacity = 0; return; } c.classList.add('h'); if (tip.dataset.for !== c.dataset.tip) { tip.dataset.for = c.dataset.tip; tip.innerHTML = c.dataset.tip; }
+  tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14)) + 'px'; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px'; tip.style.opacity = 1; });
+
+/* theme, print */
+const THEMES = ['auto', 'light', 'dark'];
+const setTheme = t => { document.documentElement.style.colorScheme = t === 'auto' ? 'light dark' : t; $('#theme').textContent = 'Theme: ' + t; try { localStorage.setItem('ch.theme', t); } catch { /* storage may be blocked */ } };
+$('#theme').onclick = () => setTheme(THEMES[(THEMES.indexOf($('#theme').textContent.slice(7)) + 1) % 3]);
+$('#print').onclick = () => print();
+{ let t = 'auto'; try { t = localStorage.getItem('ch.theme') || t; } catch { /* storage may be blocked */ } setTheme(THEMES.includes(t) ? t : 'auto'); }
+
+/* a live reload keeps the page, the filters and the scroll position, and announces what is new */
+const kept = mem.get('state');
+if (kept) { setCover(kept.cover); role = kept.role; csmSel = kept.csmSel; amode = kept.amode; sel = kept.sel; tSys = kept.tSys; tSel = byUid[kept.tSel] ? kept.tSel : null; quiet = !!D.live; }
+addEventListener('pagehide', () => mem.set('state', {cover, role, csmSel, amode, sel, tSys, tSel, y: scrollY, step: D.live?.step ?? null}));
+show(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'exec');
+if (kept && D.live) scrollTo(0, kept.y || 0);
+quiet = false;
+if (D.live?.recent.length && kept && kept.step !== null && D.live.step > kept.step) {
+  const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.innerHTML = `<small>New event</small><b>${esc(D.live.recent[0].summary)}</b><span class="note">${D.live.recent[0].tickets.map(esc).join(', ')}</span>`;
+  document.body.append(el); setTimeout(() => el.remove(), 8000);
+}
+</script>
+</body>
+</html>

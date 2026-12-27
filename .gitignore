@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+eval/results/
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate*
+
+data/accounts.live.json
+
+# links to your own Jira site and Salesforce org
+gui/links.local.json
+
+# simulated live feed
+data/live/
+dist/
+
+# created when the service runs without DATABASE_URL
+triage.db
+
+# written by scripts/start_tunnel.py
+tunnel.log

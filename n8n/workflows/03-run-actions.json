@@ -1,0 +1,1538 @@
+{
+  "name": "03 Run actions",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "c44a60c0-891f-5489-bd9e-27e9d1fc09a2",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "11067f6f-cc57-5497-b24a-9a1a15295086",
+      "name": "After approval",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e589cb2a-e4fe-540a-b584-9fea9ae423d1",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/lease?limit=20",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "34cc074a-acba-5fe6-b82b-e614bf5d03a2",
+      "name": "Service: lease actions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "$json",
+        "options": {}
+      },
+      "id": "7c34c8eb-c30c-5f0b-9aba-47d32709316e",
+      "name": "One item per action",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        100
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// One leased action -> the exact HTTP call to make. Idempotency key = action id.\nconst cfg = $('Config').first().json;\nconst a = $json;                       // leased action, with .payload and .request (the stored record)\nconst p = a.payload, rec = a.request || {}, acc = rec.account || {};\nconst key = a.id, tag = 'tri-' + key;\nconst jiraPrio = {P1: 'Highest', P2: 'High', P3: 'Medium', P4: 'Low'};\nconst sf = `${cfg.salesforce_instance_url}/services/data/${cfg.salesforce_api_version}`;\nconst adf = t => ({type: 'doc', version: 1, content: [{type: 'paragraph', content: [{type: 'text', text: String(t).slice(0, 30000)}]}]});\nconst desc = `${rec.redacted_text || ''}\\n\\nCategory: ${rec.decision ? rec.decision.category : ''}. ` +\n  (p.override_reasons && p.override_reasons.length ? `Priority set by tier rule (${p.override_reasons.join(', ')}); severity alone: ${rec.decision.severity_priority}. ` : '') +\n  `Triage request ${a.request_id}. Personal data is redacted; approvers see originals in the console.`;\nlet out = {action_id: key, type: a.type, group: 'review'};\nswitch (a.type) {\n  case 'jira.create_issue':\n    out = {...out, group: 'jira_create',\n      check_url: `${cfg.jira_base_url}/rest/api/3/search/jql?jql=${encodeURIComponent('labels = \"' + tag + '\"')}&fields=key`,\n      url: `${cfg.jira_base_url}/rest/api/3/issue`,\n      body: {fields: {project: {key: p.project}, issuetype: {name: p.issue_type},\n        summary: `[${acc.name || 'Unknown'}] ${(rec.verdict && rec.verdict.summary) || 'Customer request'}`.slice(0, 250),\n        priority: {name: jiraPrio[p.priority] || 'Medium'}, labels: [...(p.labels || []), tag], description: adf(desc)}}};\n    break;\n  case 'jira.add_comment':\n    out = {...out, group: 'jira_comment', url: `${cfg.jira_base_url}/rest/api/3/issue/${p.issue_key}/comment`,\n      body: {body: adf('Customer follow-up (' + tag + '):\\n' + (rec.redacted_text || ''))}};\n    break;\n  case 'salesforce.create_task': case 'salesforce.add_note': {\n    const soql = `SELECT Id FROM Task WHERE Triage_Key__c = '${key}' LIMIT 1`;\n    out = {...out, group: 'sf_task', check_url: `${sf}/query?q=${encodeURIComponent(soql)}`,\n      opp_url: `${sf}/query?q=${encodeURIComponent(`SELECT Id FROM Opportunity WHERE AccountId = '${p.account_sf_id || acc.sf_id}' AND Type = 'Renewal' AND IsClosed = false ORDER BY CloseDate LIMIT 1`)}`,\n      url: `${sf}/sobjects/Task`,\n      body: {Subject: p.subject || 'Customer follow-up', OwnerId: p.owner_sf_user_id || undefined,\n             WhatId: p.record_id || p.account_sf_id || acc.sf_id, ActivityDate: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10),\n             Priority: 'High', Status: 'Not Started', Description: desc.slice(0, 31000), Triage_Key__c: key}};\n    break; }\n  case 'salesforce.create_case':\n    out = {...out, group: 'sf_case', url: `${sf}/sobjects/Case/Triage_Key__c/${key}`,     // upsert by external id\n      body: {Subject: (p.subject || 'Customer request').slice(0, 255), AccountId: p.account_sf_id || acc.sf_id,\n             Origin: rec.channel === 'email' ? 'Email' : 'Web', Description: desc.slice(0, 31000), Type: p.queue}};\n    break;\n  case 'slack.post': case 'slack.dm': {\n    const t = {bug_created: `New ${rec.decision.priority} bug for *${acc.name || 'unknown'}*: ${$json.depends_on_external_id || ''}`,\n      renewal_alert: `Renewal request from *${acc.name}* (renews ${acc.renewal_date}). Salesforce task created.`,\n      cancellation_risk_alert: `Churn risk: *${acc.name}* mentioned cancelling or not renewing. Task assigned to you.`,\n      security_details: `Security report from *${acc.name || 'unknown'}* (request ${a.request_id}). Details are in the console; do not paste them into Jira.`,\n      churn_watch: `Heads-up: *${acc.name || 'unknown'}* is at high churn risk (${(p.risk_reasons || []).join('; ') || 'see account view'}). A new request from them (${a.request_id}) is waiting for approval.`}[p.template] || 'Triage update';\n    out = {...out, group: 'slack', channel: p.type === 'slack.dm' ? p.to : (p.channel || '').replace('#', ''), text: t};\n    break; }\n  case 'pagerduty.trigger':\n    out = {...out, group: 'pagerduty', url: 'https://events.pagerduty.com/v2/enqueue',\n      body: {event_action: 'trigger', dedup_key: key,           // PagerDuty dedupes retries by this key\n             payload: {summary: `${rec.decision.category} ${p.severity || ''} for ${acc.name || 'unknown'} (triage ${a.request_id})`.slice(0, 1024),\n                       severity: 'critical', source: 'triage-service'}}};\n    break;\n  case 'customer.ack': {\n    const text = `Thanks, we've received your request (reference ${a.request_id.slice(-8).toUpperCase()}). A member of our team will follow up.`;\n    if (rec.channel === 'email') out = {...out, group: 'ack_email', message_id: rec.source_id, text};\n    else if (rec.channel === 'slack') out = {...out, group: 'ack_slack', thread_key: rec.thread_key, text};\n    else out = {...out, group: 'ack_whatsapp', url: `https://api.twilio.com/2010-04-01/Accounts/${cfg.twilio_account_sid}/Messages.json`,\n                to: 'whatsapp:' + rec.sender, from: cfg.twilio_whatsapp_from, text};\n    break; }\n}\nreturn [{json: out}];"
+      },
+      "id": "bfd4a064-c605-5932-b509-7c867744adfd",
+      "name": "Prepare call",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2a896b2-dd41-4987-bacd-d307205e3f75",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "jira_create"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "jira_create"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "49f2b663-6080-40a8-8d1c-7c908df386e2",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "jira_comment"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "jira_comment"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "06b37d9d-6569-4b70-97a1-e317d912cd5c",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "sf_task"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sf_task"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ec2fc5d7-40a4-46e3-8e0f-2bc6703fc2a8",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "sf_case"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sf_case"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b479a347-c93c-44c6-be47-aa0477f026f0",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "slack"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "slack"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c60c463c-6434-480b-b79a-29c4c4b3befc",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "pagerduty"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pagerduty"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b0922f78-b746-4a99-9e01-a3f96a62856e",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "ack_email"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ack_email"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cccb0562-dced-41a0-8ab4-1ea79de40103",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "ack_slack"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ack_slack"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dfea6719-9250-450d-9dd4-a428c62d0e18",
+                    "leftValue": "={{ $json.group }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "ack_whatsapp"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ack_whatsapp"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "review"
+        }
+      },
+      "id": "b3e8fae0-1653-52a6-a15b-83ecae59f366",
+      "name": "By target",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1100,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'failed', error: String(($json.error && ($json.error.message || $json.error.description)) || 'error').slice(0, 500)}) }}"
+      },
+      "id": "fc67151f-bca9-5234-aca6-c3869bb9211f",
+      "name": "Report failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        700
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.check_url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "jiraSoftwareCloudApi",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f8c50e97-8f6c-5600-9ed9-8ff85aa11da1",
+      "name": "Jira: already created?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        -500
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "",
+          "name": "Jira triage-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d272c54-5f58-470e-8c88-313a74cf711d",
+              "leftValue": "={{ ($json.issues || []).length > 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e25bb25b-26da-5c91-8955-9010dea864b3",
+      "name": "Jira: exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1540,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Prepare call').item.json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "jiraSoftwareCloudApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Prepare call').item.json.body) }}"
+      },
+      "id": "2ba089aa-f7a9-524e-ac69-7d8dfed939f7",
+      "name": "Jira: create issue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        -440
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "",
+          "name": "Jira triage-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.issues[0].key}) }}"
+      },
+      "id": "03383e00-0218-5b35-8bd9-1456706985a3",
+      "name": "Done: existing Jira",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        -560
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.key}) }}"
+      },
+      "id": "9d03554a-79a8-551e-b61d-ea0c17cc9298",
+      "name": "Done: Jira created",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        -440
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "jiraSoftwareCloudApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "479fe143-98d2-59d7-90e8-caf7ea6b9619",
+      "name": "Jira: add comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        -280
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "",
+          "name": "Jira triage-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.id}) }}"
+      },
+      "id": "79195393-938d-5fcf-ab83-794a1b9794fd",
+      "name": "Done: comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        -280
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.check_url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "9ca96c77-1b09-5205-a16e-29d4b8c1db1e",
+      "name": "SF: task exists?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        -60
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e7276968-df84-4741-8896-c3797d4cb56c",
+              "leftValue": "={{ $json.totalSize > 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0c96976d-e26a-56ca-b471-faa7c96d74e7",
+      "name": "SF: found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1540,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Prepare call').item.json.opp_url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "d7ac23eb-9b11-50ce-9117-40eac598e609",
+      "name": "SF: renewal opportunity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Prepare call').item.json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({}, $('Prepare call').item.json.body, ($json.records && $json.records.length && $('Prepare call').item.json.type === 'salesforce.create_task') ? {WhatId: $json.records[0].Id} : {})) }}"
+      },
+      "id": "4ba87bb7-d338-5fca-9739-119829878f7c",
+      "name": "SF: create task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.records[0].Id}) }}"
+      },
+      "id": "65a64787-a064-5e21-8725-6345e4cf5018",
+      "name": "Done: existing task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        -120
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.id}) }}"
+      },
+      "id": "d57b9550-ad50-5fe1-aff8-bc548f48493c",
+      "name": "Done: task created",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2200,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "89e57e3c-5418-5b3d-a6b9-e31a82448434",
+      "name": "SF: upsert case",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        160
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.id || 'existing'}) }}"
+      },
+      "id": "e3a2b462-790f-5b40-9bc9-c5b47fcc2857",
+      "name": "Done: case",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.channel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "10ee3d5e-6ca6-5684-8e97-9578646062fe",
+      "name": "Slack: send",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1320,
+        380
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.ts || ($json.message && $json.message.ts)}) }}"
+      },
+      "id": "90c225eb-2958-5ab5-ac5e-6405c6c34cc5",
+      "name": "Done: Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "options": {
+          "timeout": 30000
+        },
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "1fa4cd44-cb00-562f-99a2-17b836ccbf34",
+      "name": "PagerDuty: trigger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        600
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "",
+          "name": "PagerDuty routing key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.dedup_key}) }}"
+      },
+      "id": "54c4fc0d-ff77-5cd5-8811-3e6ffcb43e62",
+      "name": "Done: page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        600
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "reply",
+        "messageId": "={{ $('Prepare call').item.json.message_id }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "bdedb9e4-7abd-5650-b73e-7273df20e675",
+      "name": "Gmail: fixed reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        820
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail support inbox"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.id}) }}"
+      },
+      "id": "07226f6a-f0ff-5e8b-baaf-f49683c5043e",
+      "name": "Done: email ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        820
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "reaction",
+        "operation": "add",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.thread_key.split(':')[1] }}"
+        },
+        "timestamp": "={{ $json.thread_key.split(':')[2] }}",
+        "name": "eyes"
+      },
+      "id": "ffa8efac-797f-5d14-af00-af3b826f392d",
+      "name": "Slack: eyes reaction",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1320,
+        1040
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack triage bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: 'eyes'}) }}"
+      },
+      "id": "5fa058a7-fd1c-5794-8cb7-e11b9bcaf46b",
+      "name": "Done: Slack ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        1040
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{ $json.to }}"
+            },
+            {
+              "name": "From",
+              "value": "={{ $json.from }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d968c4bb-3c98-5c60-a15b-66ad8b786af8",
+      "name": "Twilio: WhatsApp ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        1260
+      ],
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/actions/{{ $('Prepare call').item.json.action_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: 'done', external_id: $json.sid}) }}"
+      },
+      "id": "9ad37c01-79c0-5d1f-babc-bd436c9075ff",
+      "name": "Done: WhatsApp ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        1260
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Jira: exists?": {
+      "main": [
+        [
+          {
+            "node": "Done: existing Jira",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Jira: create issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira: create issue": {
+      "main": [
+        [
+          {
+            "node": "Done: Jira created",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "By target": {
+      "main": [
+        [
+          {
+            "node": "Jira: already created?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Jira: add comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: task exists?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: upsert case",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PagerDuty: trigger",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail: fixed reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: eyes reaction",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Twilio: WhatsApp ack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira: already created?": {
+      "main": [
+        [
+          {
+            "node": "Jira: exists?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jira: add comment": {
+      "main": [
+        [
+          {
+            "node": "Done: comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: found?": {
+      "main": [
+        [
+          {
+            "node": "Done: existing task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: renewal opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: create task": {
+      "main": [
+        [
+          {
+            "node": "Done: task created",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: task exists?": {
+      "main": [
+        [
+          {
+            "node": "SF: found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: renewal opportunity": {
+      "main": [
+        [
+          {
+            "node": "SF: create task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: upsert case": {
+      "main": [
+        [
+          {
+            "node": "Done: case",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: send": {
+      "main": [
+        [
+          {
+            "node": "Done: Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PagerDuty: trigger": {
+      "main": [
+        [
+          {
+            "node": "Done: page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail: fixed reply": {
+      "main": [
+        [
+          {
+            "node": "Done: email ack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: eyes reaction": {
+      "main": [
+        [
+          {
+            "node": "Done: Slack ack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twilio: WhatsApp ack": {
+      "main": [
+        [
+          {
+            "node": "Done: WhatsApp ack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Service: lease actions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: lease actions": {
+      "main": [
+        [
+          {
+            "node": "One item per action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per action": {
+      "main": [
+        [
+          {
+            "node": "Prepare call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare call": {
+      "main": [
+        [
+          {
+            "node": "By target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "After approval": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

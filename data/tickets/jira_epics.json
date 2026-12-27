@@ -1,0 +1,50 @@
+{
+ "project": "SUP",
+ "epics": [
+  {
+   "key": "SUP-1",
+   "name": "Dashboard performance",
+   "component": "dashboard"
+  },
+  {
+   "key": "SUP-2",
+   "name": "Sign-in and SSO",
+   "component": "login"
+  },
+  {
+   "key": "SUP-3",
+   "name": "Data export",
+   "component": "export"
+  },
+  {
+   "key": "SUP-4",
+   "name": "Public API",
+   "component": "api"
+  },
+  {
+   "key": "SUP-5",
+   "name": "Billing and invoices",
+   "component": "billing"
+  },
+  {
+   "key": "SUP-6",
+   "name": "Notification digest",
+   "component": "notifications"
+  },
+  {
+   "key": "SUP-7",
+   "name": "Mobile app",
+   "component": "mobile"
+  },
+  {
+   "key": "SUP-8",
+   "name": "Reporting",
+   "component": "reports"
+  },
+  {
+   "key": "SUP-9",
+   "name": "Integrations",
+   "component": "integrations"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+# Slack app manifest for the triage bot.
+# api.slack.com/apps > Create New App > From a manifest > paste this.
+# Replace YOUR-N8N-HOST with your public n8n address (PUBLIC_WEBHOOK_URL without the trailing slash).
+# The Events request URL comes from the n8n "Slack: intake channel" trigger node (workflow 01):
+# copy its Production URL there, then paste it under Event Subscriptions.
+display_information:
+  name: Triage bot
+  description: Reads the customer request channel and asks approvers before acting.
+  background_color: "#1f2a44"
+features:
+  bot_user:
+    display_name: triage-bot
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - channels:history     # read messages in public channels it is invited to
+      - groups:history       # read messages in private channels it is invited to (#security-private)
+      - chat:write           # post notices, approval cards, thread replies
+      - im:write             # DM the CSM or supervisor
+      - reactions:write      # mark intake messages as seen
+      - users:read           # approver identity on approval cards
+      - users:read.email     # poster email for sender verification and approver email
+settings:
+  event_subscriptions:
+    request_url: https://YOUR-N8N-HOST/webhook/REPLACE-WITH-SLACK-TRIGGER-PATH/webhook
+    bot_events:
+      - message.channels
+  interactivity:
+    is_enabled: true
+    request_url: https://YOUR-N8N-HOST/webhook-waiting-slack
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

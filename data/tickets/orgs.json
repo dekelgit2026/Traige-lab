@@ -1,0 +1,29 @@
+{
+ "orgs": [
+  {
+   "org_id": "ORG-NORTHWIND",
+   "name": "Northwind Group",
+   "accounts": [
+    "ACC-001",
+    "ACC-008"
+   ]
+  },
+  {
+   "org_id": "ORG-ATLAS",
+   "name": "Atlas Holdings",
+   "accounts": [
+    "ACC-010",
+    "ACC-004"
+   ]
+  },
+  {
+   "org_id": "ORG-MERIDIAN",
+   "name": "Meridian Partners",
+   "accounts": [
+    "ACC-012",
+    "ACC-005",
+    "ACC-009"
+   ]
+  }
+ ]
+}

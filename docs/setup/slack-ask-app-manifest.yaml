@@ -1,0 +1,27 @@
+# Slack app manifest for the "Ask the data" bot (a second, read-only app).
+# api.slack.com/apps > Create New App > From a manifest > paste this.
+# Why a second app: a Slack app has one Events URL, and the triage bot already uses it for intake.
+# This one can only read mentions and post answers; it cannot read channels, DM people or see emails.
+# Replace YOUR-N8N-HOST with your public n8n address, then copy the Production URL of the
+# "Slack: question" trigger in workflow 06 into the request URL below.
+display_information:
+  name: Ask the data
+  description: Answers questions about open tickets, churn risk and releases. Read-only.
+  background_color: "#0d5c63"
+features:
+  bot_user:
+    display_name: ask-bot
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read    # see "@ask-bot how many tickets are open?"
+      - chat:write           # reply in the thread
+settings:
+  event_subscriptions:
+    request_url: https://YOUR-N8N-HOST/webhook/REPLACE-WITH-SLACK-TRIGGER-PATH/webhook
+    bot_events:
+      - app_mention
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

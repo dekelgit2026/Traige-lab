@@ -1,0 +1,185 @@
+{
+  "name": "06 Ask the data",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "app_mention"
+        ],
+        "watchWorkspace": true,
+        "options": {}
+      },
+      "id": "c75ac40b-e540-54dc-8b08-b710473cdda8",
+      "name": "Slack: question",
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "57a03051-e594-5312-b2b2-e9579a0c2da6",
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack ask bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "d08f6f9e-7c9d-563d-b51c-ce8aa42990b4",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Slack app_mention -> a clean question. Bots and empty questions are dropped; the service limits the length.\nconst out = [];\nfor (const i of $input.all()) {\n  const e = i.json;\n  if (e.bot_id || e.subtype) continue;\n  const question = String(e.text || '').replace(/<@[A-Z0-9]+>/g, '').trim().slice(0, 500);\n  out.push({ json: { question: question || 'help', channel: e.channel, thread_ts: e.thread_ts || e.ts } });\n}\nreturn out;"
+      },
+      "id": "f9e9521f-b858-5c90-afc0-b157291a638c",
+      "name": "Clean question",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.service_url }}/v1/ask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({question: $json.question}) }}"
+      },
+      "id": "c7cbf875-a820-52ee-ae76-6f796f556d7e",
+      "name": "Service: ask",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Triage service token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Clean question').item.json.channel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Clean question').item.json.thread_ts }}"
+            }
+          }
+        }
+      },
+      "id": "48722e6e-24d2-5e85-964e-04ebcd4a0afd",
+      "name": "Slack: reply in thread",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack ask bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Slack: question": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Clean question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean question": {
+      "main": [
+        [
+          {
+            "node": "Service: ask",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service: ask": {
+      "main": [
+        [
+          {
+            "node": "Slack: reply in thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300,
+    "errorWorkflow": "REPLACE_WITH_05_ERROR_HANDLER_ID"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{"text": "Hey, since this morning nobody on our floor can get past the welcome page. Forty people sitting idle.", "category": "bug", "priority": "P1"}
+{"text": "The numbers on Tuesday's sheet don't add up to what the warehouse counted. Not urgent but it bugs me.", "category": "bug", "priority": "P3"}
+{"text": "We're wrapping up next year's budget. What would it look like to keep going with you for another 12 months?", "category": "renewal", "priority": null}
+{"text": "Honestly we have started looking around. If this keeps happening I can't defend the spend to my board.", "category": "cancellation_risk", "priority": null}
+{"text": "We were charged for 40 seats and we only have 32 people.", "category": "billing_question", "priority": null}
+{"text": "Is there a trick for sending the Monday summary to more than one person?", "category": "how_to", "priority": null}
+{"text": "It would make my life so much easier if I could sort that list by region.", "category": "feature_request", "priority": null}
+{"text": "Someone from a country we don't operate in signed in as our finance director last night.", "category": "security_incident", "priority": null}
+{"text": "Our counsel needs your standard terms on where data is kept before we go any further.", "category": "legal", "priority": null}
+{"text": "Every time I press save it just spins and then I lose what I typed.", "category": "bug", "priority": "P2"}
+{"text": "The app closes itself when I open the camera. My colleague's phone does the same.", "category": "bug", "priority": "P3"}
+{"text": "Please stop the subscription at the end of the month, we are going another way.", "category": "cancellation_risk", "priority": null}
+{"text": "I can see another company's orders when I scroll down. I don't think I'm meant to.", "category": "security_incident", "priority": null}
+{"text": "Can you send me last quarter's receipt again? Accounting lost it.", "category": "billing_question", "priority": null}
+{"text": "Where do I find the button to add a new teammate?", "category": "how_to", "priority": null}
+{"text": "Happy with everything so far. Our agreement runs out in March, who do I talk to?", "category": "renewal", "priority": null}
+{"text": "Trucks are standing at the gate because the labels won't come out. We need this now.", "category": "bug", "priority": "P1"}
+{"text": "Any plans for a dark version? My eyes hurt at night.", "category": "feature_request", "priority": null}
+{"text": "Thanks for lunch yesterday, great to finally meet the team!", "category": "other", "priority": null}
+{"text": "The person who left us in June can still open our files.", "category": "security_incident", "priority": null}
+{"text": "Little typo on the settings page, 'recieve' should be 'receive'.", "category": "bug", "priority": "P4"}
+{"text": "How do I get the report to show euros and not dollars?", "category": "how_to", "priority": null}
+{"text": "We'd like to sign the new data processing addendum, who can countersign?", "category": "legal", "priority": null}
+{"text": "Third week in a row with the same mess. My CEO asked me why we still pay for this.", "category": "cancellation_risk", "priority": null}

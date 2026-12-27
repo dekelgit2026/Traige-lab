@@ -1,0 +1,139 @@
+# Triage policy: deterministic rules the model cannot override.
+# Loaded by services/triage/app/policy.py. Change it through a reviewed pull
+# request; CI runs the tests and the eval gate on every change.
+# Every "DECISION" comment is an open decision with the default we ship.
+# See docs/specs/decisions.md.
+
+version: 2
+
+# ---------------------------------------------------------------------------
+# Launch phases. The ACTIVE phase is a runtime setting stored in the database
+# (admin API / console), seeded from ACTIVE_PHASE. Changing it is audited.
+# ---------------------------------------------------------------------------
+phases:
+  shadow:        # days 1-3: AI suggests, nothing is written, nobody is paged
+    run_internal: false
+    run_external: false
+    auto_approve: false
+  gated:         # rest of weeks 1-2: internal notices run; every external write needs one approval
+    run_internal: true
+    run_external: true
+    auto_approve: false
+  assisted:      # weeks 3-6, only after the eval gate (docs/specs/eval-plan.md)
+    run_internal: true
+    run_external: true
+    auto_approve: true
+    auto_approve_min_confidence: 0.90
+    auto_approve_categories: [renewal, bug]
+    post_review_sample_rate: 0.20     # approved automatically, then 20% reviewed afterwards
+  autonomous:    # week 7+, only if the gate holds for 2 consecutive weeks
+    run_internal: true
+    run_external: true
+    auto_approve: true
+    auto_approve_min_confidence: 0.85
+    auto_approve_categories: [renewal, bug, feature_request, how_to, billing_question]
+    post_review_sample_rate: 0.05
+
+# DECISION D3: what needs approval in launch weeks. Default: only external writes
+# (Salesforce, Jira, anything a customer sees beyond the fixed acknowledgement).
+# Internal Slack notices and on-call pages run without approval.
+action_classes:
+  internal: [slack.post, slack.dm, slack.react, pagerduty.trigger]
+  external: [salesforce.create_task, salesforce.create_case, salesforce.add_note,
+             jira.create_issue, jira.add_comment]
+  customer_ack: [customer.ack]     # fixed template, no generated text; verified senders only
+
+# Cases that ALWAYS need a human for external writes, in every phase.
+always_hitl:
+  categories: [security_incident, cancellation_risk, legal, other]
+  when_pii_detected: true
+  when_injection_suspected: true
+  when_unknown_sender: true
+  when_unverified_sender: true      # email without DMARC pass, unsigned webhook, internal Slack poster
+  when_confidence_below: 0.75
+  when_multi_intent: true
+  when_model_disagreement: true
+
+# ---------------------------------------------------------------------------
+# Priority. Severity comes from the model; account tier is applied by code.
+# DECISION D2: tier rule. Default `force_p1` keeps the original requirement:
+# VIP, ICP and top-billing accounts are always P1. Paging is decoupled from it:
+# on-call is paged only for severity P1 or security, so a cosmetic bug at a VIP
+# account is a P1 ticket with a 1-hour response, not a 2 a.m. page.
+# Alternative `floor`: tier sets a minimum priority instead (recommended by the review).
+# ---------------------------------------------------------------------------
+priority_override:
+  mode: force_p1            # force_p1 | floor | off
+  rules:
+    - {name: vip,         field: vip,     equals: true, floor: P2}
+    - {name: icp,         field: icp,     equals: true, floor: P3}
+    - {name: top_billing, field: arr_usd, gte: 250000,  floor: P2}   # DECISION D5: fixed ARR line vs top-N
+  only_for_verified_senders: true   # a spoofed sender never earns an override
+
+paging:
+  page_when_severity: [P1]          # model/severity priority, not the override
+  page_categories: [security_incident]
+  service: support-oncall
+
+severity:
+  P1: "Outage, data loss, security exposure, or all users blocked in production"
+  P2: "Major feature broken for many users, no workaround"
+  P3: "Feature partly broken or some users affected, workaround exists"
+  P4: "Cosmetic, typo, minor annoyance"
+
+# Response SLAs (hours) by final priority; top accounts get the shorter column.
+sla_hours:
+  first_response: {P1: 1, P2: 8, P3: 48, P4: 120}
+  first_response_top_account: {P1: 1, P2: 4, P3: 24, P4: 48}
+  approval: {P1: 0.25, default: 4}      # P1 waiting 15 min -> escalate in Slack, 30 min -> page approver on call
+
+# ---------------------------------------------------------------------------
+# Routing (who gets what)
+# ---------------------------------------------------------------------------
+routing:
+  renewal:            {system: salesforce, action: create_task, owner: csm, notify: slack_dm}
+  bug:                {system: jira, project: SUP, issue_type: Bug, notify_channel: "#support-escalations"}
+  feature_request:    {system: jira, project: SUP, issue_type: Task, labels: [idea]}   # Jira Free: one project is simplest
+  billing_question:   {system: salesforce, action: create_case, queue: Billing}
+  how_to:             {system: salesforce, action: create_case, queue: Support}
+  cancellation_risk:  {system: salesforce, action: create_task, owner: supervisor, notify: slack_dm}
+  # Jira Free cannot restrict who sees a project, so security incidents get a
+  # minimal SUP issue (summary only) and the details go to a private Slack channel.
+  security_incident:  {system: jira, project: SUP, issue_type: Bug, labels: [security], details_to: "#security-private"}
+  legal:              {system: salesforce, action: create_task, owner: supervisor}
+  other:              {system: none}
+  follow_up:          {jira: add_comment, salesforce: add_note}
+
+# ---------------------------------------------------------------------------
+# Models (see services/triage/app/providers.py)
+# DECISION D4: primary model, picked after the three-provider eval.
+# ---------------------------------------------------------------------------
+models:
+  primary: cascade                  # fast model first, strong model when unsure / sensitive / bug
+  cascade_vendor: anthropic         # anthropic | openai | gemini
+  escalate_below: 0.85
+  production_forbids_mock: true
+
+# ---------------------------------------------------------------------------
+# Data handling
+# ---------------------------------------------------------------------------
+data:
+  redact_before_llm: [api_key, aws_key, jwt, password, iban, credit_card, ssn, email, ip_address, phone]
+  presidio_entities: [PERSON, LOCATION, MEDICAL_LICENSE, US_PASSPORT, US_DRIVER_LICENSE]
+  rehydrate_on_write: false         # launch: tickets carry redacted text; approvers see originals in the console
+  retention_days_raw: 30
+  retention_days_redacted: 365
+  n8n_execution_data: errors_only_7_days
+
+# ---------------------------------------------------------------------------
+# Account health from the unified ticket history across Salesforce, Jira and the
+# helpdesk (docs/specs/unified-tickets.md). The score is code, never a model.
+# A request from an account at one of review_levels always needs a person, and the
+# account supervisor gets a Slack DM with the reasons (unless the request is itself
+# a churn message, which already routes to the supervisor).
+# ---------------------------------------------------------------------------
+account_health:
+  enabled: true
+  review_levels: [high]
+  notify_supervisor: true
+

@@ -1,0 +1,7 @@
+# Single-server hosting: add Caddy for TLS; only webhook paths are public.
+services:
+  caddy:
+    image: caddy:2.8
+    ports: ["80:80", "443:443"]
+    volumes: [./infra/vm/Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+volumes: {caddy: {}}

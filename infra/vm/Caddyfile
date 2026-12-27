@@ -1,0 +1,7 @@
+triage.yourco.example {
+  @n8nhooks path /webhook/* /webhook-waiting/* /webhook-waiting-slack /rest/oauth2-credential/callback
+  handle @n8nhooks { reverse_proxy n8n:5678 }
+  @twilio path /v1/webhooks/twilio
+  handle @twilio { reverse_proxy triage:8080 }
+  handle { respond "not found" 404 }     # n8n editor, console and admin API: Tailscale/VPN only
+}

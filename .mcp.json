@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "tickets-account360": {
+      "command": "python",
+      "args": ["-m", "ticketsrc.mcp_server", "--source", "account360"],
+      "env": {"PYTHONPATH": "services/sources"}
+    },
+    "tickets-salesforce": {
+      "command": "python",
+      "args": ["-m", "ticketsrc.mcp_server", "--source", "salesforce"],
+      "env": {"PYTHONPATH": "services/sources"}
+    },
+    "tickets-jira": {
+      "command": "python",
+      "args": ["-m", "ticketsrc.mcp_server", "--source", "jira"],
+      "env": {"PYTHONPATH": "services/sources"}
+    },
+    "tickets-helpdesk": {
+      "command": "python",
+      "args": ["-m", "ticketsrc.mcp_server", "--source", "helpdesk"],
+      "env": {"PYTHONPATH": "services/sources"}
+    }
+  }
+}

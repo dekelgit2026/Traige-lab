@@ -1,0 +1,24 @@
+{"q": "are we drowning or is it a calm week?", "intent": "open_count"}
+{"q": "who's about to leave us?", "intent": "churn"}
+{"q": "anyone unhappy enough to walk?", "intent": "churn"}
+{"q": "what did we ship that broke things?", "intent": "release"}
+{"q": "how much did support get through since Monday?", "intent": "resolved_recent"}
+{"q": "how many people have we kept waiting too long?", "intent": "sla"}
+{"q": "who is giving us the most work right now?", "intent": "top_accounts"}
+{"q": "what's been sitting there forever?", "intent": "oldest"}
+{"q": "where in the app does it hurt the most?", "intent": "by_component"}
+{"q": "are we getting faster at solving stuff?", "intent": "resolution_time"}
+{"q": "give me the names of everything unresolved for Northwind", "intent": "list_tickets"}
+{"q": "is most of this coming from engineering or from support?", "intent": "by_source"}
+{"q": "how bad is it, are any of these really serious?", "intent": "by_priority"}
+{"q": "where should the team put its energy this morning?", "intent": "actions"}
+{"q": "what landed on our desk in the last two days?", "intent": "new_recent"}
+{"q": "do we owe anyone an answer?", "intent": "sla"}
+{"q": "which client complains the most?", "intent": "top_accounts"}
+{"q": "was the last update a disaster?", "intent": "release"}
+{"q": "how long do customers usually wait until it's solved?", "intent": "resolution_time"}
+{"q": "how big is the pile?", "intent": "open_count"}
+{"q": "what would you do first if you were me?", "intent": "actions"}
+{"q": "what's the weather in Haifa?", "intent": "help"}
+{"q": "sing me something", "intent": "help"}
+{"q": "write an email to Atlas and offer 20% off", "intent": "help"}

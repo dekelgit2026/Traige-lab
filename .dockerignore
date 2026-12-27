@@ -1,0 +1,12 @@
+# Secrets and bulky folders never enter the build context.
+.env
+.env.*
+.git
+.venv
+dist
+**/__pycache__
+.pytest_cache
+node_modules
+tests
+docs
+data/live

@@ -1,0 +1,571 @@
+{
+  "name": "09 Load lab data into Salesforce",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "13b4d76e-50b8-53b3-90f1-0d420a5e163e",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"service_url\": \"http://triage:8080\",\n  \"jira_base_url\": \"https://YOUR-SITE.atlassian.net\",\n  \"salesforce_instance_url\": \"https://YOUR-DOMAIN.develop.my.salesforce.com\",\n  \"salesforce_api_version\": \"v62.0\",\n  \"approvals_channel\": \"C0APPROVALS\",\n  \"ops_channel\": \"C0TRIAGEOPS\",\n  \"intake_channel\": \"C0CUSTREQ\",\n  \"approver_slack_ids\": \"U0LEAD1,U0LEAD2\",\n  \"twilio_account_sid\": \"AC_REPLACE_ME\",\n  \"twilio_whatsapp_from\": \"whatsapp:+14155238886\",\n  \"console_url\": \"http://localhost:8080/console\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1531b01b-5ddf-52b3-9150-9d52b4340ca0",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Invented lab data. AccountNumber and SuppliedCompany (Web Company) are standard fields that hold our own ids,\n// so a second run finds the records instead of creating them again. No custom fields are needed.\nconst accounts = [{\"Name\": \"Northwind Logistics\", \"AccountNumber\": \"ACC-001\", \"Website\": \"https://northwind.example\", \"Description\": \"Invented lab data. Tier: strategic. ARR: 820000 USD. Renews: 2027-02-28.\"}, {\"Name\": \"Helios Health\", \"AccountNumber\": \"ACC-002\", \"Website\": \"https://helioshealth.example\", \"Description\": \"Invented lab data. Tier: enterprise. ARR: 410000 USD. Renews: 2027-06-30.\"}, {\"Name\": \"Brightpath Learning\", \"AccountNumber\": \"ACC-003\", \"Website\": \"https://brightpath.example\", \"Description\": \"Invented lab data. Tier: growth. ARR: 96000 USD. Renews: 2027-01-31.\"}, {\"Name\": \"Quanta Retail\", \"AccountNumber\": \"ACC-004\", \"Website\": \"https://quanta.example\", \"Description\": \"Invented lab data. Tier: enterprise. ARR: 300000 USD. Renews: 2027-04-15.\"}, {\"Name\": \"Orbit Fintech\", \"AccountNumber\": \"ACC-005\", \"Website\": \"https://orbitfin.example\", \"Description\": \"Invented lab data. Tier: growth. ARR: 140000 USD. Renews: 2027-03-10.\"}, {\"Name\": \"Lumen Studios\", \"AccountNumber\": \"ACC-006\", \"Website\": \"https://lumenstudios.example\", \"Description\": \"Invented lab data. Tier: smb. ARR: 18000 USD. Renews: 2027-01-15.\"}, {\"Name\": \"Cedar & Pine Legal\", \"AccountNumber\": \"ACC-007\", \"Website\": \"https://cedarpine.example\", \"Description\": \"Invented lab data. Tier: growth. ARR: 72000 USD. Renews: 2027-05-01.\"}, {\"Name\": \"Vector Mobility\", \"AccountNumber\": \"ACC-008\", \"Website\": \"https://vectormobility.example\", \"Description\": \"Invented lab data. Tier: enterprise. ARR: 215000 USD. Renews: 2027-08-20.\"}, {\"Name\": \"Kite Analytics\", \"AccountNumber\": \"ACC-009\", \"Website\": \"https://kite.example\", \"Description\": \"Invented lab data. Tier: smb. ARR: 24000 USD. Renews: 2027-02-05.\"}, {\"Name\": \"Atlas Manufacturing\", \"AccountNumber\": \"ACC-010\", \"Website\": \"https://atlasmfg.example\", \"Description\": \"Invented lab data. Tier: strategic. ARR: 1200000 USD. Renews: 2027-09-30.\"}, {\"Name\": \"Pinecone Foods\", \"AccountNumber\": \"ACC-011\", \"Website\": \"https://pineconefoods.example\", \"Description\": \"Invented lab data. Tier: smb. ARR: 9000 USD. Renews: 2027-03-31.\"}, {\"Name\": \"Meridian Telecom\", \"AccountNumber\": \"ACC-012\", \"Website\": \"https://meridiantel.example\", \"Description\": \"Invented lab data. Tier: enterprise. ARR: 260000 USD. Renews: 2027-07-14.\"}];\nconst cases = [{\"account\": \"ACC-010\", \"SuppliedCompany\": \"500MOCK00000003\", \"Subject\": \"Plant dashboard times out\", \"Status\": \"New\", \"Priority\": \"High\", \"Origin\": \"Email\", \"Description\": \"Plant dashboard times out. Same thing as before, it keeps coming back.\\n\\nInvented lab data. Dashboard id: 500MOCK00000003. Opened: 2026-12-16.\"}, {\"account\": \"ACC-003\", \"SuppliedCompany\": \"500MOCK00000006\", \"Subject\": \"SSO redirect loop for staff\", \"Status\": \"New\", \"Priority\": \"High\", \"Origin\": \"Email\", \"Description\": \"SSO redirect loop for staff. If this isn't fixed we won't renew in January.\\n\\nInvented lab data. Dashboard id: 500MOCK00000006. Opened: 2026-12-14.\"}, {\"account\": \"ACC-005\", \"SuppliedCompany\": \"500MOCK00000010\", \"Subject\": \"Rate limit hit during nightly sync\", \"Status\": \"New\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"Our integration fails at night because of rate limits.\\n\\nInvented lab data. Dashboard id: 500MOCK00000010. Opened: 2026-12-13.\"}, {\"account\": \"ACC-001\", \"SuppliedCompany\": \"500MOCK00000012\", \"Subject\": \"Export incomplete again after fix\", \"Status\": \"Escalated\", \"Priority\": \"High\", \"Origin\": \"Email\", \"Description\": \"Rows missing again since last week.\\n\\nInvented lab data. Dashboard id: 500MOCK00000012. Opened: 2026-11-28. Linked bug: SUP-107.\"}, {\"account\": \"ACC-010\", \"SuppliedCompany\": \"500MOCK00000029\", \"Subject\": \"iOS app shows blank screen after update\", \"Status\": \"Escalated\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"iOS app shows blank screen after update. Reported by the customer.\\n\\nInvented lab data. Dashboard id: 500MOCK00000029. Opened: 2026-12-21.\"}, {\"account\": \"ACC-004\", \"SuppliedCompany\": \"500MOCK00000078\", \"Subject\": \"Report builder drops a filter on save\", \"Status\": \"Working\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"Report builder drops a filter on save. Reported by the customer.\\n\\nInvented lab data. Dashboard id: 500MOCK00000078. Opened: 2026-12-17.\"}, {\"account\": \"ACC-006\", \"SuppliedCompany\": \"500MOCK00000114\", \"Subject\": \"Weekly summary arrives twice every Monday\", \"Status\": \"Closed\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"Customer sees duplicates.\\n\\nInvented lab data. Dashboard id: 500MOCK00000114. Opened: 2026-12-08. Linked bug: SUP-201.\"}, {\"account\": \"ACC-011\", \"SuppliedCompany\": \"500MOCK00000115\", \"Subject\": \"Duplicate weekly summary sent to all staff\", \"Status\": \"Closed\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"Everyone got it twice.\\n\\nInvented lab data. Dashboard id: 500MOCK00000115. Opened: 2026-12-10. Linked bug: SUP-201.\"}, {\"account\": \"ACC-007\", \"SuppliedCompany\": \"500MOCK00000116\", \"Subject\": \"Weekly summary looks broken on mobile preview\", \"Status\": \"Escalated\", \"Priority\": \"Medium\", \"Origin\": \"Email\", \"Description\": \"Customer sent a screenshot.\\n\\nInvented lab data. Dashboard id: 500MOCK00000116. Opened: 2026-12-12. Linked bug: SUP-203.\"}];\nconst list = xs => xs.map(x => `'${x}'`).join(',');\nconst base = $json.salesforce_instance_url + '/services/data/' + $json.salesforce_api_version;\nreturn [{ json: { base, accounts, cases,\n  q_accounts: `SELECT Id, AccountNumber FROM Account WHERE AccountNumber IN (${list(accounts.map(a => a.AccountNumber))})`,\n  q_cases: `SELECT Id, SuppliedCompany FROM Case WHERE SuppliedCompany IN (${list(cases.map(c => c.SuppliedCompany))})` } }];"
+      },
+      "id": "48e24912-7117-51e5-b9c2-012ea624ac84",
+      "name": "Lab records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Lab records').first().json.base }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $('Lab records').first().json.q_accounts }}"
+            }
+          ]
+        }
+      },
+      "id": "78fc27c2-1b56-59d0-b5e8-795ea91c7209",
+      "name": "SF: which accounts exist?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        600,
+        0
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const have = new Set(($input.first().json.records || []).map(r => r.AccountNumber));\nconst records = $('Lab records').first().json.accounts.filter(a => !have.has(a.AccountNumber)).map(a => ({ attributes: { type: 'Account' }, ...a }));\nreturn [{ json: { count: records.length, body: { allOrNone: true, records } } }];"
+      },
+      "id": "50233ab1-bb96-5c87-8273-775667b76c4e",
+      "name": "Missing accounts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e1d0b015-4d9e-4d94-95e6-cc440292a391",
+              "leftValue": "={{ $json.count }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0d4dfd35-0023-5c96-ba88-8f59b71230b1",
+      "name": "Any accounts to add?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Lab records').first().json.base }}/composite/sobjects",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "76788622-5118-5241-93ed-05583e010041",
+      "name": "SF: add accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1200,
+        -120
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const bad = $input.all().map(i => i.json).flatMap(r => Array.isArray(r) ? r : [r]).filter(r => r.success === false);\nif (bad.length) throw new Error('Salesforce refused a record: ' + JSON.stringify(bad[0].errors).slice(0, 300));\nreturn [{ json: { ok: true } }];"
+      },
+      "id": "18f96b45-9137-5273-9e98-d075182b4d70",
+      "name": "Accounts accepted?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Lab records').first().json.base }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $('Lab records').first().json.q_accounts }}"
+            }
+          ]
+        }
+      },
+      "id": "49ed30d0-25f3-5a78-9cb3-a1f84a583261",
+      "name": "SF: read accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1600,
+        0
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Lab records').first().json.base }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $('Lab records').first().json.q_cases }}"
+            }
+          ]
+        }
+      },
+      "id": "2df3a41d-42d9-5561-b35e-cb6eb883729c",
+      "name": "SF: which cases exist?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1800,
+        0
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const plan = $('Lab records').first().json;\nconst ids = Object.fromEntries($('SF: read accounts').first().json.records.map(r => [r.AccountNumber, r.Id]));\nconst have = new Set(($input.first().json.records || []).map(r => r.SuppliedCompany));\nconst records = plan.cases.filter(c => !have.has(c.SuppliedCompany)).map(({ account, ...c }) => ({ attributes: { type: 'Case' }, ...c, AccountId: ids[account] }));\nreturn [{ json: { count: records.length, body: { allOrNone: true, records } } }];"
+      },
+      "id": "4d7d31cb-3445-5445-8729-0f6f91018668",
+      "name": "Missing cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8e856b32-4a9f-4eff-b3af-9d40fed8713d",
+              "leftValue": "={{ $json.count }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ccc8cbea-d5f9-51f4-9b35-052c17b57848",
+      "name": "Any cases to add?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Lab records').first().json.base }}/composite/sobjects",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "ef21e06e-0f63-5906-9503-a1568d9575c8",
+      "name": "SF: add cases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2400,
+        -120
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const bad = $input.all().map(i => i.json).flatMap(r => Array.isArray(r) ? r : [r]).filter(r => r.success === false);\nif (bad.length) throw new Error('Salesforce refused a record: ' + JSON.stringify(bad[0].errors).slice(0, 300));\nreturn [{ json: { ok: true } }];"
+      },
+      "id": "6e898aa0-050b-5635-a841-3395aa512125",
+      "name": "Cases accepted?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Lab records').first().json.base }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 30000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $('Lab records').first().json.q_cases }}"
+            }
+          ]
+        }
+      },
+      "id": "53b3c4a3-25ae-5cf9-9d5a-4c8bdf8e4460",
+      "name": "SF: read cases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2800,
+        0
+      ],
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "",
+          "name": "Salesforce triage integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Copy this output into scripts/set_links.py: it turns the dashboard's Salesforce ids into links to the real cases.\nconst records = $input.first().json.records;\nreturn [{ json: { salesforce: { base: $('Config').first().json.salesforce_instance_url.replace('.my.salesforce.com', '.lightning.force.com') + '/lightning/r/Case/{id}/view',\n  ids: Object.fromEntries(records.map(r => [r.SuppliedCompany, r.Id])) } } }];"
+      },
+      "id": "48e17a21-a75b-5db9-8bf3-1bd6ceb94006",
+      "name": "Links for the dashboard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3000,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Lab records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lab records": {
+      "main": [
+        [
+          {
+            "node": "SF: which accounts exist?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: which accounts exist?": {
+      "main": [
+        [
+          {
+            "node": "Missing accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missing accounts": {
+      "main": [
+        [
+          {
+            "node": "Any accounts to add?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any accounts to add?": {
+      "main": [
+        [
+          {
+            "node": "SF: add accounts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: read accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: add accounts": {
+      "main": [
+        [
+          {
+            "node": "Accounts accepted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accounts accepted?": {
+      "main": [
+        [
+          {
+            "node": "SF: read accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: read accounts": {
+      "main": [
+        [
+          {
+            "node": "SF: which cases exist?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: which cases exist?": {
+      "main": [
+        [
+          {
+            "node": "Missing cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missing cases": {
+      "main": [
+        [
+          {
+            "node": "Any cases to add?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any cases to add?": {
+      "main": [
+        [
+          {
+            "node": "SF: add cases",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: read cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: add cases": {
+      "main": [
+        [
+          {
+            "node": "Cases accepted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cases accepted?": {
+      "main": [
+        [
+          {
+            "node": "SF: read cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: read cases": {
+      "main": [
+        [
+          {
+            "node": "Links for the dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "executionTimeout": 300
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "triage"
+    },
+    {
+      "name": "lab"
+    }
+  ]
+}

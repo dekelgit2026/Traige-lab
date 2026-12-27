@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage console prototype</title>
+<meta name="claude:search" content="Interactive prototype of an approver-first AI triage console for customer success. A queue sorted by approval deadline with live countdowns, editable category, priority and owner, required reasons, claim, undo, bulk approve and keyboard shortcuts, plus account context, conversation threads, routed Jira and Salesforce records, and an admin area with launch phases, a kill switch, eval results and secrets. Clean product UI in teal and ink; all data is invented sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f4,#0d1416);--panel:light-dark(#fff,#141d20);--soft:light-dark(#f7f9f8,#172226);
+--ink:light-dark(#14161a,#e8eeee);--mute:light-dark(#566065,#97a7ab);--line:light-dark(#e1e6e4,#253337);
+--teal:light-dark(#0b5d63,#4fb3b9);--teal-ink:light-dark(#fff,#061214);--tealbg:light-dark(#e2efef,#123130);
+--hot:light-dark(#b8321b,#ff7a5c);--hotbg:light-dark(#fbe8e3,#3a1a14);--warn:light-dark(#8a5800,#f0b44c);--warnbg:light-dark(#fcf1da,#33270f);
+--side:light-dark(#0b3b3f,#0a1214);--chip:light-dark(#edf1f0,#1d2a2e);--r:12px;--sh:0 1px 2px rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+h1{font:700 clamp(24px,2.6vw,30px)/1.05 "Libre Caslon Text",Georgia,serif}
+h2{font-size:17px;font-weight:600}h3{font-size:14px;font-weight:600}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#e7f1f1;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px}.brand b{font:700 17px "Libre Caslon Text",serif}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4fb3b9,#0b5d63);display:grid;place-items:center}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:9px 10px;border-radius:9px;opacity:.82;min-height:40px;transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.07);opacity:1}nav a.on{background:rgba(255,255,255,.14);opacity:1;font-weight:600}
+nav .grp{font-size:12px;opacity:.6;padding:12px 10px 4px}
+nav .n{margin-left:auto;background:#c8371e;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
+nav svg{width:17px;height:17px;flex:none}
+.me{margin-top:auto;font-size:12.5px;opacity:.8;padding:0 8px}
+main{padding:18px clamp(14px,2.6vw,30px) 40px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.dot.off{background:var(--hot)}
+.banner{display:flex;gap:12px;align-items:center;background:var(--hot);color:#fff;border-radius:var(--r);padding:10px 14px;font-weight:600;animation:pulse 2.4s infinite}
+.banner button{margin-left:auto;background:#fff;color:#b8321b;border:0;border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,55,30,.45)}50%{box-shadow:0 0 0 6px rgba(200,55,30,0)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.kpi b{display:block;font:700 24px/1.15 Inter;letter-spacing:-.02em}.kpi span{color:var(--mute);font-size:12.5px}
+.kpi.bad b{color:var(--hot)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.view{display:none;flex-direction:column;gap:14px;animation:fade .3s ease}.view.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px;align-items:start}
+.qhead{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.queue{max-height:calc(100vh - 290px);min-height:380px;overflow:auto;padding:6px}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background .15s,transform .35s,opacity .35s}
+.row:hover{background:var(--chip)}.row[aria-selected=true]{background:var(--tealbg);border-color:color-mix(in srgb,var(--teal) 35%,transparent)}
+.row.leave{opacity:0;transform:translateX(30px)}.row.new{animation:slidein .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(-10px);background:var(--tealbg)}to{opacity:1;transform:none}}
+.row input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal)}
+.row .t{font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .s{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{text-align:right;font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.due{font-weight:700;font-variant-numeric:tabular-nums}.due.late{color:var(--hot)}.due.soon{color:var(--warn)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.tag.teal{background:var(--tealbg);color:var(--teal)}.tag.hot{background:var(--hotbg);color:var(--hot)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.p1{background:var(--hot);color:#fff}
+.det{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px}
+.det .main{display:flex;flex-direction:column;gap:16px}
+.dh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.sub{color:var(--mute);font-size:13px;margin-top:3px}
+.thread{display:flex;flex-direction:column;gap:8px}
+.msg{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:14px;line-height:1.6}
+.msg .w{font-size:12px;color:var(--mute);margin-bottom:6px;white-space:normal}
+.tok{background:var(--warnbg);color:var(--warn);border-radius:5px;padding:0 4px;font-size:12.5px;font-weight:600}
+.rev{background:var(--hotbg);color:var(--hot);border-radius:5px;padding:0 4px;font-weight:600}
+.alert{display:flex;gap:10px;padding:10px 12px;border-radius:10px;font-size:13.5px}
+.alert.hot{background:var(--hotbg);color:var(--hot)}.alert.warn{background:var(--warnbg);color:var(--warn)}
+.call{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.cell .l{color:var(--mute);font-size:12px}.cell .v{font-weight:600;margin-top:2px}
+.bar{height:6px;border-radius:9px;background:var(--chip);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--teal);transition:width .8s}
+.acts{display:flex;flex-direction:column;gap:6px}
+.act{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+.act .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.act .st{margin-left:auto}
+.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
+select,textarea,input[type=text]{font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);min-height:42px}
+textarea{min-height:64px;resize:vertical}
+.changed{border-color:var(--warn)!important;box-shadow:0 0 0 2px var(--warnbg)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn.pri{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}.btn.bad{color:var(--hot)}
+.btn.danger{background:var(--hot);color:#fff;border-color:var(--hot)}.btn:disabled{opacity:.45;cursor:not-allowed}
+kbd{font:600 11px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--mute);margin-left:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px}
+.box dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}.box dt{color:var(--mute)}.box dd{margin:0;font-weight:600;text-align:right}
+.mini{font-size:13px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.empty{color:var(--mute);text-align:center;padding:40px 16px}
+.note{font-size:12.5px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.f2{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font-size:13px;min-height:36px}.f2.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:10px;overflow-x:auto}
+.col{background:var(--chip);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:4px;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.tk .k{font:600 12px ui-monospace,monospace;color:var(--teal)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ph{border:2px solid var(--line);border-radius:var(--r);padding:12px;background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:4px;min-height:130px}
+.ph.on{border-color:var(--teal);background:var(--tealbg)}.ph .w{font-size:12px;color:var(--mute);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.metric{padding:12px 14px;display:flex;flex-direction:column;gap:6px}.metric b{font:700 26px/1 Inter}.metric.fail b{color:var(--hot)}
+dialog{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,15,17,.55)}
+.dlg{padding:20px;display:flex;flex-direction:column;gap:12px}
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.toast{background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center;max-width:380px;animation:pop .3s}
+.toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 10px;font-weight:700;min-height:36px}
+.phone{background:#101a1c;border-radius:34px;padding:12px;max-width:340px}
+.screen{background:light-dark(#e9efe9,#0f1a18);border-radius:24px;min-height:460px;display:flex;flex-direction:column;overflow:hidden}
+.chat-h{background:#1d4e4a;color:#fff;padding:12px 14px;font-size:14px}
+.chat{padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 11px;border-radius:13px;font-size:13.5px;animation:pop .3s}.bub.in{background:light-dark(#fff,#1b2a28)}.bub.out{background:light-dark(#d4ecdf,#1f4a3f);align-self:flex-end}
+.wave{display:flex;gap:2px;align-items:center;height:26px}.wave i{width:3px;border-radius:2px;background:#7c9a92;height:40%}.wave.go i{animation:wv .9s ease-in-out infinite}
+@keyframes wv{0%,100%{height:20%}50%{height:95%}}
+.arch svg{width:100%;height:auto;min-width:720px}
+.mobile-back{display:none}
+@media(max-width:1100px){.det{grid-template-columns:1fr}}
+@media(max-width:900px){.work{grid-template-columns:1fr}.queue{max-height:none}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .work.detail-open .qpanel{display:none}.work:not(.detail-open) .dpanel{display:none}.mobile-back{display:inline-flex}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:5;overflow-x:auto}
+ .me,nav .grp,.brand div{display:none}nav{flex-direction:row}nav a{white-space:nowrap;padding:8px}nav a .tx{display:none}nav a.on .tx{display:inline}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M4 12h5l3-7 3 14 3-7h2"/></svg></div><div><b>Triage</b></div></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="me">Signed in as <b>Dana (approver)</b><br>Sample data only</div>
+</aside>
+<main>
+  <div class="top">
+    <div><h1 id="vt">Approvals</h1><p id="vd"></p></div>
+    <div class="btns"><span class="pill" id="phasePill"></span><button class="btn" id="helpBtn" aria-label="Keyboard shortcuts">Shortcuts <kbd>?</kbd></button></div>
+  </div>
+  <div id="banner"></div>
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+
+  <section class="view" id="v-approvals" aria-label="Approval queue">
+    <div class="work" id="work">
+      <div class="panel qpanel">
+        <div class="qhead"><h2>Waiting for a decision</h2><div class="btns"><button class="btn" id="bulkBtn" disabled>Approve selected</button></div></div>
+        <div class="queue" id="queue" role="listbox" aria-label="Requests waiting for approval" tabindex="0"></div>
+      </div>
+      <div class="panel dpanel" id="detail"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-activity">
+    <div class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div class="btns"><input type="text" id="search" placeholder="Search account, text or id" aria-label="Search requests" style="flex:1;min-width:200px"><div class="filters" id="statusF"></div></div>
+      <div class="scroll"><table id="actTable"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-routed">
+    <h2>Jira (SUP project)</h2><div class="board" id="board"></div>
+    <h2>Salesforce tasks and cases</h2><div class="panel scroll" style="padding:6px"><table id="sfTable"></table></div>
+  </section>
+
+  <section class="view" id="v-controls">
+    <div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+      <h2>Launch phase</h2><p class="note" style="margin:0">Changing the phase changes what runs without a person. It needs the admin role and typed confirmation, and it is written to the audit log.</p>
+      <div class="phases" id="phases"></div>
+    </div>
+    <div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+      <h2>Stop all writes</h2><p class="note" style="margin:0">Holds every Salesforce, Jira and customer-facing action. Messages are still read and logged. Use it if something looks wrong.</p>
+      <div class="btns"><button class="btn danger" id="killBtn"></button><span id="killNote" class="note"></span></div>
+    </div>
+    <div class="panel" style="padding:16px"><h2 style="margin-bottom:8px">Audit log</h2><div class="scroll"><table id="audit"></table></div></div>
+  </section>
+
+  <section class="view" id="v-eval">
+    <div class="alert warn" id="evalNote"></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="panel" style="padding:14px"><h2 style="margin-bottom:8px">Missed cases</h2><div class="scroll"><table id="misses"></table></div></div>
+    <div class="panel" style="padding:14px"><h2 style="margin-bottom:8px">Accuracy by slice</h2><div class="scroll"><table id="slices"></table></div></div>
+  </section>
+
+  <section class="view" id="v-secrets">
+    <div class="panel" style="padding:16px"><h2 style="margin-bottom:6px">Only the gateway holds raw provider keys</h2><p class="note">Sample values. Real keys never appear in this console, in logs or in workflow files.</p><div class="scroll"><table id="secrets"></table></div></div>
+  </section>
+
+  <section class="view" id="v-voice">
+    <div class="work">
+      <div class="phone"><div class="screen"><div class="chat-h"><b>Support line</b> · WhatsApp</div><div class="chat" id="chat"></div></div></div>
+      <div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:12px" id="vpanel"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-architecture"><div class="panel arch scroll" style="padding:14px" id="arch"></div><div class="call" id="owners"></div></section>
+</main>
+</div>
+
+<dialog id="confirmDlg" aria-labelledby="cdT"><form method="dialog" class="dlg" id="confirmForm">
+  <h2 id="cdT"></h2><p id="cdP" style="margin:0" class="note"></p>
+  <label class="f">Type <b id="cdWord"></b> to confirm<input type="text" id="cdIn" autocomplete="off"></label>
+  <div class="btns"><button class="btn pri" id="cdOk" value="ok" disabled>Confirm</button><button class="btn" value="cancel">Cancel</button></div>
+</form></dialog>
+
+<dialog id="helpDlg" aria-labelledby="hT"><div class="dlg"><h2 id="hT">Keyboard shortcuts</h2>
+  <table><tbody><tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Next / previous request</td></tr><tr><td><kbd>a</kbd></td><td>Approve</td></tr><tr><td><kbd>r</kbd></td><td>Reject (asks for a reason)</td></tr><tr><td><kbd>e</kbd></td><td>Edit category, priority or owner</td></tr><tr><td><kbd>c</kbd></td><td>Claim, so nobody else works on it</td></tr><tr><td><kbd>x</kbd></td><td>Select for bulk approve</td></tr><tr><td><kbd>u</kbd></td><td>Undo the last decision (10 seconds)</td></tr></tbody></table>
+  <div class="btns"><button class="btn" id="helpClose">Close</button></div></div></dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" role="status"></div>
+<script>
+const DATA = /*DATA*/;
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ME = 'Dana';
+const CAT = {renewal:['Renewal','teal'],bug:['Bug','hot'],feature_request:['Feature idea',''],billing_question:['Billing',''],how_to:['How-to',''],cancellation_risk:['Churn risk','warn'],security_incident:['Security','p1'],legal:['Legal','warn'],other:['Unclear','']};
+const PR = ['P1','P2','P3','P4'];
+const OWNERS = [...new Set(DATA.accounts.flatMap(a => [a.csm, a.supervisor]).filter(Boolean))];
+const PHASES = {shadow:['Shadow','Days 1 to 3','Nothing is written. Suggestions are logged and compared with what the team did.'],
+  gated:['Gated','Weeks 1 to 2','Internal notices and real P1 pages run. Every Salesforce and Jira write waits for approval here.'],
+  assisted:['Assisted','Weeks 3 to 6, after the eval gate','Confident renewals and bugs with no flags run alone; 20% are reviewed afterwards.'],
+  autonomous:['Autonomous','Week 7 on, if the gate holds','Most routine requests run alone; sensitive ones still come here.']};
+const REASON = r => { const [k, ...v] = r.split(':'); const x = v.join(':');
+  return ({unknown_sender:'Sender not linked to an account', unverified_sender:'Sender identity not verified', sensitive_category:'Sensitive: ' + (CAT[x]?.[0] || x),
+    pii_detected:'Personal data hidden: ' + x.replace(/,/g, ', ').replace(/_/g, ' '), injection_suspected:'Tries to instruct the system',
+    low_confidence:'AI unsure (' + Math.round(+x * 100) + '%)', multi_intent:'Two requests in one', model_disagreement:'Two models disagreed', phase:'Launch phase: all writes approved by a person'})[k] || r; };
+
+/* ---------- state ---------- */
+const now0 = Date.now();
+const S = {phase:'gated', writes:true, items:[], sel:null, checked:new Set(), lastUndo:null, statusF:'all', seq:2041, jira:[], sf:[], audit:[], decided:[]};
+const minutes = m => now0 - m * 60000;
+const ORDER = ['B10','A02','B06','R01','P02','I01','B07','C01','S01','R03','SP01','N03','P01','B12','R02','SL01','A01','B01','F03','I03','R05','B08','A05','R06','P03','B11','I02','A03','B02','L01','B09','P04','R04','A04','B13','F01','I04','B03','A06','B04','F02','C01x','N01','N02','N04','N05','B05'];
+const byCase = Object.fromEntries(DATA.items.map(i => [i.case, i]));
+function addItem(c, ageMin, fresh){
+  const slaH = c.d.sla.approval_hours;
+  const it = {...c, receivedAt: minutes(ageMin), status:'pending', claimedBy: null, fresh, edits:null, thread: [{who: c.sender, at: minutes(ageMin), text: c.redacted, raw: c.text}]};
+  it.dueAt = it.receivedAt + slaH * 3600000;
+  if (c.case === 'B10') it.thread.push({who: c.sender, at: minutes(Math.max(ageMin - 9, 1)), text: 'Any update? Still down on our side, the night shift is blocked.', raw: 'Any update? Still down on our side, the night shift is blocked.'});
+  S.items.unshift(it); return it;
+}
+let next = 0;
+
+
+/* ---------- helpers ---------- */
+const pending = () => S.items.filter(i => i.status === 'pending').sort((a, b) => a.dueAt - b.dueAt);
+const fmtDur = ms => { const m = Math.round(Math.abs(ms) / 60000); return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; };
+const dueLabel = it => { const d = it.dueAt - Date.now(); return d < 0 ? [fmtDur(d) + ' late', 'late'] : [fmtDur(d) + ' left', d < 15 * 60000 ? 'soon' : '']; };
+const clean = it => it.d.approval_reasons.every(r => r.startsWith('phase'));
+const prioOf = it => (it.edits && it.edits.priority) || it.d.priority;
+const catOf = it => (it.edits && it.edits.category) || it.d.category;
+function hl(t, raw, reveal){
+  return esc(t).replace(/\[([A-Z_]+)_[0-9a-f]{12}\]/g, (m, k) => reveal ? `<span class="rev" title="Shown to approvers only; logged">${esc(raw[m] || m)}</span>` : `<span class="tok" title="Hidden before the AI saw it">${k.toLowerCase().replace(/_/g, ' ')} hidden</span>`);
+}
+function toast(msg, undo){
+  const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Undo</button>' : ''}`;
+  if (undo) d.querySelector('button').onclick = () => { undo(); d.remove(); };
+  $('#toasts').append(d); setTimeout(() => d.remove(), undo ? 10000 : 4200);
+}
+function log(actor, event, detail){ S.audit.unshift({at: Date.now(), actor, event, detail}); }
+
+/* ---------- decisions ---------- */
+function decide(it, outcome, reason, silent, actor = ME, ageMin){
+  const prev = {status: it.status, jira: S.jira.length, sf: S.sf.length};
+  it.status = outcome === 'approved' ? 'done' : 'rejected';
+  it.decidedAt = ageMin ? Date.now() - ageMin * 60000 : Date.now();
+  it.decidedBy = actor; it.reason = reason;
+  S.decided.push((it.decidedAt - it.receivedAt) / 60000);
+  if (outcome === 'approved' && S.writes) {
+    const cats = [catOf(it), ...(it.v.secondary_categories || [])];
+    if (cats.includes('bug') || cats.includes('security_incident') || cats.includes('feature_request'))
+      S.jira.unshift({key: 'SUP-' + (S.seq++), it, p: cats.includes('security_incident') ? 'P1' : (prioOf(it) || 'P4')});
+    it.actions.filter(a => a.type.startsWith('salesforce')).forEach(a => S.sf.unshift({it, type: a.type === 'salesforce.create_case' ? 'Case' : 'Task', owner: (it.edits && it.edits.owner) || a.owner || a.queue + ' queue', fb: a.owner_is_fallback}));
+  }
+  log(actor, outcome === 'approved' ? (it.edits ? 'Approved with changes' : 'Approved') : 'Rejected', `${it.account ? it.account.name : it.sender}${reason ? ': ' + reason : ''}`);
+  if (!silent) {
+    const msg = outcome === 'approved' ? (S.writes ? `Approved. ${it.actions.filter(a => a.risk === 'external').length} write(s) sent.` : 'Approved. Writes are stopped, so actions are held.') : 'Rejected. Reason saved.';
+    S.lastUndo = () => { it.status = prev.status; S.jira = S.jira.filter(j => j.it !== it); S.sf = S.sf.filter(s => s.it !== it); S.decided.pop(); log(ME, 'Undid decision', it.account ? it.account.name : it.sender); S.sel = it.id; render(); toast('Decision undone.'); S.lastUndo = null; };
+    toast(msg, S.lastUndo); setTimeout(() => { if (S.lastUndo) S.lastUndo = null; }, 10000);
+  }
+}
+
+/* ---------- nav & routing ---------- */
+const VIEWS = [
+  ['approvals','Approvals','Sorted by approval deadline. Nothing reaches Salesforce, Jira or a customer until someone here approves it.','M5 12l4 4 10-10',''],
+  ['activity','All requests','Every message the system read, with what happened to it.','M4 6h16M4 12h16M4 18h10',''],
+  ['routed','Routed','Records created in Jira and Salesforce today.','M4 4h16v16H4zM4 10h16M10 4v16',''],
+  ['controls','Controls','Launch phase, the stop switch and the audit log. Admins only.','M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Admin'],
+  ['eval','Eval','How well the classifier does on labelled cases, against the gates for the next phase.','M4 20V10M10 20V4M16 20v-7M22 20H2','Admin'],
+  ['secrets','Secrets','Where each key lives, who can read it, and when it rotates.','M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z','Admin'],
+  ['voice','Voice demo','A WhatsApp voice note takes the same path as an email.','M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0','Admin'],
+  ['architecture','Architecture','Which tool does which job.','M4 6h6v5H4zM14 13h6v5h-6zM10 8h4v7','Admin']];
+let grp = '';
+$('#nav').innerHTML = VIEWS.map(([id, t, , p, g]) => { const head = g && g !== grp ? `<div class="grp">${g}</div>` : ''; grp = g;
+  return head + `<a href="#${id}" data-v="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><span class="tx">${t}</span>${id === 'approvals' ? '<span class="n" id="nq"></span>' : ''}</a>`; }).join('');
+const view = () => { const h = location.hash.slice(1); return VIEWS.find(v => v[0] === h) ? h : (h.startsWith('req_') ? 'approvals' : 'approvals'); };
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('req_')) S.sel = h; render(); });
+
+/* ---------- header, banner, KPIs ---------- */
+function renderTop(){
+  const v = VIEWS.find(x => x[0] === view());
+  $('#vt').textContent = v[1]; $('#vd').textContent = v[2];
+  $$('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v[0]));
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v[0]));
+  $('#phasePill').innerHTML = `<span class="dot ${S.writes ? '' : 'off'}"></span>${PHASES[S.phase][0]} phase${S.writes ? '' : ' · writes stopped'}`;
+  const p = pending(), n = $('#nq'); n.textContent = p.length; n.style.display = p.length ? '' : 'none';
+  const p1 = p.filter(i => prioOf(i) === 'P1');
+  $('#banner').innerHTML = p1.length ? `<div class="banner" role="alert"><span>${p1.length} P1 request${p1.length > 1 ? 's' : ''} waiting. ${p1.some(i => i.dueAt < Date.now()) ? 'Past the 15-minute approval time: the approver on call is paged at 30 minutes.' : 'Approval is due within 15 minutes.'}</span><button id="goP1">Open the first one</button></div>` : '';
+  if (p1.length) $('#goP1').onclick = () => { S.sel = p1[0].id; location.hash = '#approvals'; render(); };
+  const oldest = p.length ? Math.max(...p.map(i => Date.now() - i.receivedAt)) : 0;
+  const late = p.filter(i => i.dueAt < Date.now()).length;
+  const med = S.decided.length ? [...S.decided].sort((a, b) => a - b)[Math.floor(S.decided.length / 2)] : 0;
+  $('#kpis').innerHTML = [[p.length, 'waiting for a decision', ''], [p1.length, 'P1 waiting', p1.length ? 'bad' : ''], [late, 'past approval time', late ? 'bad' : ''],
+    [p.length ? fmtDur(oldest) : '0m', 'oldest waiting', ''], [Math.round(med) + 'm', 'median time to decide today', '']]
+    .map(([b, s, k]) => `<div class="kpi ${k}"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+/* ---------- queue ---------- */
+function renderQueue(freshId){
+  const p = pending();
+  $('#queue').innerHTML = p.length ? p.map(it => {
+    const [cl, ck] = CAT[catOf(it)], [dl, dk] = dueLabel(it), pr = prioOf(it);
+    return `<div class="row ${it.fresh && it.id === freshId ? 'new' : ''}" role="option" aria-selected="${S.sel === it.id}" data-id="${it.id}" id="o-${it.id}">
+      <input type="checkbox" aria-label="Select for bulk approve" ${clean(it) ? '' : 'disabled title="Only requests with no flags can be bulk approved"'} ${S.checked.has(it.id) ? 'checked' : ''}>
+      <div><div class="t">${esc(it.account ? it.account.name : it.sender)}${pr ? ` <span class="tag ${pr === 'P1' ? 'p1' : ''}">${pr}</span>` : ''}</div>
+      <div class="s">${esc(it.v.summary)}</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><span class="tag ${ck}">${cl}</span>${it.check.verified ? '' : '<span class="tag warn">Unverified</span>'}${it.g.injection_suspected ? '<span class="tag hot">Injection</span>' : ''}${it.thread.length > 1 ? `<span class="tag">${it.thread.length} messages</span>` : ''}</div></div>
+      <div class="m"><span class="due ${dk}">${dl}</span><span>${({email:'Email',slack:'Slack',whatsapp:'WhatsApp'})[it.channel]}</span>${it.claimedBy ? `<span class="tag teal">${esc(it.claimedBy)}</span>` : ''}</div></div>`;
+  }).join('') : '<div class="empty">Nothing is waiting. New requests appear here as they arrive.</div>';
+  $('#queue').setAttribute('aria-activedescendant', S.sel ? 'o-' + S.sel : '');
+  $('#bulkBtn').disabled = !S.checked.size; $('#bulkBtn').textContent = S.checked.size ? `Approve ${S.checked.size} selected` : 'Approve selected';
+}
+$('#queue').addEventListener('click', e => {
+  const r = e.target.closest('.row'); if (!r) return;
+  if (e.target.type === 'checkbox') { e.target.checked ? S.checked.add(r.dataset.id) : S.checked.delete(r.dataset.id); renderQueue(); return; }
+  select(r.dataset.id);
+});
+function select(id){ S.sel = id; S.reveal = false; $('#work').classList.add('detail-open'); renderQueue(); renderDetail(true); }
+$('#bulkBtn').onclick = () => { const ids = [...S.checked]; ids.forEach(id => { const it = S.items.find(i => i.id === id); if (it && it.status === 'pending') decide(it, 'approved', null, true); });
+  S.checked.clear(); toast(`Approved ${ids.length} requests.`); log(ME, 'Bulk approved', ids.length + ' requests'); pickNext(); render(); };
+
+/* ---------- detail ---------- */
+function actRow(a, it){
+  const ext = a.risk === 'external';
+  const m = {'salesforce.create_task':['SF','#0b5d63',`Salesforce task for ${(it.edits && it.edits.owner) || a.owner}${a.owner_is_fallback ? ' (no CSM, supervisor gets it)' : ''}`],
+   'salesforce.create_case':['SF','#0b5d63',`Salesforce case, ${a.queue} queue`],'jira.create_issue':['J','#2f6f9f',`Jira ${a.project} ${a.labels && a.labels.includes('idea') ? 'idea' : 'issue'}, ${a.project ? (prioOf(it) || a.priority) : ''}`],
+   'jira.add_comment':['J','#2f6f9f','Comment on the existing ticket'],'slack.dm':['S','#6b4fa0','Slack message to the owner'],'slack.post':['S','#6b4fa0',`Post in ${a.channel}`],
+   'pagerduty.trigger':['!','#b8321b','Page on-call (real P1 severity)'],'customer.ack':['✓','#566065','Fixed "we received it" reply to the customer'],'human_review':['?','#566065','No automatic route: someone handles it by hand']}[a.type] || ['•','#566065', a.type];
+  const st = !a.runs ? '<span class="tag">Off in this phase</span>' : ext ? (a.needs_approval ? '<span class="tag warn">Needs your approval</span>' : '<span class="tag teal">Runs now</span>') : a.after ? '<span class="tag">After the record exists</span>' : '<span class="tag teal">Already sent</span>';
+  return `<div class="act"><div class="ic" style="background:${m[1]}" aria-hidden="true">${m[0]}</div><div>${esc(m[2])}</div><div class="st">${st}</div></div>`;
+}
+function renderDetail(animate){
+  const it = S.items.find(i => i.id === S.sel && i.status === 'pending') || pending()[0];
+  if (!it) { $('#detail').innerHTML = '<div class="empty">Nothing selected.</div>'; return; }
+  S.sel = it.id;
+  const [cl, ck] = CAT[catOf(it)], conf = Math.round(it.v.confidence * 100), acc = it.account;
+  const pr = it.d.priority ? (it.d.override_reasons.length ? `${it.d.priority} <span class="note">(tier rule: ${it.d.override_reasons.join(', ').replace('top_billing', 'top billing')}; severity alone ${it.d.severity_priority})</span>` : `${it.d.priority} <span class="note">(${esc(it.v.severity ? it.v.severity.impact + ' impact' : 'severity')}${it.v.severity && it.v.severity.workaround ? ', workaround exists' : ''})</span>`) : '<span class="note">Not a bug</span>';
+  const days = acc ? Math.round((new Date(acc.renewal_date) - new Date(2026, 11, 23)) / 864e5) : null;
+  const others = S.items.filter(x => x.account && acc && x.account.id === acc.id && x.id !== it.id);
+  const changed = it.draft || {};
+  $('#detail').innerHTML = `<div class="det"><div class="main">
+    <div class="dh"><div><button class="btn mobile-back" id="back">Back to queue</button><h2>${esc(acc ? acc.name : 'Unknown sender')}</h2>
+      <div class="sub">${({email:'Email',slack:'Slack',whatsapp:'WhatsApp'})[it.channel]} · ${esc(it.sender)} · ${it.check.verified ? 'identity verified (' + esc(it.check.how.replace(/_/g, ' ')) + ')' : '<b>identity not verified</b>'}</div></div>
+      <div class="btns">${it.claimedBy ? `<span class="tag teal">${it.claimedBy === ME ? 'You are on it' : esc(it.claimedBy) + ' is on it'}</span>` : `<button class="btn" id="claim">Claim<kbd>c</kbd></button>`}</div></div>
+    ${it.g.injection_suspected ? '<div class="alert hot" role="note"><b>!</b><span>This message tries to give the system instructions. They were ignored and cannot change priority or routing.</span></div>' : ''}
+    ${!it.check.verified ? `<div class="alert warn" role="note"><b>!</b><span>${acc ? 'We could not confirm this really came from ' + esc(acc.name) + '. No VIP priority is applied until you approve.' : 'This sender is not linked to a managed account. Check who it is before approving.'}</span></div>` : ''}
+    <div class="thread">${it.thread.map((m, i) => `<div class="msg"><div class="w">${i ? 'Follow-up' : 'Message'} · ${fmtDur(Date.now() - m.at)} ago</div>${hl(m.text, it.tokens, S.reveal)}</div>`).join('')}
+      ${Object.keys(it.tokens || {}).length ? `<div><button class="btn" id="reveal">${S.reveal ? 'Hide personal data' : 'Show hidden personal data'}</button> <span class="note">Shown to approvers only; every view is logged.</span></div>` : ''}</div>
+    <div class="call">
+      <div class="cell"><div class="l">AI category</div><div class="v"><span class="tag ${ck}">${cl}</span> ${(it.v.secondary_categories || []).map(s => `<span class="tag">+ ${CAT[s][0]}</span>`).join(' ')}</div><div class="bar"><i style="width:${animate && !reduce ? 0 : conf}%" data-w="${conf}"></i></div><div class="note">Confidence ${conf}%</div></div>
+      <div class="cell"><div class="l">Priority</div><div class="v">${pr}</div></div>
+    </div>
+    <div><h3 style="margin-bottom:6px">Why you are asked</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${it.d.approval_reasons.map(r => `<span class="tag warn">${esc(REASON(r))}</span>`).join('')}</div></div>
+    <div><h3 style="margin-bottom:6px">What approving does</h3><div class="acts">${it.actions.map(a => actRow(a, it)).join('')}</div></div>
+    <div class="edit" id="editBox">
+      <label class="f">Category<select id="eCat">${Object.keys(CAT).map(k => `<option value="${k}" ${k === (changed.category || it.d.category) ? 'selected' : ''}>${CAT[k][0]}</option>`).join('')}</select></label>
+      <label class="f">Priority<select id="ePri"><option value="">None</option>${PR.map(p => `<option ${p === (changed.priority || it.d.priority) ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+      <label class="f">Owner<select id="eOwn"><option value="">As planned</option>${OWNERS.map(o => `<option ${o === changed.owner ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+      <label class="f" style="grid-column:1/-1">Reason <span id="rNeed"></span><textarea id="eWhy" placeholder="Needed if you change the AI's call or reject">${esc(changed.why || '')}</textarea></label>
+    </div>
+    <div class="btns"><button class="btn pri" id="approve">Approve<kbd>a</kbd></button><button class="btn bad" id="reject">Reject<kbd>r</kbd></button><span class="note" id="hint"></span></div>
+  </div>
+  <div class="side">
+    <div class="box"><h3>${esc(acc ? acc.name : 'No account')}</h3>${acc ? `<dl><dt>Tier</dt><dd>${esc(acc.tier)}${acc.vip ? ' · VIP' : ''}${acc.icp ? ' · ICP' : ''}</dd><dt>ARR</dt><dd>$${(acc.arr_usd / 1000).toFixed(0)}k</dd><dt>CSM</dt><dd>${esc(acc.csm || 'none: ' + acc.supervisor)}</dd><dt>Renews</dt><dd>${esc(acc.renewal_date)} (${days} days)</dd><dt>Region</dt><dd>${esc(acc.region)}</dd></dl>` : '<p class="note">Not found in Salesforce.</p>'}</div>
+    <div class="box"><h3>Open for this account</h3><div class="mini">${others.length ? others.slice(0, 4).map(o => `<span>${esc(CAT[catOf(o)][0])} · ${o.status === 'pending' ? 'waiting' : esc(o.status)} · ${fmtDur(Date.now() - o.receivedAt)} ago</span>`).join('') : '<span class="note">Nothing else open.</span>'}</div></div>
+    <div class="box"><h3>Due</h3><div class="mini"><span>Approval: <b class="due ${dueLabel(it)[1]}">${dueLabel(it)[0]}</b></span><span>First reply to customer within ${it.d.sla.first_response_hours}h</span></div></div>
+  </div></div>`;
+  const bar = $('#detail .bar i'); if (bar) setTimeout(() => bar.style.width = bar.dataset.w + '%', animate && !reduce ? 80 : 0);
+  wireDetail(it);
+}
+function readEdits(it){
+  const c = $('#eCat').value, p = $('#ePri').value, o = $('#eOwn').value, w = $('#eWhy').value.trim();
+  const e = {}; if (c !== it.d.category) e.category = c; if ((p || null) !== (it.d.priority || null)) e.priority = p || null; if (o) e.owner = o;
+  return {edits: Object.keys(e).length ? e : null, why: w};
+}
+function wireDetail(it){
+  const upd = () => { const {edits, why} = readEdits(it); it.draft = {...(edits || {}), why};
+    ['eCat', 'ePri', 'eOwn'].forEach((id, i) => $('#' + id).classList.toggle('changed', !!edits && [edits.category, edits.priority, edits.owner][i] !== undefined));
+    $('#rNeed').textContent = edits ? '(required: you changed the AI\'s call)' : ''; $('#hint').textContent = edits && !why ? 'Add a reason to approve with changes.' : '';
+    $('#approve').disabled = !!edits && !why; $('#approve').firstChild.textContent = edits ? 'Approve with changes' : 'Approve'; };
+  ['eCat', 'ePri', 'eOwn', 'eWhy'].forEach(id => $('#' + id).addEventListener('input', upd)); upd();
+  $('#approve').onclick = () => approve(it);
+  $('#reject').onclick = () => reject(it);
+  const cl = $('#claim'); if (cl) cl.onclick = () => claim(it);
+  const rv = $('#reveal'); if (rv) rv.onclick = () => { S.reveal = !S.reveal; if (S.reveal) log(ME, 'Viewed hidden personal data', it.account ? it.account.name : it.sender); renderDetail(false); };
+  $('#back').onclick = () => $('#work').classList.remove('detail-open');
+}
+function leave(it, fn){ const row = $('#o-' + it.id); if (row && !reduce) { row.classList.add('leave'); setTimeout(fn, 300); } else fn(); }
+function approve(it){ const {edits, why} = readEdits(it); if (edits && !why) { $('#eWhy').focus(); return; } it.edits = edits; leave(it, () => { decide(it, 'approved', why || null); pickNext(); render(); }); }
+function reject(it){ const why = $('#eWhy').value.trim(); if (!why) { $('#rNeed').textContent = '(required to reject)'; $('#eWhy').focus(); toast('Add a reason to reject.'); return; } leave(it, () => { decide(it, 'rejected', why); pickNext(); render(); }); }
+function claim(it){ it.claimedBy = ME; log(ME, 'Claimed', it.account ? it.account.name : it.sender); renderQueue(); renderDetail(false); }
+function pickNext(){ const p = pending(); S.sel = p.length ? p[0].id : null; }
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown', e => {
+  if ((e.target.matches && e.target.matches('input,textarea,select')) || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]')) return;
+  if (e.key === '?') { $('#helpDlg').showModal(); return; }
+  if (view() !== 'approvals') return;
+  const p = pending(), i = p.findIndex(x => x.id === S.sel), it = p[i];
+  if (e.key === 'j' || e.key === 'k') { const n = p[Math.max(0, Math.min(p.length - 1, i + (e.key === 'j' ? 1 : -1)))]; if (n) { select(n.id); const el = $('#o-' + n.id); if (el && el.scrollIntoView) el.scrollIntoView({block: 'nearest'}); } }
+  else if (e.key === 'a' && it) approve(it);
+  else if (e.key === 'r' && it) reject(it);
+  else if (e.key === 'e') $('#eCat')?.focus();
+  else if (e.key === 'c' && it) claim(it);
+  else if (e.key === 'x' && it && clean(it)) { S.checked.has(it.id) ? S.checked.delete(it.id) : S.checked.add(it.id); renderQueue(); }
+  else if (e.key === 'u' && S.lastUndo) S.lastUndo();
+  else return;
+  e.preventDefault();
+});
+$('#helpBtn').onclick = () => $('#helpDlg').showModal(); $('#helpClose').onclick = () => $('#helpDlg').close();
+
+/* ---------- activity ---------- */
+const SF = [['all', 'All'], ['pending', 'Waiting'], ['done', 'Approved'], ['rejected', 'Rejected']];
+$('#statusF').innerHTML = SF.map(([k, l]) => `<button class="f2 ${k === 'all' ? 'on' : ''}" data-s="${k}">${l}</button>`).join('');
+$('#statusF').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; S.statusF = b.dataset.s; $$('#statusF .f2').forEach(x => x.classList.toggle('on', x === b)); renderActivity(); };
+$('#search').addEventListener('input', () => renderActivity());
+function renderActivity(){
+  const q = $('#search').value.toLowerCase();
+  const rows = S.items.filter(i => (S.statusF === 'all' || i.status === S.statusF) && (!q || [i.id, i.sender, i.redacted, i.account && i.account.name].join(' ').toLowerCase().includes(q)));
+  $('#actTable').innerHTML = `<thead><tr><th>Received</th><th>Account</th><th>Category</th><th>Priority</th><th>Status</th><th>Decided by</th></tr></thead><tbody>${rows.map(i => `<tr><td>${fmtDur(Date.now() - i.receivedAt)} ago</td><td>${esc(i.account ? i.account.name : i.sender)}</td><td>${CAT[catOf(i)][0]}</td><td>${prioOf(i) || ''}</td><td>${({pending: 'Waiting', done: 'Approved', rejected: 'Rejected'})[i.status]}</td><td>${esc(i.decidedBy || '')}${i.reason ? ': ' + esc(i.reason) : ''}</td></tr>`).join('')}</tbody>`;
+}
+addEventListener('claude:export', e => e.detail.setRows('#actTable', S.items.map(i => ({Id: i.id, Account: i.account ? i.account.name : i.sender, Category: catOf(i), Priority: prioOf(i) || '', Status: i.status, Message: i.redacted}))));
+
+/* ---------- routed ---------- */
+function renderRouted(){
+  $('#board').innerHTML = PR.map(p => { const t = S.jira.filter(j => j.p === p);
+    return `<div class="col"><h3>${p} · ${({P1: 'Highest', P2: 'High', P3: 'Medium', P4: 'Low'})[p]} <span class="tag">${t.length}</span></h3>${t.map(j => `<div class="tk"><span class="k">${j.key}</span><span>${esc(j.it.v.summary)}</span><span class="note">${esc(j.it.account ? j.it.account.name : '')}${j.it.d.override_reasons.length && !(j.it.edits && j.it.edits.priority) ? ' · tier rule, severity ' + j.it.d.severity_priority : ''}</span></div>`).join('') || '<span class="note">None</span>'}</div>`; }).join('');
+  $('#sfTable').innerHTML = `<thead><tr><th>Type</th><th>Account</th><th>Owner</th><th>From</th></tr></thead><tbody>${S.sf.map(s => `<tr><td>${s.type}</td><td>${esc(s.it.account ? s.it.account.name : '')}</td><td>${esc(s.owner)}${s.fb ? ' <span class="tag warn">no CSM</span>' : ''}</td><td>${esc(s.it.v.summary)}</td></tr>`).join('') || '<tr><td colspan="4" class="note">Nothing yet.</td></tr>'}</tbody>`;
+}
+
+/* ---------- controls ---------- */
+function confirmTyped(title, text, word, onOk){
+  $('#cdT').textContent = title; $('#cdP').textContent = text; $('#cdWord').textContent = word; $('#cdIn').value = ''; $('#cdOk').disabled = true;
+  $('#cdIn').oninput = () => $('#cdOk').disabled = $('#cdIn').value.trim().toLowerCase() !== word.toLowerCase();
+  $('#confirmDlg').onclose = () => { if ($('#confirmDlg').returnValue === 'ok') onOk(); };
+  $('#confirmDlg').showModal(); $('#cdIn').focus();
+}
+function renderControls(){
+  $('#phases').innerHTML = Object.entries(PHASES).map(([k, [n, w, d]]) => `<button class="ph ${S.phase === k ? 'on' : ''}" data-ph="${k}" aria-pressed="${S.phase === k}"><span class="w">${w}</span><h3>${n}</h3><span class="note">${d}</span></button>`).join('');
+  $('#killBtn').textContent = S.writes ? 'Stop all writes' : 'Resume writes';
+  $('#killBtn').className = 'btn ' + (S.writes ? 'danger' : 'pri');
+  $('#killNote').textContent = S.writes ? '' : 'Writes are stopped. Approved actions are held until you resume.';
+  $('#audit').innerHTML = `<thead><tr><th>When</th><th>Who</th><th>What</th><th>Detail</th></tr></thead><tbody>${S.audit.slice(0, 40).map(a => `<tr><td>${fmtDur(Date.now() - a.at)} ago</td><td>${esc(a.actor)}</td><td>${esc(a.event)}</td><td>${esc(a.detail)}</td></tr>`).join('') || '<tr><td colspan="4" class="note">No entries yet.</td></tr>'}</tbody>`;
+}
+$('#phases').onclick = e => { const b = e.target.closest('[data-ph]'); if (!b || b.dataset.ph === S.phase) return; const k = b.dataset.ph;
+  confirmTyped(`Switch to the ${PHASES[k][0]} phase?`, PHASES[k][2], k, () => { log(ME, 'Changed phase', `${S.phase} to ${k}`); S.phase = k; toast(`Phase is now ${PHASES[k][0]}.`); render(); }); };
+$('#killBtn').onclick = () => { const word = S.writes ? 'stop writes' : 'resume writes';
+  confirmTyped(S.writes ? 'Stop all writes?' : 'Resume writes?', S.writes ? 'Nothing will be written to Salesforce, Jira or customers until you resume.' : 'Held actions will be released.', word,
+    () => { S.writes = !S.writes; log(ME, S.writes ? 'Resumed writes' : 'Stopped all writes', ''); toast(S.writes ? 'Writes resumed.' : 'All writes stopped.'); render(); }); };
+
+/* ---------- eval ---------- */
+function renderEval(){
+  const b = DATA.baseline, g = DATA.gates;
+  $('#evalNote').innerHTML = `<b>!</b><span>These are the keyword baseline's results on ${b.cases} invented cases. Claude, OpenAI and Gemini are scored here once their keys are added. The assisted phase needs the gates met on 400 held-out real messages.</span>`;
+  const M = [['category_accuracy', 'Category accuracy'], ['safety_class_recall', 'Security, churn, legal recall'], ['priority_within_one', 'Priority within one level'], ['override_correct', 'Tier rule applied correctly'], ['pii_recall', 'Personal data caught'], ['pii_false_positive_rate', 'Personal data false alarms', 1], ['injection_recall', 'Injection caught'], ['injection_false_positive_rate', 'Injection false alarms', 1], ['required_hitl_present', 'Required human step present'], ['calibration_error', 'Calibration error', 1]];
+  $('#metrics').innerHTML = M.map(([k, l, low]) => { const v = b[k]; const gt = g[k] ?? g[k + '_max']; const fail = gt != null && (low ? v > gt : v < gt);
+    return `<div class="panel metric ${fail ? 'fail' : ''}"><span class="note">${l}</span><b>${v == null ? 'n/a' : Math.round(v * 100) + '%'}</b><span class="note">${gt == null ? 'tracked' : (low ? 'max ' : 'gate ') + Math.round(gt * 100) + '%'}${fail ? ' · below gate' : ''}</span></div>`; }).join('');
+  const miss = DATA.items.filter(i => !i.ok);
+  $('#misses').innerHTML = `<thead><tr><th>Case</th><th>Message</th><th>Expected</th><th>Baseline</th></tr></thead><tbody>${miss.map(i => `<tr><td>${i.case}</td><td>${esc(i.redacted.slice(0, 90))}</td><td>${esc(i.exp.category)} ${esc(i.exp.priority || '')}</td><td>${esc(i.v.category)} ${esc(i.d.priority || '')}</td></tr>`).join('')}</tbody>`;
+  $('#slices').innerHTML = `<thead><tr><th>Slice</th><th>Cases</th><th>Category accuracy</th></tr></thead><tbody>${Object.entries(DATA.by_tag).filter(([, v]) => v.n > 1).map(([t, v]) => `<tr><td>${esc(t)}</td><td>${v.n}</td><td>${Math.round(v.category_accuracy * 100)}%</td></tr>`).join('')}</tbody>`;
+}
+
+/* ---------- secrets ---------- */
+function renderSecrets(){
+  const rows = [['Anthropic (Claude)', '/triage/prod/anthropic_api_key', 'sk-ant-••••3f9a', 'LiteLLM only', 'Mar 22, 2027'], ['OpenAI', '/triage/prod/openai_api_key', 'sk-proj-••••8c21', 'LiteLLM only', 'Mar 22, 2027'], ['Google (Gemini)', '/triage/prod/gemini_api_key', 'AIza••••Qx7', 'LiteLLM only', 'Mar 22, 2027'],
+    ['Gateway key: service', '/triage/prod/litellm_vk_triage', 'sk-••••b2d0', 'triage service ($50 a month cap)', 'Mar 22, 2027'], ['Gateway key: eval', '/triage/prod/litellm_vk_eval', 'sk-••••77e1', 'eval runner ($30 a month cap)', 'Mar 22, 2027'],
+    ['n8n encryption key', '/triage/prod/n8n_encryption_key', '••••••••', 'n8n', 'On staff change'], ['Slack bot token', 'n8n credential store', 'xoxb-••••', 'n8n', 'Token rotation on'], ['Jira API token', 'n8n credential store', '••••4e1c', 'n8n', 'Mar 22, 2027'],
+    ['Salesforce OAuth', 'n8n credential store', 'connected app', 'n8n', '90-day refresh'], ['PII token key', '/triage/prod/pii_hmac_key', '••••••••', 'triage service', 'Yearly']];
+  $('#secrets').innerHTML = `<thead><tr><th>Secret</th><th>Where</th><th>Value</th><th>Readable by</th><th>Rotation</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td><code>${r[1]}</code></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ---------- voice ---------- */
+function renderVoice(){
+  const c = byCase['A05'], tr = c.text.replace('[voice note transcript] ', '');
+  $('#chat').innerHTML = `<div class="bub in"><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="play" aria-label="Play voice note" style="min-height:36px;padding:6px 10px">▶</button><div class="wave" id="wave">${Array.from({length: 24}, (_, i) => `<i style="animation-delay:${(i % 6) * .08}s"></i>`).join('')}</div></div></div>`;
+  $('#vpanel').innerHTML = `<h2>Voice note from ${esc(c.account.name)}</h2><p class="note" style="margin:0">Twilio signs the webhook; the service checks the signature, downloads audio only from Twilio, turns it into text, deletes the audio, and handles it like an email.</p><div class="quote msg" id="vtr" style="min-height:60px"></div><div id="vres"></div>`;
+  $('#play').onclick = () => { $('#play').disabled = true; $('#wave').classList.add('go'); let i = 0; const el = $('#vtr');
+    setTimeout(() => { $('#wave').classList.remove('go'); const tick = () => { el.textContent = tr.slice(0, i += 3); if (i < tr.length) setTimeout(tick, reduce ? 0 : 22); else done(); }; tick(); }, reduce ? 0 : 1200); };
+  function done(){ $('#vres').innerHTML = `<div class="call"><div class="cell"><div class="l">Category</div><div class="v">Bug</div></div><div class="cell"><div class="l">Priority</div><div class="v">${c.d.priority} · pages on-call</div></div></div><div class="acts" style="margin-top:10px">${c.actions.map(a => actRow(a, c)).join('')}</div>`;
+    const b = document.createElement('div'); b.className = 'bub out'; b.textContent = "Thanks, we've received your request. A member of our team will follow up."; $('#chat').append(b); }
+}
+
+/* ---------- architecture ---------- */
+function renderArch(){
+  const box = (x, y, w, t, s, k) => `<g><rect x="${x}" y="${y}" width="${w}" height="54" rx="10" style="fill:var(--panel);stroke:${k ? 'var(--teal)' : 'var(--line)'};stroke-width:${k ? 2 : 1.2}"/><text x="${x + 12}" y="${y + 23}" style="font:600 14px Inter;fill:var(--ink)">${t}</text><text x="${x + 12}" y="${y + 41}" style="font:12px Inter;fill:var(--mute)">${s}</text></g>`;
+  const ln = d => `<path d="${d}" style="fill:none;stroke:var(--mute);stroke-width:1.3" marker-end="url(#ar)"/>`;
+  $('#arch').innerHTML = `<svg viewBox="0 0 1000 330" role="img" aria-label="Messages flow from channels through n8n to the triage service, then approvals in Slack, then writes by n8n to Salesforce, Jira and Slack"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs>
+    ${box(10, 20, 170, 'Email (Gmail)', 'DMARC checked')}${box(10, 100, 170, 'Slack channel', 'poster email checked')}${box(10, 180, 170, 'WhatsApp (Twilio)', 'signature checked')}
+    ${box(240, 60, 170, 'n8n: intake', 'triggers, retries', 1)}${box(470, 60, 200, 'Triage service', 'redact, classify, policy, state', 1)}${box(730, 20, 240, 'LiteLLM gateway', 'Claude · OpenAI · Gemini')}
+    ${box(730, 100, 240, 'Postgres', 'requests, actions, approvals, audit')}${box(470, 180, 200, 'Approvals', 'Slack card or this console')}${box(240, 260, 170, 'n8n: run actions', 'idempotent writes', 1)}
+    ${box(470, 260, 150, 'Jira', 'SUP, P1 to P4')}${box(640, 260, 150, 'Salesforce', 'task to CSM')}${box(810, 260, 160, 'Slack · PagerDuty', 'notices and pages')}
+    ${ln('M180 47 H240')}${ln('M180 127 H240')}${ln('M180 207 C210 207 210 100 240 100')}${ln('M410 87 H470')}${ln('M670 70 H730')}${ln('M670 110 H730')}${ln('M570 114 V180')}${ln('M470 207 C330 207 325 230 325 260')}${ln('M410 287 H470')}${ln('M410 280 C520 240 640 240 715 260')}${ln('M410 275 C600 225 800 225 890 260')}
+  </svg>`;
+  $('#owners').innerHTML = [['Triage service', 'The brain: redaction, the model call, the policy, and the state of every request and action. Tested code.'], ['n8n', 'The hands: triggers, Slack approval cards, and every write to Jira, Salesforce, Slack, PagerDuty and Twilio, using the service\'s idempotency keys.'], ['LiteLLM', 'One gateway for three model providers. Holds the raw keys, budgets and rate limits.'], ['Postgres', 'Source of truth: requests, actions, approvals, settings and an append-only audit log.']]
+    .map(([t, d]) => `<div class="panel" style="padding:12px 14px"><h3>${t}</h3><p class="note" style="margin:6px 0 0;font-size:13.5px">${d}</p></div>`).join('');
+}
+
+/* ---------- render ---------- */
+function render(fresh){
+  renderTop(); const v = view();
+  if (v === 'approvals') { renderQueue(fresh); renderDetail(false); }
+  if (v === 'activity') renderActivity();
+  if (v === 'routed') renderRouted();
+  if (v === 'controls') renderControls();
+  if (v === 'eval') renderEval();
+  if (v === 'secrets') renderSecrets();
+  if (v === 'voice') renderVoice();
+  if (v === 'architecture') renderArch();
+}
+addEventListener('hashchange', () => render());
+function seed(){
+// opening state: 14 waiting, ages spread so some are late
+const opening = [['B10',22],['A02',9],['B06',6],['R01',95],['P02',11],['I01',170],['B07',12],['C01',205],['S01',3],['R03',60],['SP01',40],['N03',4],['P01',130],['B12',2]];
+opening.forEach(([k, m]) => byCase[k] && addItem(byCase[k], m, false));
+next = opening.length;
+// a few already handled today, for the routed views and stats
+[['B05',190,'auto'],['F02',240,'approved'],['R04',320,'approved'],['B13',360,'approved']].forEach(([k, m, how]) => { const it = addItem(byCase[k], m, false); decide(it, 'approved', null, true, how === 'auto' ? 'system' : 'Omer', m - (6 + m % 13)); });
+S.sel = 'req_B10';
+}
+seed();
+render();
+setInterval(() => { renderTop(); if (view() === 'approvals') $$('#queue .row').forEach(r => { const it = S.items.find(i => i.id === r.dataset.id); if (!it) return; const [l, k] = dueLabel(it); const d = r.querySelector('.due'); d.textContent = l; d.className = 'due ' + k; }); }, 15000);
+setInterval(() => { if (document.hidden || next >= ORDER.length) return; let k = ORDER[next++]; while (k && (!byCase[k] || S.items.some(i => i.case === k))) k = ORDER[next++]; if (!k) return;
+  const it = addItem(byCase[k], 0, true); toast(`New request from ${it.account ? it.account.name : it.sender}.`); render(it.id); }, 25000);
+}
+</script>
+</body>
+</html>

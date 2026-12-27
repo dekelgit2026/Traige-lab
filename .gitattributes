@@ -1,0 +1,3 @@
+# Linux runs these inside the containers: Windows line endings stop them.
+*.sh text eol=lf
+*.sql.tpl text eol=lf

@@ -1,0 +1,28 @@
+# LiteLLM gateway: one OpenAI-compatible endpoint for Claude, OpenAI and Gemini.
+# Raw provider keys live only here. Services get virtual keys (scripts/mint_virtual_keys.sh)
+# with a model allow-list, a monthly budget and a rate limit.
+# Model ids checked 2026-12-22. The service records the model that actually answered.
+model_list:
+  - {model_name: anthropic/claude-sonnet-5-6,   litellm_params: {model: anthropic/claude-sonnet-5-6, api_key: os.environ/ANTHROPIC_API_KEY}}
+  - {model_name: anthropic/claude-haiku-5-5,    litellm_params: {model: anthropic/claude-haiku-5-5, api_key: os.environ/ANTHROPIC_API_KEY}}
+  - {model_name: openai/gpt-6.2-sol,            litellm_params: {model: openai/gpt-6.2-sol, api_key: os.environ/OPENAI_API_KEY}}
+  - {model_name: openai/gpt-6.1-terra,          litellm_params: {model: openai/gpt-6.1-terra, api_key: os.environ/OPENAI_API_KEY}}
+  - {model_name: gemini/gemini-3.1-pro-preview, litellm_params: {model: gemini/gemini-3.1-pro-preview, api_key: os.environ/GEMINI_API_KEY}}
+  - {model_name: gemini/gemini-3.5-flash,       litellm_params: {model: gemini/gemini-3.5-flash, api_key: os.environ/GEMINI_API_KEY}}
+  - {model_name: openai/gpt-live-transcribe,    litellm_params: {model: openai/gpt-live-transcribe, api_key: os.environ/OPENAI_API_KEY}}
+
+router_settings:
+  num_retries: 2          # the ONLY retry layer for model calls (the service sets max_retries=0)
+  timeout: 20
+  # No cross-provider fallback by default: a different provider means a different data processor.
+  # Enable only for providers with a signed DPA, e.g.:
+  # fallbacks: [{"anthropic/claude-sonnet-5-6": ["openai/gpt-6.2-sol"]}]
+
+litellm_settings:
+  drop_params: false       # never silently drop the structured-output setting
+  turn_off_message_logging: true
+  redact_user_api_key_info: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

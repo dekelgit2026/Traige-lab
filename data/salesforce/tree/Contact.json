@@ -1,0 +1,249 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C00"
+   },
+   "FirstName": "Ellis",
+   "LastName": "Grant",
+   "Title": "VP Operations",
+   "AccountId": "@ACC001",
+   "Email": "dispatch@northwind.example",
+   "MobilePhone": "+15550100101"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C01"
+   },
+   "FirstName": "Dana",
+   "LastName": "Okafor",
+   "Title": "CFO",
+   "AccountId": "@ACC001",
+   "Email": "cfo@northwind.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C02"
+   },
+   "FirstName": "Dan",
+   "LastName": "Morrow",
+   "Title": "IT Manager",
+   "AccountId": "@ACC001",
+   "Email": "dan@northwind.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C03"
+   },
+   "FirstName": "Rafael",
+   "LastName": "Ito",
+   "Title": "Head of IT",
+   "AccountId": "@ACC002",
+   "Email": "it@helioshealth.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C04"
+   },
+   "FirstName": "Mira",
+   "LastName": "Holt",
+   "Title": "Security Lead",
+   "AccountId": "@ACC002",
+   "Email": "security@helioshealth.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C05"
+   },
+   "FirstName": "Priya",
+   "LastName": "Raman",
+   "Title": "Operations Director",
+   "AccountId": "@ACC003",
+   "Email": "ops@brightpath.example",
+   "MobilePhone": "+15550100202"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C06"
+   },
+   "FirstName": "Tom",
+   "LastName": "Becker",
+   "Title": "IT Admin",
+   "AccountId": "@ACC003",
+   "Email": "it@brightpath.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C07"
+   },
+   "FirstName": "Grace",
+   "LastName": "Lindqvist",
+   "Title": "Finance Manager",
+   "AccountId": "@ACC004",
+   "Email": "finance@quanta.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C08"
+   },
+   "FirstName": "Sami",
+   "LastName": "Haddad",
+   "Title": "COO",
+   "AccountId": "@ACC005",
+   "Email": "ops@orbitfin.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C09"
+   },
+   "FirstName": "Lea",
+   "LastName": "Fontaine",
+   "Title": "Founder",
+   "AccountId": "@ACC006",
+   "Email": "hello@lumenstudios.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C10"
+   },
+   "FirstName": "Aaron",
+   "LastName": "Feld",
+   "Title": "General Counsel",
+   "AccountId": "@ACC007",
+   "Email": "counsel@cedarpine.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C11"
+   },
+   "FirstName": "Nina",
+   "LastName": "Park",
+   "Title": "Paralegal",
+   "AccountId": "@ACC007",
+   "Email": "paralegal@cedarpine.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C12"
+   },
+   "FirstName": "Oskar",
+   "LastName": "Lund",
+   "Title": "Product Manager",
+   "AccountId": "@ACC008",
+   "Email": "pm@vectormobility.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C13"
+   },
+   "FirstName": "Ruth",
+   "LastName": "Adler",
+   "Title": "Security Officer",
+   "AccountId": "@ACC008",
+   "Email": "security@vectormobility.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C14"
+   },
+   "FirstName": "Ben",
+   "LastName": "Carter",
+   "Title": "HR Director",
+   "AccountId": "@ACC008",
+   "Email": "hr@vectormobility.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C15"
+   },
+   "FirstName": "Yara",
+   "LastName": "Nassar",
+   "Title": "Data Lead",
+   "AccountId": "@ACC009",
+   "Email": "data@kite.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C16"
+   },
+   "FirstName": "Jonas",
+   "LastName": "Weber",
+   "Title": "Plant Operations Lead",
+   "AccountId": "@ACC010",
+   "Email": "plant-ops@atlasmfg.example",
+   "MobilePhone": "+15550100303"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C17"
+   },
+   "FirstName": "Helen",
+   "LastName": "Brooks",
+   "Title": "CFO",
+   "AccountId": "@ACC010",
+   "Email": "cfo@atlasmfg.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C18"
+   },
+   "FirstName": "Victor",
+   "LastName": "Sato",
+   "Title": "IT Director",
+   "AccountId": "@ACC010",
+   "Email": "it@atlasmfg.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C19"
+   },
+   "FirstName": "Marco",
+   "LastName": "Rossi",
+   "Title": "Owner",
+   "AccountId": "@ACC011",
+   "Email": "owner@pineconefoods.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C20"
+   },
+   "FirstName": "Anya",
+   "LastName": "Petrova",
+   "Title": "Procurement Lead",
+   "AccountId": "@ACC012",
+   "Email": "procurement@meridiantel.example"
+  },
+  {
+   "attributes": {
+    "type": "Contact",
+    "referenceId": "C21"
+   },
+   "FirstName": "Kenji",
+   "LastName": "Mori",
+   "Title": "API Team Lead",
+   "AccountId": "@ACC012",
+   "Email": "api-team@meridiantel.example"
+  }
+ ]
+}
