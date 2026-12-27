@@ -114,7 +114,7 @@
           },
           "conditions": [
             {
-              "id": "4ddc2ce7-85d3-4142-9366-ed1f6b61b031",
+              "id": "05725eab-88b4-5044-87f2-26280595f081",
               "leftValue": "={{ $json.status }}",
               "operator": {
                 "type": "string",
@@ -211,7 +211,7 @@
           },
           "conditions": [
             {
-              "id": "5a88f1a4-5476-4327-9cc4-a9b694439423",
+              "id": "caae4149-2f48-5147-a0df-493e30082ada",
               "leftValue": "={{ $json.data && $json.data.approved !== undefined }}",
               "operator": {
                 "type": "boolean",

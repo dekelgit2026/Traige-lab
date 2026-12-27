@@ -110,7 +110,7 @@ def svc(wf, name, method, path_expr, body_expr, pos, **kw):
 
 
 def cond(left, op_type, op, right=None):
-    c = {"id": str(uuid.uuid4()), "leftValue": left, "operator": {"type": op_type, "operation": op}}
+    c = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"condition/{left}/{op_type}/{op}")), "leftValue": left, "operator": {"type": op_type, "operation": op}}
     if right is not None:
         c["rightValue"] = right
     if op in ("true", "false", "exists", "notExists", "empty", "notEmpty"):
